@@ -8,6 +8,9 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+PACKAGE = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+VERSION = PACKAGE.get("version", "0.0.0")
+LIBRARY_NAME = "New Fluent UI Icon Library"
 PALETTE = json.loads((ROOT / "palette.json").read_text(encoding="utf-8"))
 CONFIG = json.loads((ROOT / "icons.json").read_text(encoding="utf-8"))
 CUSTOM_DIR = ROOT / "src" / "custom"
@@ -249,6 +252,8 @@ def build_preview_html(
     colorido_icons: dict[str, dict] | None = None,
 ) -> str:
     payload = {
+        "name": LIBRARY_NAME,
+        "version": VERSION,
         "prefix": prefix,
         "width": CONFIG["width"],
         "height": CONFIG["height"],
@@ -271,7 +276,7 @@ def build_preview_html(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Catálogo de Ícones — {prefix}</title>
+<title>{LIBRARY_NAME} — v{VERSION}</title>
 <style>
   :root {{
     --bg:#F5F4FA;
@@ -645,8 +650,8 @@ def build_preview_html(
     <div class="brand">
       <div class="brand-mark" id="brand-mark" aria-hidden="true"></div>
       <div>
-        <h1>Catálogo de Ícones <code id="header-prefix">{prefix}</code></h1>
-        <p class="subtitle">Biblioteca personalizável baseada em Fluent UI System Color · 100% offline</p>
+        <h1>{LIBRARY_NAME} <code id="header-version">v{VERSION}</code></h1>
+        <p class="subtitle">Biblioteca personalizável baseada em Fluent UI System Color · prefixo <code id="header-prefix">{prefix}</code> · 100% offline</p>
       </div>
     </div>
     <div class="hero-actions">
@@ -755,7 +760,7 @@ def build_preview_html(
   <main class="grid" id="grid"></main>
 
   <footer>
-    Fluent Color Icon Library · Baseado em <strong>microsoft/fluentui-system-icons</strong> (MIT) · Clique em qualquer ícone para exportar
+    <strong>{LIBRARY_NAME}</strong> v{VERSION} · Baseado em <strong>microsoft/fluentui-system-icons</strong> (MIT) · Clique em qualquer ícone para exportar
   </footer>
 </div>
 
@@ -1113,6 +1118,8 @@ def main() -> None:
     )
 
     runtime_data = {
+        "name": LIBRARY_NAME,
+        "version": VERSION,
         "prefix": CONFIG["prefix"],
         "width": CONFIG["width"],
         "height": CONFIG["height"],
@@ -1120,7 +1127,7 @@ def main() -> None:
         "icons": icons,
     }
     js_bundle = (
-        f"/* Biblioteca {CONFIG['prefix']} — Web Component nativo <f-icon> (zero dependências) */\n"
+        f"/* {LIBRARY_NAME} v{VERSION} — Web Component nativo <f-icon> (zero dependências) */\n"
         "(() => {\n"
         f"  const DATA = {json.dumps(runtime_data, ensure_ascii=False)};\n"
         "  const BASE_PALETTE = Object.assign({}, DATA.palette);\n"

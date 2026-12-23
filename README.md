@@ -1,4 +1,4 @@
-# Fluent Color Icon Library (`v3.1.0`)
+# New Fluent UI Icon Library (`v3.1.0`)
 
 Biblioteca personalizável de ícones vetoriais baseada em **Fluent UI System Color**, com **1.338 ícones** cobrindo todos os tamanhos (`16px`, `20px`, `24px`, `28px`, `32px` e `48px`), **Web Component nativo `<f-icon>`**, zero dependências externas e recoloração dinâmica via paleta configurável (`palette.json`).
 
