@@ -1,6 +1,6 @@
 {
   "name": "New Fluent UI Icon Library",
-  "version": "3.9.4",
+  "version": "3.9.5",
   "prefix": "custom-color",
   "variant": "solid",
   "width": 24,
@@ -6277,32 +6277,32 @@
       "height": 48
     },
     "hiper-16": {
-      "body": "<g transform=\"scale(0.666667)\">\n  <rect x=\"2\" y=\"4.5\" width=\"20\" height=\"15\" rx=\"3\" fill=\"#F83F54\"/>\n  <path d=\"M6.8 8h2.25v3h3.2V8h2.25v8h-2.25v-3.1h-3.2V16H6.8V8Z\" fill=\"#FCFCFC\"/>\n  <circle cx=\"17.2\" cy=\"14.7\" r=\"1.4\" fill=\"#9CF285\"/>\n  <rect x=\"16.2\" y=\"8\" width=\"2\" height=\"4.4\" rx=\"1\" fill=\"#FCFCFC\"/></g>",
+      "body": "<g transform=\"scale(0.666667)\">\n  <path d=\"M16.3 3.4c1.4-.3 2.75.6 3.05 2l2.65 11.4a3.2 3.2 0 0 1-.8 3.2l-.6.6H3.95L1.65 9.6A3.2 3.2 0 0 1 4.1 5.8L16.3 3.4Z\" fill=\"#F83F54\"/>\n  <text x=\"11.8\" y=\"16.1\" fill=\"#FCFCFC\" font-family=\"Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif\" font-size=\"6.8\" font-weight=\"800\" letter-spacing=\"-0.25\" text-anchor=\"middle\">H&#305;per</text>\n  <circle cx=\"9.25\" cy=\"10.1\" r=\"1.05\" fill=\"#9CF285\"/></g>",
       "width": 16,
       "height": 16
     },
     "hiper-20": {
-      "body": "<g transform=\"scale(0.833333)\">\n  <rect x=\"2\" y=\"4.5\" width=\"20\" height=\"15\" rx=\"3\" fill=\"#F83F54\"/>\n  <path d=\"M6.8 8h2.25v3h3.2V8h2.25v8h-2.25v-3.1h-3.2V16H6.8V8Z\" fill=\"#FCFCFC\"/>\n  <circle cx=\"17.2\" cy=\"14.7\" r=\"1.4\" fill=\"#9CF285\"/>\n  <rect x=\"16.2\" y=\"8\" width=\"2\" height=\"4.4\" rx=\"1\" fill=\"#FCFCFC\"/></g>",
+      "body": "<g transform=\"scale(0.833333)\">\n  <path d=\"M16.3 3.4c1.4-.3 2.75.6 3.05 2l2.65 11.4a3.2 3.2 0 0 1-.8 3.2l-.6.6H3.95L1.65 9.6A3.2 3.2 0 0 1 4.1 5.8L16.3 3.4Z\" fill=\"#F83F54\"/>\n  <text x=\"11.8\" y=\"16.1\" fill=\"#FCFCFC\" font-family=\"Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif\" font-size=\"6.8\" font-weight=\"800\" letter-spacing=\"-0.25\" text-anchor=\"middle\">H&#305;per</text>\n  <circle cx=\"9.25\" cy=\"10.1\" r=\"1.05\" fill=\"#9CF285\"/></g>",
       "width": 20,
       "height": 20
     },
     "hiper-24": {
-      "body": "<rect x=\"2\" y=\"4.5\" width=\"20\" height=\"15\" rx=\"3\" fill=\"#F83F54\"/>\n  <path d=\"M6.8 8h2.25v3h3.2V8h2.25v8h-2.25v-3.1h-3.2V16H6.8V8Z\" fill=\"#FCFCFC\"/>\n  <circle cx=\"17.2\" cy=\"14.7\" r=\"1.4\" fill=\"#9CF285\"/>\n  <rect x=\"16.2\" y=\"8\" width=\"2\" height=\"4.4\" rx=\"1\" fill=\"#FCFCFC\"/>",
+      "body": "<path d=\"M16.3 3.4c1.4-.3 2.75.6 3.05 2l2.65 11.4a3.2 3.2 0 0 1-.8 3.2l-.6.6H3.95L1.65 9.6A3.2 3.2 0 0 1 4.1 5.8L16.3 3.4Z\" fill=\"#F83F54\"/>\n  <text x=\"11.8\" y=\"16.1\" fill=\"#FCFCFC\" font-family=\"Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif\" font-size=\"6.8\" font-weight=\"800\" letter-spacing=\"-0.25\" text-anchor=\"middle\">H&#305;per</text>\n  <circle cx=\"9.25\" cy=\"10.1\" r=\"1.05\" fill=\"#9CF285\"/>",
       "width": 24,
       "height": 24
     },
     "hiper-28": {
-      "body": "<g transform=\"scale(1.166667)\">\n  <rect x=\"2\" y=\"4.5\" width=\"20\" height=\"15\" rx=\"3\" fill=\"#F83F54\"/>\n  <path d=\"M6.8 8h2.25v3h3.2V8h2.25v8h-2.25v-3.1h-3.2V16H6.8V8Z\" fill=\"#FCFCFC\"/>\n  <circle cx=\"17.2\" cy=\"14.7\" r=\"1.4\" fill=\"#9CF285\"/>\n  <rect x=\"16.2\" y=\"8\" width=\"2\" height=\"4.4\" rx=\"1\" fill=\"#FCFCFC\"/></g>",
+      "body": "<g transform=\"scale(1.166667)\">\n  <path d=\"M16.3 3.4c1.4-.3 2.75.6 3.05 2l2.65 11.4a3.2 3.2 0 0 1-.8 3.2l-.6.6H3.95L1.65 9.6A3.2 3.2 0 0 1 4.1 5.8L16.3 3.4Z\" fill=\"#F83F54\"/>\n  <text x=\"11.8\" y=\"16.1\" fill=\"#FCFCFC\" font-family=\"Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif\" font-size=\"6.8\" font-weight=\"800\" letter-spacing=\"-0.25\" text-anchor=\"middle\">H&#305;per</text>\n  <circle cx=\"9.25\" cy=\"10.1\" r=\"1.05\" fill=\"#9CF285\"/></g>",
       "width": 28,
       "height": 28
     },
     "hiper-32": {
-      "body": "<g transform=\"scale(1.333333)\">\n  <rect x=\"2\" y=\"4.5\" width=\"20\" height=\"15\" rx=\"3\" fill=\"#F83F54\"/>\n  <path d=\"M6.8 8h2.25v3h3.2V8h2.25v8h-2.25v-3.1h-3.2V16H6.8V8Z\" fill=\"#FCFCFC\"/>\n  <circle cx=\"17.2\" cy=\"14.7\" r=\"1.4\" fill=\"#9CF285\"/>\n  <rect x=\"16.2\" y=\"8\" width=\"2\" height=\"4.4\" rx=\"1\" fill=\"#FCFCFC\"/></g>",
+      "body": "<g transform=\"scale(1.333333)\">\n  <path d=\"M16.3 3.4c1.4-.3 2.75.6 3.05 2l2.65 11.4a3.2 3.2 0 0 1-.8 3.2l-.6.6H3.95L1.65 9.6A3.2 3.2 0 0 1 4.1 5.8L16.3 3.4Z\" fill=\"#F83F54\"/>\n  <text x=\"11.8\" y=\"16.1\" fill=\"#FCFCFC\" font-family=\"Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif\" font-size=\"6.8\" font-weight=\"800\" letter-spacing=\"-0.25\" text-anchor=\"middle\">H&#305;per</text>\n  <circle cx=\"9.25\" cy=\"10.1\" r=\"1.05\" fill=\"#9CF285\"/></g>",
       "width": 32,
       "height": 32
     },
     "hiper-48": {
-      "body": "<g transform=\"scale(2)\">\n  <rect x=\"2\" y=\"4.5\" width=\"20\" height=\"15\" rx=\"3\" fill=\"#F83F54\"/>\n  <path d=\"M6.8 8h2.25v3h3.2V8h2.25v8h-2.25v-3.1h-3.2V16H6.8V8Z\" fill=\"#FCFCFC\"/>\n  <circle cx=\"17.2\" cy=\"14.7\" r=\"1.4\" fill=\"#9CF285\"/>\n  <rect x=\"16.2\" y=\"8\" width=\"2\" height=\"4.4\" rx=\"1\" fill=\"#FCFCFC\"/></g>",
+      "body": "<g transform=\"scale(2)\">\n  <path d=\"M16.3 3.4c1.4-.3 2.75.6 3.05 2l2.65 11.4a3.2 3.2 0 0 1-.8 3.2l-.6.6H3.95L1.65 9.6A3.2 3.2 0 0 1 4.1 5.8L16.3 3.4Z\" fill=\"#F83F54\"/>\n  <text x=\"11.8\" y=\"16.1\" fill=\"#FCFCFC\" font-family=\"Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif\" font-size=\"6.8\" font-weight=\"800\" letter-spacing=\"-0.25\" text-anchor=\"middle\">H&#305;per</text>\n  <circle cx=\"9.25\" cy=\"10.1\" r=\"1.05\" fill=\"#9CF285\"/></g>",
       "width": 48,
       "height": 48
     },
