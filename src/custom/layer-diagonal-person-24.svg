@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="ld-back" x1="2" y1="3" x2="14" y2="17" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="ld-mid" x1="6" y1="5" x2="18" y2="19" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C9B3F2"/>
+      <stop offset="1" stop-color="#7644C8"/>
+    </linearGradient>
+    <linearGradient id="ld-ppl" x1="10" y1="9" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9CF285"/>
+      <stop offset="1" stop-color="#2AD100"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="4" width="10.5" height="12.5" rx="2.6" transform="rotate(-12 8.25 10.25)" fill="url(#ld-back)"/>
+  <rect x="6.5" y="5.5" width="10.5" height="12.5" rx="2.6" transform="rotate(-12 11.75 11.75)" fill="url(#ld-mid)"/>
+  <circle cx="16.2" cy="12.2" r="2.7" fill="url(#ld-ppl)"/>
+  <path d="M11.3 20.1a4.9 4.9 0 0 1 9.8 0 .9.9 0 0 1-.9.9h-8a.9.9 0 0 1-.9-.9Z" fill="url(#ld-ppl)"/>
+</svg>

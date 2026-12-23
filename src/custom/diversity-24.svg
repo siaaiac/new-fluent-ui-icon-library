@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="div-tri" x1="3" y1="3" x2="11" y2="11" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="div-sq" x1="13" y1="3" x2="21" y2="11" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9CF285"/>
+      <stop offset="1" stop-color="#2AD100"/>
+    </linearGradient>
+    <linearGradient id="div-cir" x1="3" y1="13" x2="11" y2="21" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C9B3F2"/>
+      <stop offset="1" stop-color="#7644C8"/>
+    </linearGradient>
+    <linearGradient id="div-hex" x1="13" y1="13" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2AD100"/>
+      <stop offset="1" stop-color="#146C00"/>
+    </linearGradient>
+  </defs>
+  <path d="M6.4 3.6a1.1 1.1 0 0 1 1.9 0l2.85 5a1.1 1.1 0 0 1-.95 1.65H4.5a1.1 1.1 0 0 1-.95-1.65l2.85-5Z" fill="url(#div-tri)"/>
+  <rect x="13" y="3.2" width="7.6" height="7.6" rx="2.1" fill="url(#div-sq)"/>
+  <circle cx="7.3" cy="16.9" r="3.9" fill="url(#div-cir)"/>
+  <path d="M16.8 12.9a1.4 1.4 0 0 1 .7.19l2.55 1.47a1.4 1.4 0 0 1 .7 1.21v2.46a1.4 1.4 0 0 1-.7 1.21l-2.55 1.47a1.4 1.4 0 0 1-1.4 0l-2.55-1.47a1.4 1.4 0 0 1-.7-1.21v-2.46a1.4 1.4 0 0 1 .7-1.21l2.55-1.47a1.4 1.4 0 0 1 .7-.19Z" fill="url(#div-hex)"/>
+</svg>

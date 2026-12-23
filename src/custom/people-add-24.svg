@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="ppla-back" x1="12" y1="5" x2="21" y2="17" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C9B3F2"/>
+      <stop offset="1" stop-color="#7644C8"/>
+    </linearGradient>
+    <linearGradient id="ppla-front" x1="2" y1="4" x2="15" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="badge-add" x1="13" y1="13" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9CF285"/>
+      <stop offset="1" stop-color="#2AD100"/>
+    </linearGradient>
+  </defs>
+  <circle cx="16.4" cy="8.5" r="2.75" fill="url(#ppla-back)"/>
+  <path d="M12.6 16.5a4.3 4.3 0 0 1 8.4 0 .8.8 0 0 1-.8.8h-6.8a.8.8 0 0 1-.8-.8Z" fill="url(#ppla-back)"/>
+  <circle cx="9" cy="7.8" r="3.45" fill="url(#ppla-front)"/>
+  <path d="M2.6 18.4a6.4 6.4 0 0 1 12.8 0 1 1 0 0 1-1 1H3.6a1 1 0 0 1-1-1Z" fill="url(#ppla-front)"/>
+  <circle cx="17.5" cy="17.5" r="4.75" fill="url(#badge-add)"/>
+  <path d="M17.5 14.9v5.2m-2.6-2.6h5.2" stroke="#FCFCFC" stroke-width="1.65" stroke-linecap="round"/>
+</svg>

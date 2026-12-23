@@ -19,7 +19,7 @@ Biblioteca personalizável de ícones vetoriais baseada em **Fluent UI System Co
 ├── palette.json                 # Paleta configurável de cores da biblioteca
 ├── icons.json                   # Prefixo e lista de ícones incluídos no build
 ├── src/fluentui-system-icons/   # 890 SVGs originais importados localmente (MIT)
-├── src/custom/                  # 195 SVGs próprios (24×24, sobrescrevem os importados)
+├── src/custom/                  # 203 SVGs próprios (24×24, sobrescrevem os importados)
 ├── build.py                     # Compila dist/icons*.js/json, dist/preview.html e index.html
 ├── index.html                   # Catálogo visual offline (publicado no GitHub Pages)
 └── dist/                        # Artefatos prontos para uso em qualquer projeto
