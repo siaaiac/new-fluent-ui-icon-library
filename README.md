@@ -1,13 +1,13 @@
-# New Fluent UI Icon Library (`v3.5.0`)
+# New Fluent UI Icon Library (`v3.6.0`)
 
-Biblioteca personalizável de ícones vetoriais baseada em **Fluent UI System Color**, com **1.980 ícones** em **duas versões** (**Coloridos** com gradiente e **Sólidos** sem gradientes), cobrindo todos os tamanhos (`16px`, `20px`, `24px`, `28px`, `32px` e `48px`), **paleta simplificada de 8 cores** (`palette.json`) e **Web Component nativo `<f-icon>`** (zero dependências externas).
+Biblioteca personalizável de ícones vetoriais baseada em **Fluent UI System Color**, com **2.202 ícones** em **duas versões** (**Coloridos** com gradiente e **Sólidos** sem gradientes), cobrindo todos os tamanhos (`16px`, `20px`, `24px`, `28px`, `32px` e `48px`), **paleta simplificada de 8 cores** (`palette.json`) e **Web Component nativo `<f-icon>`** (zero dependências externas).
 
 **Catálogo público (GitHub Pages):** https://siaaiac.github.io/new-fluent-ui-icon-library/
 
 ## Destaques
 - **Paleta reduzida de 8 cores** (`primary_dark`, `primary`, `primary_mid`, `primary_light`, `accent_dark`, `accent`, `accent_light`, `neutral`) — fácil de personalizar e recolorir.
-- **1.980 ícones Coloridos (Gradiente)** (`dist/icons.js` / `dist/icons.json`) — `330` ícones base × `6` tamanhos (`16`, `20`, `24`, `28`, `32` e `48px`).
-- **1.980 ícones Sólidos (sem gradientes)** (`dist/icons-solid.js` / `dist/icons-solid.json`) — prontos para uso leve e recoloração limpa.
+- **2.202 ícones Coloridos (Gradiente)** (`dist/icons.js` / `dist/icons.json`) — `367` ícones base × `6` tamanhos (`16`, `20`, `24`, `28`, `32` e `48px`).
+- **2.202 ícones Sólidos (sem gradientes)** (`dist/icons-solid.js` / `dist/icons-solid.json`) — prontos para uso leve e recoloração limpa.
 - **890 SVGs originais** da Microsoft preservados localmente na aba **Microsoft**.
 - **Zero dependências externas / sem CDN:** substitui totalmente o Iconify pelo Web Component nativo `<f-icon>`.
 - **Recoloração ao vivo:** altere qualquer uma das 8 cores, gere tons automaticamente por cor **Primária** + **Destaque** ou aplique presets prontos no catálogo.
@@ -19,7 +19,7 @@ Biblioteca personalizável de ícones vetoriais baseada em **Fluent UI System Co
 ├── palette.json                 # Paleta configurável de cores da biblioteca
 ├── icons.json                   # Prefixo e lista de ícones incluídos no build
 ├── src/fluentui-system-icons/   # 890 SVGs originais importados localmente (MIT)
-├── src/custom/                  # 131 SVGs próprios (24×24, sobrescrevem os importados)
+├── src/custom/                  # 168 SVGs próprios (24×24, sobrescrevem os importados)
 ├── build.py                     # Compila dist/icons*.js/json, dist/preview.html e index.html
 ├── index.html                   # Catálogo visual offline (publicado no GitHub Pages)
 └── dist/                        # Artefatos prontos para uso em qualquer projeto
@@ -67,7 +67,7 @@ FIconLibrary.has("wallet-24"); // true
    O script preserva todas as variantes nativas existentes e gera automaticamente qualquer tamanho ausente em `16`, `20`, `24`, `28`, `32` e `48px`.
 2. **Visualizar e personalizar cores:** abra [index.html](index.html) (ou `dist/preview.html`) no navegador.
    - Busca em tempo real, filtros por categoria com contagem e filtro por dimensão nativa (`16px` a `48px`)
-   - Aba **Colorido** com os 890 SVGs originais da Microsoft
+   - Aba **Microsoft** com os 890 SVGs originais da Microsoft
    - Gerador rápido (Primária/Destaque), presets prontos e exportação de `palette.json`
    - Modal com régua de escalas, cópia direta de `<f-icon>`, SVG inline e download `.svg`
 3. **Adicionar novo ícone:** salve um SVG em `src/custom/meu-icone-24.svg` e rode `python3 build.py` — todos os 6 tamanhos serão gerados automaticamente.

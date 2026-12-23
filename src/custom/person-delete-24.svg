@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="body" x1="4" y1="13" x2="18" y2="21.5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#C9B3F2"/><stop offset="1" stop-color="#7644C8"/></linearGradient>
+    <linearGradient id="head" x1="7" y1="2.5" x2="15" y2="11.5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#C9B3F2"/><stop offset="1" stop-color="#3E0E89"/></linearGradient>
+    <linearGradient id="badge-del" x1="13" y1="13" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#23005D"/>
+    </linearGradient>
+  </defs>
+  <path d="M4 16.5A2.5 2.5 0 0 1 6.5 14h8.5a2.5 2.5 0 0 1 2.5 2.5v.8c0 2.6-2.9 4.2-6.75 4.2S4 19.9 4 17.3v-.8Z" fill="url(#body)"/>
+  <circle cx="10.75" cy="7.2" r="4.5" fill="url(#head)"/>
+  <circle cx="17.5" cy="17.5" r="4.75" fill="url(#badge-del)"/>
+  <path d="m15.6 15.6 3.8 3.8m0-3.8-3.8 3.8" stroke="#FCFCFC" stroke-width="1.65" stroke-linecap="round"/>
+</svg>
