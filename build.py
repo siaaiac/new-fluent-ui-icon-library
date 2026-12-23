@@ -130,6 +130,36 @@ def load_custom_icons() -> dict[str, dict]:
     return out
 
 
+def categorize_icon(name: str, is_custom: bool) -> str:
+    if is_custom:
+        return "custom"
+    if re.search(r"^(agents|bot|cloud|code|laptop|phone-laptop|wifi|molecule)", name):
+        return "tecnologia"
+    if re.search(r"^(lock-|shield|globe-shield|settings|toolbox)", name):
+        return "seguranca"
+    if re.search(r"^(chart-multiple|data-|database|gauge|poll|arrow-trending-lines|number-symbol-square|board)", name):
+        return "dados"
+    if re.search(r"^(building-24|building-government|building-multiple|library)", name):
+        return "edificios"
+    if re.search(r"^(person|people|guest|contact-card|building-people|org|checkbox-person|layer-diagonal-person|patient|scan-person|diversity)", name):
+        return "usuarios"
+    if re.search(r"^(document|clipboard|book|bookmark|notebook|receipt|text-bullet|drafts)", name):
+        return "documentos"
+    if re.search(r"^(alert|chat|comment|headphone|headset|mail|megaphone|mic|news|phone|question-circle|send|share|video)", name):
+        return "comunicacao"
+    if re.search(r"^(apps|arrow|building-home|globe|home|link|list-bar|location|pin|search|table)", name):
+        return "navegacao"
+    if re.search(r"^(calendar|shifts)", name):
+        return "calendario"
+    if re.search(r"^(briefcase|building-store|certificate|coin-|gift|premium|reward|ribbon|savings|trophy|vault)", name):
+        return "financas"
+    if re.search(r"^(camera|image|slide-text)", name):
+        return "midia"
+    if re.search(r"^(add-|approvals|checkbox|checkmark|circle-multiple|clock|content-view|design-ideas|dismiss|edit|error|fast-forward|flag|form|heart|history|lightbulb|options|paint-brush|puzzle-piece|scan-type|star|text-edit-style|warning|wrench)", name):
+        return "acoes"
+    return "geral"
+
+
 def build_preview_html(
     prefix: str,
     icons: dict[str, dict],
@@ -144,6 +174,7 @@ def build_preview_html(
         "icons": {
             name: {
                 "origin": "custom" if name in custom_names else "fluent-color",
+                "category": categorize_icon(name, name in custom_names),
                 "body": icons[name]["body"],
                 "width": icons[name]["width"],
                 "height": icons[name]["height"],
@@ -250,7 +281,19 @@ def build_preview_html(
     <input id="q" type="search" placeholder="Filtrar ícone..." style="flex:1; min-width:200px;">
     <div class="row">
       <button class="btn primary filter-btn" data-filter="all">Todos</button>
-      <button class="btn filter-btn" data-filter="fluent-color">fluent-color</button>
+      <button class="btn filter-btn" data-filter="usuarios">Usuários</button>
+      <button class="btn filter-btn" data-filter="documentos">Documentos</button>
+      <button class="btn filter-btn" data-filter="comunicacao">Comunicação</button>
+      <button class="btn filter-btn" data-filter="navegacao">Navegação</button>
+      <button class="btn filter-btn" data-filter="acoes">Ações/UI</button>
+      <button class="btn filter-btn" data-filter="calendario">Calendário</button>
+      <button class="btn filter-btn" data-filter="financas">Finanças</button>
+      <button class="btn filter-btn" data-filter="midia">Mídia</button>
+      <button class="btn filter-btn" data-filter="dados">Dados</button>
+      <button class="btn filter-btn" data-filter="seguranca">Segurança</button>
+      <button class="btn filter-btn" data-filter="tecnologia">Tecnologia</button>
+      <button class="btn filter-btn" data-filter="edificios">Edifícios</button>
+      <button class="btn filter-btn" data-filter="geral">Geral</button>
       <button class="btn filter-btn" data-filter="custom">Custom</button>
     </div>
     <label class="row" style="font-size:.82rem; color:var(--muted);">
@@ -412,16 +455,18 @@ def build_preview_html(
 
   function renderGrid() {{
     const names = Object.keys(DATA.icons).sort().filter(n =>
-      n.includes(state.q) && (state.filter === 'all' || DATA.icons[n].origin === state.filter)
+      n.includes(state.q) && (state.filter === 'all' || DATA.icons[n].category === state.filter)
     );
     document.getElementById('stat-label').textContent = `${{names.length}} de ${{Object.keys(DATA.icons).length}} ícones`;
     const cls = state.stage === 'auto' ? '' : state.stage;
+    const catLabels = {{ usuarios:'usuários', documentos:'documentos', comunicacao:'comunicação', navegacao:'navegação', acoes:'ações/ui', calendario:'calendário', financas:'finanças', midia:'mídia', dados:'dados', seguranca:'segurança', tecnologia:'tecnologia', edificios:'edifícios', geral:'geral', custom:'custom' }};
     document.getElementById('grid').innerHTML = names.map(name => {{
-      const isCustom = DATA.icons[name].origin === 'custom';
+      const cat = DATA.icons[name].category;
+      const isCustom = cat === 'custom';
       return `<button class="card" data-name="${{name}}">
         <div class="stage ${{cls}}">${{renderSvg(name, state.size, 'g'+(++uid))}}</div>
         <span style="font-size:.78rem; font-family:ui-monospace,monospace;">${{name}}</span>
-        <span class="badge ${{isCustom ? 'custom' : ''}}">${{isCustom ? 'custom' : 'fluent'}}</span>
+        <span class="badge ${{isCustom ? 'custom' : ''}}">${{catLabels[cat] || cat}}</span>
       </button>`;
     }}).join('');
     document.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => openModal(c.dataset.name)));
