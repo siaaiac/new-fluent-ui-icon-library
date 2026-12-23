@@ -167,7 +167,7 @@ def categorize_icon(name: str, is_custom: bool = False) -> str:
         return "usuarios"
     if re.search(r"^(document|clipboard|book|bookmark|notebook|receipt|text-bullet|drafts|folder)", name):
         return "documentos"
-    if re.search(r"^(alert|chat|comment|headphone|headset|mail|megaphone|mic|news|phone|question-circle|send|share|video)", name):
+    if re.search(r"^(alert|call|chat|comment|email|headphone|headset|mail|megaphone|mic|news|phone|question-circle|send|share|telephone|video)", name):
         return "comunicacao"
     if re.search(r"^(arrow|chevron|building-home|globe|home|link|list|location|pin|search|table|filter|refresh)", name):
         return "navegacao"
@@ -177,7 +177,7 @@ def categorize_icon(name: str, is_custom: bool = False) -> str:
         return "financas"
     if re.search(r"^(camera|image|slide-text)", name):
         return "midia"
-    if re.search(r"^(add-|checkbox|checkmark|circle-multiple|clock|content-view|delete|design-ideas|dismiss|download|edit|error|eye|fast-forward|flag|form|heart|history|info|lightbulb|options|paint-brush|print|puzzle-piece|save|scan-type|sign-out|star|text-edit-style|upload|warning|wrench)", name):
+    if re.search(r"^(add-|checkbox|checkmark|circle-multiple|clock|content-view|delete|design-ideas|dismiss|download|edit|error|eye|fast-forward|flag|form|heart|history|info|lightbulb|options|paint-brush|print|puzzle-piece|save|scan-type|sign-out|star|text-edit-style|trash|upload|warning|wrench)", name):
         return "acoes"
     return "geral"
 

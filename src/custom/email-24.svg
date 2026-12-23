@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="env" x1="2" y1="5" x2="22" y2="19.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B595EC"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="flap" x1="2" y1="5" x2="22" y2="13.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#EEE2FF"/>
+      <stop offset="1" stop-color="#7644C8"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="4.75" width="20" height="14.5" rx="3" fill="url(#env)"/>
+  <path d="M3.1 6.2 11.2 12a1.4 1.4 0 0 0 1.6 0l8.1-5.8A2.9 2.9 0 0 0 19 4.75H5c-.73 0-1.4.27-1.9.72Z" fill="url(#flap)"/>
+  <circle cx="17.75" cy="15.25" r="2.25" fill="#2AD100"/>
+</svg>
