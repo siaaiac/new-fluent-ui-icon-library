@@ -831,9 +831,10 @@ def build_preview_html(
       <div class="row">
         <label class="row" style="font-size:.78rem; color:var(--muted); font-weight:600;">
           Zoom
-          <input type="range" id="size-range" min="20" max="72" step="2" value="40" style="width:96px;">
-          <span id="size-val" style="font-family:ui-monospace,monospace; min-width:34px; color:var(--text);">40px</span>
+          <input type="range" id="size-range" min="16" max="72" step="2" value="40" style="width:92px;">
+          <span id="size-val" style="font-family:ui-monospace,monospace; min-width:34px; color:var(--text);">Real</span>
         </label>
+        <button class="btn pill primary" id="size-native" title="Exibir cada ícone em seu tamanho real (16px a 48px)">Real</button>
         <div class="row" style="gap:4px;">
           <button class="btn pill primary stage-btn" data-stage="auto">Auto</button>
           <button class="btn pill stage-btn" data-stage="light">Claro</button>
@@ -901,7 +902,7 @@ def build_preview_html(
   const BASE_PALETTE = {{ ...DATA.palette }};
   let currentPalette = {{ ...DATA.palette }};
   let currentPrefix = DATA.prefix;
-  let state = {{ q: '', filter: 'all', dim: 'all', style: 'gradient', size: 40, stage: 'auto' }};
+  let state = {{ q: '', filter: 'all', dim: 'all', style: 'gradient', size: 40, sizeMode: 'native', stage: 'auto' }};
   let activeName = null;
   let activeMode = 'recolor';
   let uid = 0;
@@ -1084,8 +1085,9 @@ def build_preview_html(
         const info = DATA.colorido[name];
         const cat = info.category || 'geral';
         const label = CAT_LABELS[cat] || cat;
+        const displaySize = state.sizeMode === 'native' ? (info.width || 24) : state.size;
         return `<button class="card" data-name="${{name}}" data-mode="colorido">
-          <div class="stage ${{cls}}">${{renderSvg(name, state.size, 'fc'+(++uid), 'colorido')}}</div>
+          <div class="stage ${{cls}}">${{renderSvg(name, displaySize, 'fc'+(++uid), 'colorido')}}</div>
           <span class="card-name" title="${{name}}">${{name}}</span>
           <span class="badge">${{label}} · ${{info.width}}px</span>
         </button>`;
@@ -1109,8 +1111,9 @@ def build_preview_html(
       const icon = DATA.icons[name];
       const label = CAT_LABELS[icon.category] || icon.category;
       const mode = state.style === 'solid' ? 'solid' : 'recolor';
+      const displaySize = state.sizeMode === 'native' ? (icon.width || 24) : state.size;
       return `<button class="card" data-name="${{name}}" data-mode="${{mode}}">
-        <div class="stage ${{cls}}">${{renderSvg(name, state.size, 'g'+(++uid), mode)}}</div>
+        <div class="stage ${{cls}}">${{renderSvg(name, displaySize, 'g'+(++uid), mode)}}</div>
         <span class="card-name" title="${{name}}">${{name}}</span>
         <span class="badge">${{label}}${{state.style === 'solid' ? ' · sólido' : ''}}</span>
       </button>`;
@@ -1148,8 +1151,16 @@ def build_preview_html(
     if (activeName) openModal(activeName, activeMode);
   }});
   document.getElementById('size-range').addEventListener('input', e => {{
+    state.sizeMode = 'fixed';
     state.size = Number(e.target.value);
     document.getElementById('size-val').textContent = state.size + 'px';
+    document.getElementById('size-native').classList.remove('primary');
+    renderGrid();
+  }});
+  document.getElementById('size-native').addEventListener('click', () => {{
+    state.sizeMode = 'native';
+    document.getElementById('size-val').textContent = 'Real';
+    document.getElementById('size-native').classList.add('primary');
     renderGrid();
   }});
   document.querySelectorAll('.filter-btn').forEach(b => b.addEventListener('click', () => {{
