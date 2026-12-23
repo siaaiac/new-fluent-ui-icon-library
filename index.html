@@ -6,164 +6,527 @@
 <title>Catálogo de Ícones — custom-color</title>
 <style>
   :root {
-    --bg:#F6F5FA; --card:#FFFFFF; --surface:#F0EEF6; --text:#1A1A1A;
-    --muted:#5E5A6E; --border:#DDD7EB; --accent-ui:#3E0E89; --accent-ui-text:#FCFCFC;
+    --bg:#F5F4FA;
+    --bg-radial:radial-gradient(circle at 12% 0%, rgba(118,68,200,.10), transparent 42%), radial-gradient(circle at 92% 6%, rgba(42,209,0,.08), transparent 36%);
+    --card:#FFFFFF;
+    --card-hover:#FCFBFF;
+    --surface:#F1EEF8;
+    --text:#171324;
+    --muted:#635C78;
+    --border:#E2DCEF;
+    --accent-ui:#3E0E89;
+    --accent-ui-hover:#2B0764;
+    --accent-ui-soft:#EEE5FF;
+    --accent-ui-text:#FCFCFC;
+    --shadow-sm:0 1px 2px rgba(23,19,36,.04), 0 4px 12px rgba(23,19,36,.03);
+    --shadow-md:0 10px 28px rgba(62,14,137,.12), 0 2px 6px rgba(23,19,36,.05);
+    --ring:0 0 0 3px rgba(118,68,200,.22);
+    --stage-bg:#F8F6FC;
+    --glass:rgba(255,255,255,.86);
   }
   body.dark {
-    --bg:#0E0C14; --card:#171421; --surface:#211C2F; --text:#F5F4F8;
-    --muted:#ABA5BD; --border:#2F2942; --accent-ui:#7644C8; --accent-ui-text:#FCFCFC;
+    --bg:#0B0913;
+    --bg-radial:radial-gradient(circle at 12% 0%, rgba(118,68,200,.20), transparent 44%), radial-gradient(circle at 92% 8%, rgba(42,209,0,.10), transparent 38%);
+    --card:#151221;
+    --card-hover:#1B172B;
+    --surface:#201B32;
+    --text:#F6F4FB;
+    --muted:#A79EC2;
+    --border:#2E2745;
+    --accent-ui:#8051D6;
+    --accent-ui-hover:#956AE3;
+    --accent-ui-soft:rgba(128,81,214,.20);
+    --accent-ui-text:#FCFCFC;
+    --shadow-sm:0 2px 10px rgba(0,0,0,.32);
+    --shadow-md:0 14px 32px rgba(0,0,0,.50);
+    --ring:0 0 0 3px rgba(149,106,227,.30);
+    --stage-bg:#100D1A;
+    --glass:rgba(21,18,33,.84);
   }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:Inter,system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); padding:20px; }
-  .wrap { max-width:1180px; margin:0 auto; display:grid; gap:16px; }
-  .panel { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:16px 18px; }
-  header { display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
-  h1 { margin:0; font-size:1.25rem; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-  .subtitle { margin:4px 0 0; color:var(--muted); font-size:.86rem; }
-  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; background:var(--surface); padding:2px 6px; border-radius:6px; font-size:.86em; }
-  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
-  .btn { padding:7px 12px; border:1px solid var(--border); border-radius:9px; background:var(--surface); color:var(--text); cursor:pointer; font-size:.82rem; font-weight:500; }
-  .btn.primary { background:var(--accent-ui); color:var(--accent-ui-text); border-color:transparent; }
-  .btn:hover { opacity:.92; }
-  input[type="search"], input[type="text"] { padding:8px 11px; border:1px solid var(--border); border-radius:9px; background:var(--bg); color:var(--text); font-size:.86rem; }
-  .customizer-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:10px; margin-top:12px; }
-  .token-field { background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:8px; display:grid; gap:6px; }
-  .token-field label { font-size:.76rem; color:var(--muted); font-weight:500; display:flex; justify-content:space-between; gap:4px; }
-  .color-input-wrap { display:flex; align-items:center; gap:6px; }
-  .color-input-wrap input[type="color"] { width:32px; height:28px; border:none; background:none; padding:0; cursor:pointer; }
-  .color-input-wrap input[type="text"] { width:100%; padding:4px 7px; font-family:ui-monospace,monospace; font-size:.78rem; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(145px,1fr)); gap:12px; }
-  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:12px; display:flex; flex-direction:column; align-items:center; gap:8px; cursor:pointer; color:var(--text); transition:.15s; }
-  .card:hover { border-color:var(--accent-ui); transform:translateY(-2px); }
-  .stage { width:100%; height:92px; border-radius:10px; border:1px solid var(--border); background:var(--bg); display:flex; align-items:center; justify-content:center; }
-  .stage.light { background:#FCFCFC; }
-  .stage.dark { background:#0B0912; }
-  .stage.checker { background-image:linear-gradient(45deg,rgba(128,128,128,.16) 25%,transparent 25%),linear-gradient(-45deg,rgba(128,128,128,.16) 25%,transparent 25%),linear-gradient(45deg,transparent 75%,rgba(128,128,128,.16) 75%),linear-gradient(-45deg,transparent 75%,rgba(128,128,128,.16) 75%); background-size:14px 14px; background-position:0 0,0 7px,7px -7px,-7px 0; }
-  .badge { font-size:.7rem; padding:2px 6px; border-radius:99px; background:var(--surface); color:var(--muted); }
-  .badge.custom { background:#BFFFAF; color:#146C00; font-weight:600; }
-  .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.55); display:none; align-items:center; justify-content:center; padding:16px; z-index:50; }
+  html { scroll-behavior:smooth; }
+  body {
+    margin:0;
+    font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg);
+    background-image:var(--bg-radial);
+    background-attachment:fixed;
+    color:var(--text);
+    padding:20px 18px 48px;
+    line-height:1.4;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap { max-width:1240px; margin:0 auto; display:grid; gap:16px; }
+  .panel {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:16px 20px;
+    box-shadow:var(--shadow-sm);
+  }
+  /* Hero Header */
+  header.hero {
+    display:flex;
+    gap:16px;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    padding:20px 22px;
+    background:linear-gradient(135deg, var(--card) 0%, var(--surface) 100%);
+  }
+  .brand { display:flex; align-items:center; gap:14px; min-width:0; }
+  .brand-mark {
+    width:46px; height:46px; border-radius:14px;
+    background:linear-gradient(135deg, #7644C8, #3E0E89);
+    color:#FCFCFC;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 20px rgba(62,14,137,.28);
+    flex-shrink:0;
+  }
+  h1 { margin:0; font-size:1.32rem; font-weight:700; letter-spacing:-.02em; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .subtitle { margin:4px 0 0; color:var(--muted); font-size:.87rem; }
+  .hero-actions { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .stat-pill {
+    display:inline-flex; align-items:center; gap:6px;
+    padding:6px 11px; border-radius:999px;
+    background:var(--card); border:1px solid var(--border);
+    font-size:.78rem; font-weight:600; color:var(--muted);
+  }
+  .stat-pill strong { color:var(--text); font-variant-numeric:tabular-nums; }
+  .stat-dot { width:7px; height:7px; border-radius:50%; background:#2AD100; display:inline-block; }
+  code {
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    background:var(--accent-ui-soft);
+    color:var(--accent-ui);
+    padding:2px 8px; border-radius:8px;
+    font-size:.84em; font-weight:600;
+  }
+  /* Buttons & Inputs */
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .btn {
+    padding:7px 12px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:var(--surface);
+    color:var(--text);
+    cursor:pointer;
+    font-size:.8rem;
+    font-weight:500;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    transition:all .15s ease;
+    white-space:nowrap;
+  }
+  .btn:hover { border-color:var(--accent-ui); background:var(--card); transform:translateY(-1px); }
+  .btn:focus-visible { outline:none; box-shadow:var(--ring); }
+  .btn.primary {
+    background:var(--accent-ui);
+    color:var(--accent-ui-text);
+    border-color:transparent;
+    box-shadow:0 3px 10px rgba(62,14,137,.22);
+  }
+  .btn.primary:hover { background:var(--accent-ui-hover); }
+  .btn .cnt {
+    font-size:.7rem; opacity:.72; font-variant-numeric:tabular-nums;
+    padding:1px 5px; border-radius:999px; background:rgba(128,128,128,.14);
+  }
+  .btn.primary .cnt { background:rgba(255,255,255,.22); opacity:1; }
+  .btn.pill { border-radius:999px; padding:6px 11px; font-size:.78rem; }
+  .preset-dot { width:12px; height:12px; border-radius:50%; border:1px solid rgba(0,0,0,.12); display:inline-block; }
+  input[type="search"], input[type="text"] {
+    padding:9px 12px;
+    border:1px solid var(--border);
+    border-radius:11px;
+    background:var(--stage-bg);
+    color:var(--text);
+    font-size:.86rem;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  input[type="search"]:focus, input[type="text"]:focus {
+    outline:none; border-color:var(--accent-ui); box-shadow:var(--ring);
+  }
+  input[type="range"] { accent-color:var(--accent-ui); cursor:pointer; }
+  /* Collapsible Customizer */
+  details.panel summary {
+    list-style:none;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+    user-select:none;
+  }
+  details.panel summary::-webkit-details-marker { display:none; }
+  .summary-title { display:flex; align-items:center; gap:9px; font-weight:700; font-size:.94rem; }
+  .chevron { transition:transform .2s ease; color:var(--muted); display:inline-flex; }
+  details[open] .chevron { transform:rotate(180deg); }
+  .customizer-body { margin-top:14px; padding-top:14px; border-top:1px solid var(--border); display:grid; gap:12px; }
+  .quick-bar {
+    display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+    padding:10px 12px; border-radius:12px;
+    background:var(--stage-bg); border:1px solid var(--border);
+  }
+  .customizer-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:9px; }
+  .token-field {
+    background:var(--stage-bg);
+    border:1px solid var(--border);
+    border-radius:11px;
+    padding:8px 9px;
+    display:grid;
+    gap:6px;
+    transition:border-color .15s ease;
+  }
+  .token-field:hover { border-color:var(--accent-ui); }
+  .token-field label { font-size:.74rem; color:var(--muted); font-weight:600; display:flex; justify-content:space-between; gap:4px; }
+  .token-field label span:last-child { font-family:ui-monospace,monospace; font-weight:400; opacity:.8; }
+  .color-input-wrap { display:flex; align-items:center; gap:7px; }
+  .color-input-wrap input[type="color"] {
+    width:30px; height:28px; border:1px solid var(--border); border-radius:8px;
+    background:none; padding:2px; cursor:pointer; flex-shrink:0;
+  }
+  .color-input-wrap input[type="text"] {
+    width:100%; padding:5px 7px; border-radius:8px;
+    font-family:ui-monospace,monospace; font-size:.76rem; background:var(--card);
+  }
+  /* Sticky Toolbar */
+  .toolbar {
+    position:sticky;
+    top:10px;
+    z-index:25;
+    background:var(--glass);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    display:grid;
+    gap:10px;
+  }
+  .search-wrap { position:relative; flex:1; min-width:210px; }
+  .search-wrap svg { position:absolute; left:11px; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none; }
+  .search-wrap input { width:100%; padding-left:36px; }
+  .filter-strip { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  .sub-toolbar {
+    display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap;
+    padding-top:10px; border-top:1px solid var(--border);
+  }
+  .results-bar {
+    display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    padding:0 4px; font-size:.8rem; color:var(--muted);
+  }
+  /* Icon Grid & Cards */
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(148px,1fr)); gap:12px; }
+  .card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:10px 10px 12px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+    cursor:pointer;
+    color:var(--text);
+    box-shadow:var(--shadow-sm);
+    transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease, background .16s ease;
+    text-align:center;
+    min-width:0;
+  }
+  .card:hover {
+    border-color:var(--accent-ui);
+    background:var(--card-hover);
+    transform:translateY(-3px);
+    box-shadow:var(--shadow-md);
+  }
+  .card:focus-visible { outline:none; box-shadow:var(--ring); }
+  .stage {
+    width:100%;
+    height:92px;
+    border-radius:12px;
+    border:1px solid var(--border);
+    background:var(--stage-bg);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:background .15s ease;
+  }
+  .card .stage svg { transition:transform .18s ease; }
+  .card:hover .stage svg { transform:scale(1.12); }
+  .stage.light { background:#FCFCFC; border-color:#E7E2F2; }
+  .stage.dark { background:#0B0912; border-color:#262038; }
+  .stage.checker {
+    background-image:
+      linear-gradient(45deg,rgba(128,128,128,.16) 25%,transparent 25%),
+      linear-gradient(-45deg,rgba(128,128,128,.16) 25%,transparent 25%),
+      linear-gradient(45deg,transparent 75%,rgba(128,128,128,.16) 75%),
+      linear-gradient(-45deg,transparent 75%,rgba(128,128,128,.16) 75%);
+    background-size:14px 14px;
+    background-position:0 0,0 7px,7px -7px,-7px 0;
+  }
+  .card-name {
+    width:100%;
+    font-size:.76rem;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-weight:500;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .badge {
+    font-size:.68rem;
+    padding:2px 8px;
+    border-radius:999px;
+    background:var(--surface);
+    color:var(--muted);
+    font-weight:500;
+  }
+  .empty-state {
+    grid-column:1 / -1;
+    text-align:center;
+    padding:48px 20px;
+    background:var(--card);
+    border:1px dashed var(--border);
+    border-radius:16px;
+    color:var(--muted);
+    font-size:.9rem;
+  }
+  /* Modal */
+  .modal-bg {
+    position:fixed; inset:0;
+    background:rgba(10,7,18,.62);
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+    z-index:50;
+  }
   .modal-bg.open { display:flex; }
-  .modal { background:var(--card); border:1px solid var(--border); border-radius:16px; max-width:560px; width:100%; padding:18px; display:grid; gap:12px; max-height:90vh; overflow:auto; }
-  pre { margin:0; padding:10px; border-radius:10px; border:1px solid var(--border); background:var(--bg); font-size:.76rem; overflow:auto; max-height:150px; white-space:pre-wrap; word-break:break-all; }
-  #toast { position:fixed; bottom:18px; right:18px; background:var(--accent-ui); color:var(--accent-ui-text); padding:9px 14px; border-radius:9px; font-size:.82rem; opacity:0; transition:.2s; pointer-events:none; z-index:60; }
-  #toast.show { opacity:1; }
-  .hidden { display:none !important; }
+  .modal {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    max-width:600px;
+    width:100%;
+    padding:20px;
+    display:grid;
+    gap:14px;
+    max-height:92vh;
+    overflow:auto;
+    box-shadow:0 24px 60px rgba(0,0,0,.38);
+    animation:pop .16s ease;
+  }
+  @keyframes pop { from { opacity:0; transform:scale(.96) translateY(6px); } to { opacity:1; transform:scale(1) translateY(0); } }
+  .modal-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .scale-box {
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:var(--stage-bg);
+    padding:12px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:8px;
+  }
+  .scale-icons { display:flex; align-items:flex-end; justify-content:space-between; gap:6px; }
+  .scale-labels { display:flex; justify-content:space-between; font-size:.68rem; color:var(--muted); font-family:ui-monospace,monospace; }
+  pre {
+    margin:0; padding:11px 12px; border-radius:12px;
+    border:1px solid var(--border); background:var(--stage-bg);
+    font-size:.74rem; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    overflow:auto; max-height:150px; white-space:pre-wrap; word-break:break-all; color:var(--muted);
+  }
+  /* Toast & Scroll top */
+  #toast {
+    position:fixed; bottom:20px; right:20px;
+    background:var(--accent-ui); color:var(--accent-ui-text);
+    padding:10px 15px; border-radius:11px;
+    font-size:.82rem; font-weight:600;
+    box-shadow:var(--shadow-md);
+    opacity:0; transform:translateY(10px);
+    transition:all .2s ease; pointer-events:none; z-index:60;
+  }
+  #toast.show { opacity:1; transform:translateY(0); }
+  #to-top {
+    position:fixed; bottom:20px; left:20px;
+    width:40px; height:40px; border-radius:50%;
+    border:1px solid var(--border);
+    background:var(--card); color:var(--text);
+    box-shadow:var(--shadow-md);
+    cursor:pointer; font-size:1.05rem;
+    opacity:0; pointer-events:none;
+    transition:all .2s ease; z-index:40;
+    display:flex; align-items:center; justify-content:center;
+  }
+  #to-top.show { opacity:1; pointer-events:auto; }
+  #to-top:hover { border-color:var(--accent-ui); color:var(--accent-ui); }
+  footer { text-align:center; font-size:.78rem; color:var(--muted); padding:8px 0; }
+  @media (max-width:640px) {
+    body { padding:12px 10px 40px; }
+    .panel { padding:14px; border-radius:14px; }
+    .toolbar { position:static; }
+    .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+    .modal-grid { grid-template-columns:1fr; }
+    .filter-strip { flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="panel">
-    <div>
-      <h1>Catálogo de Ícones <code id="header-prefix">custom-color</code></h1>
-      <p class="subtitle">Biblioteca personalizável baseada em Fluent UI System Color · <span id="stat-label">914 ícones</span></p>
+  <header class="panel hero">
+    <div class="brand">
+      <div class="brand-mark" id="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>Catálogo de Ícones <code id="header-prefix">custom-color</code></h1>
+        <p class="subtitle">Biblioteca personalizável baseada em Fluent UI System Color · 100% offline</p>
+      </div>
     </div>
-    <div class="row">
-      <button class="btn" id="toggle-theme">Tema Claro/Escuro</button>
+    <div class="hero-actions">
+      <span class="stat-pill"><span class="stat-dot"></span><strong id="hero-total">914</strong> ícones</span>
+      <span class="stat-pill"><strong id="hero-colorido">890</strong> originais</span>
+      <span class="stat-pill"><strong>6</strong> tamanhos</span>
+      <button class="btn" id="toggle-theme" title="Alternar tema claro/escuro">
+        <span id="theme-icon">🌙</span><span id="theme-label">Escuro</span>
+      </button>
     </div>
   </header>
 
-  <section class="panel">
-    <div class="row" style="justify-content:space-between;">
-      <strong>Personalização de Cores e Prefixo</strong>
-      <div class="row">
-        <button class="btn" id="preset-default">Roxo/Verde</button>
-        <button class="btn" id="preset-ocean">Oceano</button>
-        <button class="btn" id="preset-solar">Solar</button>
-        <button class="btn" id="preset-forest">Floresta</button>
-        <button class="btn" id="reset-palette">Restaurar</button>
-        <button class="btn primary" id="export-palette">Exportar palette.json</button>
+  <details class="panel" id="customizer-panel" open>
+    <summary>
+      <span class="summary-title">
+        <span>🎨 Personalização de Cores e Prefixo</span>
+        <span class="chevron">▾</span>
+      </span>
+      <div class="row" onclick="event.preventDefault(); event.stopPropagation();">
+        <button class="btn pill" id="preset-default"><span class="preset-dot" style="background:linear-gradient(135deg,#3E0E89,#2AD100)"></span>Padrão</button>
+        <button class="btn pill" id="preset-ocean"><span class="preset-dot" style="background:linear-gradient(135deg,#0B5CAD,#00C2B8)"></span>Oceano</button>
+        <button class="btn pill" id="preset-solar"><span class="preset-dot" style="background:linear-gradient(135deg,#C2410C,#EAB308)"></span>Solar</button>
+        <button class="btn pill" id="preset-forest"><span class="preset-dot" style="background:linear-gradient(135deg,#15803D,#0EA5E9)"></span>Floresta</button>
+        <button class="btn pill" id="reset-palette">Restaurar</button>
+        <button class="btn primary pill" id="export-palette">Exportar palette.json</button>
       </div>
-    </div>
-    <div class="row" style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
-      <label class="row" style="font-size:.82rem; color:var(--muted);">
-        Gerador rápido — Primária:
-        <input type="color" id="quick-primary" value="#3E0E89">
-      </label>
-      <label class="row" style="font-size:.82rem; color:var(--muted);">
-        Destaque:
-        <input type="color" id="quick-accent" value="#2AD100">
-      </label>
-      <button class="btn" id="apply-quick">Gerar tons automaticamente</button>
-      <label class="row" style="font-size:.82rem; color:var(--muted); margin-left:auto;">
-        Prefixo:
-        <input type="text" id="prefix-input" value="custom-color" style="width:150px; font-family:ui-monospace,monospace;">
-      </label>
-    </div>
-    <div class="customizer-grid" id="token-grid"></div>
-  </section>
-
-  <section class="panel row" style="justify-content:space-between;">
-    <input id="q" type="search" placeholder="Filtrar ícone..." style="flex:1; min-width:200px;">
-    <div class="row">
-      <button class="btn primary filter-btn" data-filter="all">Todos</button>
-      <button class="btn filter-btn" data-filter="colorido">Colorido</button>
-      <button class="btn filter-btn" data-filter="usuarios">Usuários</button>
-      <button class="btn filter-btn" data-filter="documentos">Documentos</button>
-      <button class="btn filter-btn" data-filter="comunicacao">Comunicação</button>
-      <button class="btn filter-btn" data-filter="navegacao">Navegação</button>
-      <button class="btn filter-btn" data-filter="acoes">Ações/UI</button>
-      <button class="btn filter-btn" data-filter="calendario">Calendário</button>
-      <button class="btn filter-btn" data-filter="financas">Finanças</button>
-      <button class="btn filter-btn" data-filter="midia">Mídia</button>
-      <button class="btn filter-btn" data-filter="dados">Dados</button>
-      <button class="btn filter-btn" data-filter="seguranca">Segurança</button>
-      <button class="btn filter-btn" data-filter="tecnologia">Tecnologia</button>
-      <button class="btn filter-btn" data-filter="apps">Apps</button>
-      <button class="btn filter-btn" data-filter="edificios">Edifícios</button>
-      <button class="btn filter-btn" data-filter="geral">Geral</button>
-    </div>
-    <div class="row" style="width:100%; padding-top:8px; border-top:1px solid var(--border); justify-content:space-between;">
-      <div class="row">
-        <span style="font-size:.82rem; color:var(--muted);">Dimensão:</span>
-        <button class="btn primary dim-btn" data-dim="all">Todas</button>
-        <button class="btn dim-btn" data-dim="16">16px</button>
-        <button class="btn dim-btn" data-dim="20">20px</button>
-        <button class="btn dim-btn" data-dim="24">24px</button>
-        <button class="btn dim-btn" data-dim="28">28px</button>
-        <button class="btn dim-btn" data-dim="32">32px</button>
-        <button class="btn dim-btn" data-dim="48">48px</button>
-      </div>
-      <div class="row">
-        <label class="row" style="font-size:.82rem; color:var(--muted);">
-          Zoom
-          <input type="range" id="size-range" min="20" max="72" step="2" value="40">
-          <span id="size-val" style="font-family:ui-monospace,monospace;">40px</span>
+    </summary>
+    <div class="customizer-body">
+      <div class="quick-bar">
+        <span style="font-size:.8rem; font-weight:600; color:var(--text);">Gerador rápido:</span>
+        <label class="row" style="font-size:.8rem; color:var(--muted);">
+          Primária
+          <input type="color" id="quick-primary" value="#3E0E89">
         </label>
-        <div class="row">
-          <button class="btn primary stage-btn" data-stage="auto">Auto</button>
-          <button class="btn stage-btn" data-stage="light">Claro</button>
-          <button class="btn stage-btn" data-stage="dark">Escuro</button>
-          <button class="btn stage-btn" data-stage="checker">Grade</button>
+        <label class="row" style="font-size:.8rem; color:var(--muted);">
+          Destaque
+          <input type="color" id="quick-accent" value="#2AD100">
+        </label>
+        <button class="btn" id="apply-quick">Gerar tons automaticamente</button>
+        <label class="row" style="font-size:.8rem; color:var(--muted); margin-left:auto;">
+          Prefixo Iconify:
+          <input type="text" id="prefix-input" value="custom-color" style="width:155px; font-family:ui-monospace,monospace;">
+        </label>
+      </div>
+      <div class="customizer-grid" id="token-grid"></div>
+    </div>
+  </details>
+
+  <section class="panel toolbar">
+    <div class="row" style="justify-content:space-between;">
+      <div class="search-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Filtrar ícone por nome (ex.: wallet, calendar, pdf, arrow)...">
+      </div>
+    </div>
+    <div class="filter-strip" id="cat-filters">
+      <button class="btn pill primary filter-btn" data-filter="all">Todos</button>
+      <button class="btn pill filter-btn" data-filter="colorido">Colorido</button>
+      <button class="btn pill filter-btn" data-filter="usuarios">Usuários</button>
+      <button class="btn pill filter-btn" data-filter="documentos">Documentos</button>
+      <button class="btn pill filter-btn" data-filter="comunicacao">Comunicação</button>
+      <button class="btn pill filter-btn" data-filter="navegacao">Navegação</button>
+      <button class="btn pill filter-btn" data-filter="acoes">Ações/UI</button>
+      <button class="btn pill filter-btn" data-filter="calendario">Calendário</button>
+      <button class="btn pill filter-btn" data-filter="financas">Finanças</button>
+      <button class="btn pill filter-btn" data-filter="midia">Mídia</button>
+      <button class="btn pill filter-btn" data-filter="dados">Dados</button>
+      <button class="btn pill filter-btn" data-filter="seguranca">Segurança</button>
+      <button class="btn pill filter-btn" data-filter="tecnologia">Tecnologia</button>
+      <button class="btn pill filter-btn" data-filter="apps">Apps</button>
+      <button class="btn pill filter-btn" data-filter="edificios">Edifícios</button>
+      <button class="btn pill filter-btn" data-filter="geral">Geral</button>
+    </div>
+    <div class="sub-toolbar">
+      <div class="filter-strip">
+        <span style="font-size:.78rem; color:var(--muted); font-weight:600;">Dimensão:</span>
+        <button class="btn pill primary dim-btn" data-dim="all">Todas</button>
+        <button class="btn pill dim-btn" data-dim="16">16px</button>
+        <button class="btn pill dim-btn" data-dim="20">20px</button>
+        <button class="btn pill dim-btn" data-dim="24">24px</button>
+        <button class="btn pill dim-btn" data-dim="28">28px</button>
+        <button class="btn pill dim-btn" data-dim="32">32px</button>
+        <button class="btn pill dim-btn" data-dim="48">48px</button>
+      </div>
+      <div class="row">
+        <label class="row" style="font-size:.78rem; color:var(--muted); font-weight:600;">
+          Zoom
+          <input type="range" id="size-range" min="20" max="72" step="2" value="40" style="width:96px;">
+          <span id="size-val" style="font-family:ui-monospace,monospace; min-width:34px; color:var(--text);">40px</span>
+        </label>
+        <div class="row" style="gap:4px;">
+          <button class="btn pill primary stage-btn" data-stage="auto">Auto</button>
+          <button class="btn pill stage-btn" data-stage="light">Claro</button>
+          <button class="btn pill stage-btn" data-stage="dark">Escuro</button>
+          <button class="btn pill stage-btn" data-stage="checker">Grade</button>
         </div>
       </div>
     </div>
   </section>
 
+  <div class="results-bar">
+    <span id="stat-label">914 ícones</span>
+    <span>Clique em um ícone para inspecionar escalas, copiar <code>&lt;iconify-icon&gt;</code> ou baixar <code>.svg</code></span>
+  </div>
+
   <main class="grid" id="grid"></main>
+
+  <footer>
+    Fluent Color Icon Library · Baseado em <strong>microsoft/fluentui-system-icons</strong> (MIT) · Clique em qualquer ícone para exportar
+  </footer>
 </div>
+
+<button id="to-top" title="Voltar ao topo" aria-label="Voltar ao topo">↑</button>
 
 <div class="modal-bg" id="modal">
   <div class="modal">
-    <div class="row" style="justify-content:space-between;">
+    <div class="row" style="justify-content:space-between; align-items:flex-start;">
       <div>
-        <strong id="m-name" style="font-family:ui-monospace,monospace;"></strong>
-        <div id="m-slug" style="font-size:.78rem; color:var(--muted); font-family:ui-monospace,monospace;"></div>
+        <strong id="m-name" style="font-size:1.02rem; font-family:ui-monospace,monospace;"></strong>
+        <div id="m-slug" style="font-size:.78rem; color:var(--muted); font-family:ui-monospace,monospace; margin-top:2px;"></div>
       </div>
-      <button class="btn" id="m-close">Fechar</button>
+      <button class="btn pill" id="m-close">Fechar ✕</button>
     </div>
-    <div class="stage" id="m-preview" style="height:140px;"></div>
-    <div class="row" style="justify-content:space-between;">
-      <code id="m-iconify" style="flex:1; overflow:auto;"></code>
-      <button class="btn primary" id="m-copy-iconify">Copiar</button>
-    </div>
-    <div class="row" style="justify-content:space-between;">
-      <span style="font-size:.8rem; color:var(--muted);">SVG inline com as cores atuais</span>
-      <div class="row">
-        <button class="btn" id="m-copy-svg">Copiar SVG</button>
-        <button class="btn" id="m-dl-svg">Baixar .svg</button>
+    <div class="modal-grid">
+      <div class="stage" id="m-preview" style="height:136px;"></div>
+      <div class="scale-box">
+        <span style="font-size:.74rem; font-weight:600; color:var(--muted);">Escalas de referência</span>
+        <div class="scale-icons" id="m-scales"></div>
+        <div class="scale-labels"><span>16</span><span>20</span><span>24</span><span>32</span><span>48px</span></div>
       </div>
     </div>
-    <pre id="m-svg-code"></pre>
+    <div style="display:grid; gap:6px;">
+      <span style="font-size:.76rem; font-weight:600; color:var(--muted);">Snippet Iconify</span>
+      <div class="row" style="justify-content:space-between;">
+        <code id="m-iconify" style="flex:1; overflow:auto; padding:9px 11px;"></code>
+        <button class="btn primary" id="m-copy-iconify">Copiar</button>
+      </div>
+    </div>
+    <div style="display:grid; gap:6px;">
+      <div class="row" style="justify-content:space-between;">
+        <span style="font-size:.76rem; font-weight:600; color:var(--muted);" id="m-svg-label">SVG inline</span>
+        <div class="row">
+          <button class="btn pill" id="m-copy-svg">Copiar SVG</button>
+          <button class="btn pill" id="m-dl-svg">Baixar .svg</button>
+        </div>
+      </div>
+      <pre id="m-svg-code"></pre>
+    </div>
   </div>
 </div>
 <div id="toast"></div>
@@ -175,6 +538,7 @@
   let currentPrefix = DATA.prefix;
   let state = { q: '', filter: 'all', dim: 'all', size: 40, stage: 'auto' };
   let activeName = null;
+  let activeMode = 'recolor';
   let uid = 0;
 
   const PRESETS = {
@@ -188,6 +552,12 @@
     primary:'Primária', primary_dark:'Prim. escura', primary_mid:'Prim. média', primary_light:'Prim. clara', primary_soft:'Prim. suave',
     accent:'Destaque', accent_dark:'Dest. escura', accent_deep:'Dest. profunda', accent_light:'Dest. clara', accent_soft:'Dest. suave',
     white:'Branco', carbon:'Grafite', black:'Preto', neutral_mid:'Neutra média', neutral_dark:'Neutra escura'
+  };
+
+  const CAT_LABELS = {
+    usuarios:'usuários', documentos:'documentos', comunicacao:'comunicação', navegacao:'navegação',
+    acoes:'ações/ui', calendario:'calendário', financas:'finanças', midia:'mídia', dados:'dados',
+    seguranca:'segurança', tecnologia:'tecnologia', apps:'apps', edificios:'edifícios', geral:'geral'
   };
 
   function hexToHsl(hex) {
@@ -226,8 +596,6 @@
     });
   }
 
-  let activeMode = 'recolor';
-
   function renderSvg(name, size, suffix='', mode='recolor') {
     const icon = mode === 'colorido' ? DATA.colorido[name] : DATA.icons[name];
     let body = mode === 'colorido' ? icon.body : recolorBody(icon.body);
@@ -243,18 +611,41 @@
   function toast(msg) {
     const t = document.getElementById('toast');
     t.textContent = msg; t.classList.add('show');
-    clearTimeout(window.__tt); window.__tt = setTimeout(() => t.classList.remove('show'), 1600);
+    clearTimeout(window.__tt); window.__tt = setTimeout(() => t.classList.remove('show'), 1700);
   }
 
   function copy(text, msg) {
-    navigator.clipboard?.writeText(text).then(() => toast(msg));
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(text).then(() => toast(msg)).catch(() => fallbackCopy(text, msg));
+    } else {
+      fallbackCopy(text, msg);
+    }
+  }
+  function fallbackCopy(text, msg) {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove(); toast(msg);
+  }
+
+  function updateCategoryCounts() {
+    const counts = { all: Object.keys(DATA.icons).length, colorido: Object.keys(DATA.colorido || {}).length };
+    for (const info of Object.values(DATA.icons)) {
+      counts[info.category] = (counts[info.category] || 0) + 1;
+    }
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      const key = btn.dataset.filter;
+      const base = btn.dataset.label || btn.textContent.trim();
+      btn.dataset.label = base;
+      const c = counts[key] || 0;
+      btn.innerHTML = `${base} <span class="cnt">${c}</span>`;
+    });
   }
 
   function renderTokenFields() {
     const grid = document.getElementById('token-grid');
     grid.innerHTML = Object.entries(currentPalette).map(([token, hex]) => `
       <div class="token-field">
-        <label><span>${TOKEN_LABELS[token] || token}</span><span style="font-family:monospace;">${token}</span></label>
+        <label><span>${TOKEN_LABELS[token] || token}</span><span>${token}</span></label>
         <div class="color-input-wrap">
           <input type="color" data-token="${token}" value="${hex}">
           <input type="text" data-token-hex="${token}" value="${hex}">
@@ -269,7 +660,7 @@
         grid.querySelector(`input[data-token-hex="${tok}"]`).value = val;
         if (tok === 'primary') document.getElementById('quick-primary').value = val;
         if (tok === 'accent') document.getElementById('quick-accent').value = val;
-        renderGrid(); if (activeName) openModal(activeName);
+        renderGrid(); if (activeName) openModal(activeName, activeMode);
       });
     });
     grid.querySelectorAll('input[type="text"]').forEach(inp => {
@@ -279,7 +670,7 @@
         if (/^#[0-9A-F]{6}$/.test(val)) {
           currentPalette[tok] = val;
           grid.querySelector(`input[data-token="${tok}"]`).value = val;
-          renderGrid(); if (activeName) openModal(activeName);
+          renderGrid(); if (activeName) openModal(activeName, activeMode);
         }
       });
     });
@@ -291,36 +682,44 @@
 
   function renderGrid() {
     const cls = state.stage === 'auto' ? '' : state.stage;
+    const gridEl = document.getElementById('grid');
     if (state.filter === 'colorido') {
       const allColorido = Object.keys(DATA.colorido || {}).sort();
       const names = allColorido.filter(n => n.includes(state.q) && matchesDim(DATA.colorido[n]));
-      document.getElementById('stat-label').textContent = `${names.length} de ${allColorido.length} ícones (Colorido original)`;
-      document.getElementById('grid').innerHTML = names.map(name => `<button class="card" data-name="${name}" data-mode="colorido">
+      document.getElementById('stat-label').textContent = `Exibindo ${names.length} de ${allColorido.length} ícones (Colorido original)`;
+      if (!names.length) {
+        gridEl.innerHTML = `<div class="empty-state">Nenhum ícone encontrado para o filtro atual.</div>`;
+        return;
+      }
+      gridEl.innerHTML = names.map(name => `<button class="card" data-name="${name}" data-mode="colorido">
         <div class="stage ${cls}">${renderSvg(name, state.size, 'fc'+(++uid), 'colorido')}</div>
-        <span style="font-size:.78rem; font-family:ui-monospace,monospace;">${name}</span>
+        <span class="card-name" title="${name}">${name}</span>
         <span class="badge">colorido · ${DATA.colorido[name].width}px</span>
       </button>`).join('');
-      document.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => openModal(c.dataset.name, c.dataset.mode)));
+      gridEl.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => openModal(c.dataset.name, c.dataset.mode)));
       return;
     }
-    const names = Object.keys(DATA.icons).sort().filter(n =>
+    const allNames = Object.keys(DATA.icons).sort();
+    const names = allNames.filter(n =>
       n.includes(state.q) &&
       (state.filter === 'all' || DATA.icons[n].category === state.filter) &&
       matchesDim(DATA.icons[n])
     );
-    document.getElementById('stat-label').textContent = `${names.length} de ${Object.keys(DATA.icons).length} ícones`;
-    const catLabels = { usuarios:'usuários', documentos:'documentos', comunicacao:'comunicação', navegacao:'navegação', acoes:'ações/ui', calendario:'calendário', financas:'finanças', midia:'mídia', dados:'dados', seguranca:'segurança', tecnologia:'tecnologia', apps:'apps', edificios:'edifícios', geral:'geral' };
-    document.getElementById('grid').innerHTML = names.map(name => {
+    document.getElementById('stat-label').textContent = `Exibindo ${names.length} de ${allNames.length} ícones`;
+    if (!names.length) {
+      gridEl.innerHTML = `<div class="empty-state">Nenhum ícone encontrado para o filtro atual.</div>`;
+      return;
+    }
+    gridEl.innerHTML = names.map(name => {
       const icon = DATA.icons[name];
-      const cat = icon.category;
-      const label = catLabels[cat] || cat;
+      const label = CAT_LABELS[icon.category] || icon.category;
       return `<button class="card" data-name="${name}" data-mode="recolor">
         <div class="stage ${cls}">${renderSvg(name, state.size, 'g'+(++uid), 'recolor')}</div>
-        <span style="font-size:.78rem; font-family:ui-monospace,monospace;">${name}</span>
+        <span class="card-name" title="${name}">${name}</span>
         <span class="badge">${label}</span>
       </button>`;
     }).join('');
-    document.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => openModal(c.dataset.name, c.dataset.mode)));
+    gridEl.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => openModal(c.dataset.name, c.dataset.mode)));
   }
 
   function openModal(name, mode='recolor') {
@@ -329,10 +728,12 @@
     const icon = mode === 'colorido' ? DATA.colorido[name] : DATA.icons[name];
     const slug = mode === 'colorido' ? `fluent-color:${name}` : `${currentPrefix}:${name}`;
     document.getElementById('m-name').textContent = name;
-    document.getElementById('m-slug').textContent = slug;
+    document.getElementById('m-slug').textContent = `${slug} · ${icon.width}×${icon.height}px`;
     document.getElementById('m-preview').className = 'stage ' + (state.stage === 'auto' ? '' : state.stage);
     document.getElementById('m-preview').innerHTML = renderSvg(name, 88, 'm'+(++uid), mode);
+    document.getElementById('m-scales').innerHTML = [16,20,24,32,48].map(sz => renderSvg(name, sz, `sc${sz}-${++uid}`, mode)).join('');
     document.getElementById('m-iconify').textContent = `<iconify-icon icon="${slug}"></iconify-icon>`;
+    document.getElementById('m-svg-label').textContent = mode === 'colorido' ? 'SVG original (Microsoft Fluent Color)' : `SVG inline (${icon.width}×${icon.height} com cores atuais)`;
     document.getElementById('m-svg-code').textContent = renderSvg(name, icon.width, '', mode);
     document.getElementById('modal').classList.add('open');
   }
@@ -361,9 +762,13 @@
   document.querySelectorAll('.stage-btn').forEach(b => b.addEventListener('click', () => {
     state.stage = b.dataset.stage;
     document.querySelectorAll('.stage-btn').forEach(x => x.classList.toggle('primary', x === b));
-    renderGrid(); if (activeName) openModal(activeName);
+    renderGrid(); if (activeName) openModal(activeName, activeMode);
   }));
-  document.getElementById('toggle-theme').addEventListener('click', () => document.body.classList.toggle('dark'));
+  document.getElementById('toggle-theme').addEventListener('click', () => {
+    const isDark = document.body.classList.toggle('dark');
+    document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+    document.getElementById('theme-label').textContent = isDark ? 'Claro' : 'Escuro';
+  });
   document.getElementById('apply-quick').addEventListener('click', () => {
     const [ph, ps, pl] = hexToHsl(document.getElementById('quick-primary').value);
     const [ah, as, al] = hexToHsl(document.getElementById('quick-accent').value);
@@ -377,9 +782,9 @@
     currentPalette.accent_deep = hslToHex(ah, as, Math.max(12, al-24));
     currentPalette.accent_light = hslToHex(ah, Math.max(30, as-10), Math.min(80, al+20));
     currentPalette.accent_soft = hslToHex(ah, Math.max(30, as-5), 90);
-    renderTokenFields(); renderGrid(); toast('Tons gerados com sucesso!');
+    renderTokenFields(); renderGrid(); toast('Tons gerados automaticamente!');
   });
-  document.getElementById('preset-default').addEventListener('click', () => { currentPalette = {...PRESETS.default}; renderTokenFields(); renderGrid(); toast('Preset: Roxo/Verde'); });
+  document.getElementById('preset-default').addEventListener('click', () => { currentPalette = {...PRESETS.default}; renderTokenFields(); renderGrid(); toast('Preset: Padrão'); });
   document.getElementById('preset-ocean').addEventListener('click', () => { currentPalette = {...PRESETS.ocean}; renderTokenFields(); renderGrid(); toast('Preset: Oceano'); });
   document.getElementById('preset-solar').addEventListener('click', () => { currentPalette = {...PRESETS.solar}; renderTokenFields(); renderGrid(); toast('Preset: Solar'); });
   document.getElementById('preset-forest').addEventListener('click', () => { currentPalette = {...PRESETS.forest}; renderTokenFields(); renderGrid(); toast('Preset: Floresta'); });
@@ -389,8 +794,10 @@
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'palette.json'; a.click(); URL.revokeObjectURL(a.href);
     toast('palette.json exportado!');
   });
-  document.getElementById('m-close').addEventListener('click', () => { document.getElementById('modal').classList.remove('open'); activeName = null; });
-  document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') { document.getElementById('modal').classList.remove('open'); activeName = null; } });
+  const closeModal = () => { document.getElementById('modal').classList.remove('open'); activeName = null; };
+  document.getElementById('m-close').addEventListener('click', closeModal);
+  document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
   document.getElementById('m-copy-iconify').addEventListener('click', () => copy(document.getElementById('m-iconify').textContent, 'Snippet Iconify copiado!'));
   document.getElementById('m-copy-svg').addEventListener('click', () => {
     const icon = activeMode === 'colorido' ? DATA.colorido[activeName] : DATA.icons[activeName];
@@ -400,8 +807,16 @@
     const icon = activeMode === 'colorido' ? DATA.colorido[activeName] : DATA.icons[activeName];
     const blob = new Blob([renderSvg(activeName, icon.width, '', activeMode)], {type:'image/svg+xml'});
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = activeName + '.svg'; a.click(); URL.revokeObjectURL(a.href);
+    toast(`Baixado: ${activeName}.svg`);
   });
 
+  const toTop = document.getElementById('to-top');
+  window.addEventListener('scroll', () => toTop.classList.toggle('show', window.scrollY > 360));
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  const brandIcon = DATA.icons['apps-24'] ? 'apps-24' : Object.keys(DATA.icons)[0];
+  if (brandIcon) document.getElementById('brand-mark').innerHTML = renderSvg(brandIcon, 24, 'brand', 'recolor');
+  updateCategoryCounts();
   renderTokenFields();
   renderGrid();
 </script>
