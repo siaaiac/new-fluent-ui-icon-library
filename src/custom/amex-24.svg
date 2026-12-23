@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="amex-bg" x1="2.5" y1="2.5" x2="21.5" y2="21.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+  </defs>
+  <rect x="2.5" y="2.5" width="19" height="19" rx="2.8" fill="url(#amex-bg)"/>
+  <path d="M10.4 6.6h3.2l1 2.2 1-2.2h5.9v5.2H10.1l-.45-1.1-.45 1.1H7.5l2.9-5.2Z" fill="#FCFCFC"/>
+  <path d="M10.95 7.5 9.1 11.1h1.15l.35-.75h1.55l.35.75h1.15L11.8 7.5h-.85Zm.43 1.2.42.9h-.84l.42-.9Z" fill="#3E0E89"/>
+  <path d="M14.15 7.5v3.6h1.02V8.9l.88 2.2h.78l.88-2.2v2.2h1.02V7.5h-1.45l-.84 2.1-.84-2.1h-1.45Z" fill="#3E0E89"/>
+  <path d="M9.6 12.6h11.9v5.1H9.6v-5.1Z" fill="#FCFCFC"/>
+  <path d="M10.6 13.4V17h3.2v-.86h-2.18v-.54h2.1v-.82h-2.1v-.52h2.18v-.86h-3.2Z" fill="#3E0E89"/>
+  <path d="M14.2 13.4 15.65 15.2 14.15 17h1.26l.9-1.1.9 1.1h1.28l-1.5-1.8 1.45-1.8h-1.26l-.87 1.08-.87-1.08H14.2Z" fill="#3E0E89"/>
+</svg>

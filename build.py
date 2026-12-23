@@ -167,7 +167,7 @@ def categorize_icon(name: str, is_custom: bool = False) -> str:
         return "navegacao"
     if re.search(r"^(calendar|shifts)", name):
         return "calendario"
-    if re.search(r"^(briefcase|building-store|certificate|coin-|gift|premium|reward|ribbon|savings|trophy|vault|wallet|pix|visa|mastercard|hipercard|hiper|banesecard|elo|boleto|credit-card|bank|money|dollar|calculator|cart|shopping-bag|barcode|qr-code|tag)", name):
+    if re.search(r"^(briefcase|building-store|certificate|coin-|gift|premium|reward|ribbon|savings|trophy|vault|wallet|pix|visa|mastercard|amex|hipercard|hiper|banesecard|elo|boleto|credit-card|bank|money|dollar|calculator|cart|shopping-bag|barcode|qr-code|tag)", name):
         return "financas"
     if re.search(r"^(camera|image|slide-text|play|pause|stop|volume-|music|film)", name):
         return "midia"
