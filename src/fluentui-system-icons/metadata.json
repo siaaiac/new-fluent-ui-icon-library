@@ -2,7 +2,14 @@
   "source": "https://github.com/microsoft/fluentui-system-icons",
   "collection": "fluent-color",
   "license": "MIT",
-  "size": "24x24",
-  "count": 196,
-  "note": "Original unmodified Fluent UI System Color SVGs imported locally."
+  "sizes": {
+    "16": 157,
+    "20": 196,
+    "24": 196,
+    "28": 106,
+    "32": 143,
+    "48": 92
+  },
+  "count": 890,
+  "note": "All original unmodified Fluent UI System Color SVGs across all sizes imported locally."
 }

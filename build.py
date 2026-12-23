@@ -95,23 +95,52 @@ def recolor_body(name: str, body: str) -> str:
     )
 
 
+def parse_svg_dims(content: str) -> tuple[int, int]:
+    vb = re.search(r'viewBox="0\s+0\s+(\d+)\s+(\d+)"', content, re.I)
+    if vb:
+        return int(vb.group(1)), int(vb.group(2))
+    mw = re.search(r'width="(\d+)"', content, re.I)
+    mh = re.search(r'height="(\d+)"', content, re.I)
+    if mw and mh:
+        return int(mw.group(1)), int(mh.group(1))
+    return CONFIG["width"], CONFIG["height"]
+
+
 def fetch_source_icons() -> dict[str, dict]:
     source = CONFIG["source_collection"]
     names = CONFIG.get("icons", [])
     if not names:
         return {}
-    url = f"https://api.iconify.design/{source}.json?icons={','.join(names)}"
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    data = json.loads(urllib.request.urlopen(req).read().decode("utf-8"))
-    raw = data.get("icons", {})
     out = {}
-    for name in sorted(raw):
-        out[name] = {
-            "body": recolor_body(name, raw[name]["body"]),
-            "width": raw[name].get("width", data.get("width", CONFIG["width"])),
-            "height": raw[name].get("height", data.get("height", CONFIG["height"])),
-        }
-    return out
+    missing = []
+    for name in sorted(names):
+        local_svg = FLUENT_DIR / f"{name}.svg"
+        if local_svg.exists():
+            content = local_svg.read_text(encoding="utf-8")
+            m = re.search(r"<svg[^>]*>(.*)</svg>", content, re.S | re.I)
+            body = m.group(1).strip() if m else content.strip()
+            w, h = parse_svg_dims(content)
+            out[name] = {
+                "body": recolor_body(name, body),
+                "width": w,
+                "height": h,
+            }
+        else:
+            missing.append(name)
+
+    for i in range(0, len(missing), 50):
+        chunk = ",".join(missing[i : i + 50])
+        url = f"https://api.iconify.design/{source}.json?icons={chunk}"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        data = json.loads(urllib.request.urlopen(req).read().decode("utf-8"))
+        raw = data.get("icons", {})
+        for name in sorted(raw):
+            out[name] = {
+                "body": recolor_body(name, raw[name]["body"]),
+                "width": raw[name].get("width", data.get("width", CONFIG["width"])),
+                "height": raw[name].get("height", data.get("height", CONFIG["height"])),
+            }
+    return dict(sorted(out.items()))
 
 
 def load_custom_icons() -> dict[str, dict]:
@@ -122,16 +151,17 @@ def load_custom_icons() -> dict[str, dict]:
         content = svg_file.read_text(encoding="utf-8")
         m = re.search(r"<svg[^>]*>(.*)</svg>", content, re.S | re.I)
         body = m.group(1).strip() if m else content.strip()
+        w, h = parse_svg_dims(content)
         name = svg_file.stem
         out[name] = {
             "body": namespace_ids(name, body),
-            "width": CONFIG["width"],
-            "height": CONFIG["height"],
+            "width": w,
+            "height": h,
         }
     return out
 
 
-def categorize_icon(name: str, is_custom: bool) -> str:
+def categorize_icon(name: str, is_custom: bool = False) -> str:
     if re.search(r"^(whatsapp|apps|approvals-app)", name):
         return "apps"
     if re.search(r"^(agents|bot|cloud|code|laptop|phone-laptop|wifi|molecule)", name):
@@ -140,7 +170,7 @@ def categorize_icon(name: str, is_custom: bool) -> str:
         return "seguranca"
     if re.search(r"^(chart-multiple|data-|database|gauge|poll|arrow-trending-lines|number-symbol-square|board)", name):
         return "dados"
-    if re.search(r"^(building-24|building-government|building-multiple|library)", name):
+    if re.search(r"^(building-\d+|building-government|building-multiple|library)", name):
         return "edificios"
     if re.search(r"^(person|people|guest|contact-card|building-people|org|checkbox-person|layer-diagonal-person|patient|scan-person|diversity)", name):
         return "usuarios"
@@ -169,11 +199,12 @@ def load_fluent_original_icons() -> dict[str, dict]:
         content = svg_file.read_text(encoding="utf-8")
         m = re.search(r"<svg[^>]*>(.*)</svg>", content, re.S | re.I)
         body = m.group(1).strip() if m else content.strip()
+        w, h = parse_svg_dims(content)
         name = svg_file.stem
         out[name] = {
             "body": namespace_ids(f"fc-{name}", body),
-            "width": CONFIG["width"],
-            "height": CONFIG["height"],
+            "width": w,
+            "height": h,
         }
     return out
 
@@ -316,18 +347,31 @@ def build_preview_html(
       <button class="btn filter-btn" data-filter="apps">Apps</button>
       <button class="btn filter-btn" data-filter="edificios">Edifícios</button>
       <button class="btn filter-btn" data-filter="geral">Geral</button>
-      <button class="btn filter-btn" data-filter="custom">Custom</button>
     </div>
-    <label class="row" style="font-size:.82rem; color:var(--muted);">
-      Tamanho
-      <input type="range" id="size-range" min="20" max="72" step="2" value="40">
-      <span id="size-val" style="font-family:ui-monospace,monospace;">40px</span>
-    </label>
-    <div class="row">
-      <button class="btn primary stage-btn" data-stage="auto">Auto</button>
-      <button class="btn stage-btn" data-stage="light">Claro</button>
-      <button class="btn stage-btn" data-stage="dark">Escuro</button>
-      <button class="btn stage-btn" data-stage="checker">Grade</button>
+    <div class="row" style="width:100%; padding-top:8px; border-top:1px solid var(--border); justify-content:space-between;">
+      <div class="row">
+        <span style="font-size:.82rem; color:var(--muted);">Dimensão:</span>
+        <button class="btn primary dim-btn" data-dim="all">Todas</button>
+        <button class="btn dim-btn" data-dim="16">16px</button>
+        <button class="btn dim-btn" data-dim="20">20px</button>
+        <button class="btn dim-btn" data-dim="24">24px</button>
+        <button class="btn dim-btn" data-dim="28">28px</button>
+        <button class="btn dim-btn" data-dim="32">32px</button>
+        <button class="btn dim-btn" data-dim="48">48px</button>
+      </div>
+      <div class="row">
+        <label class="row" style="font-size:.82rem; color:var(--muted);">
+          Zoom
+          <input type="range" id="size-range" min="20" max="72" step="2" value="40">
+          <span id="size-val" style="font-family:ui-monospace,monospace;">40px</span>
+        </label>
+        <div class="row">
+          <button class="btn primary stage-btn" data-stage="auto">Auto</button>
+          <button class="btn stage-btn" data-stage="light">Claro</button>
+          <button class="btn stage-btn" data-stage="dark">Escuro</button>
+          <button class="btn stage-btn" data-stage="checker">Grade</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -365,7 +409,7 @@ def build_preview_html(
   const BASE_PALETTE = {{ ...DATA.palette }};
   let currentPalette = {{ ...DATA.palette }};
   let currentPrefix = DATA.prefix;
-  let state = {{ q: '', filter: 'all', size: 40, stage: 'auto' }};
+  let state = {{ q: '', filter: 'all', dim: 'all', size: 40, stage: 'auto' }};
   let activeName = null;
   let uid = 0;
 
@@ -477,35 +521,39 @@ def build_preview_html(
     }});
   }}
 
+  function matchesDim(icon) {{
+    return state.dim === 'all' || String(icon.width) === state.dim;
+  }}
+
   function renderGrid() {{
     const cls = state.stage === 'auto' ? '' : state.stage;
     if (state.filter === 'colorido') {{
-      const names = Object.keys(DATA.colorido || {{}}).sort().filter(n => n.includes(state.q));
-      document.getElementById('stat-label').textContent = `${{names.length}} de ${{Object.keys(DATA.colorido || {{}}).length}} ícones (Colorido original)`;
+      const allColorido = Object.keys(DATA.colorido || {{}}).sort();
+      const names = allColorido.filter(n => n.includes(state.q) && matchesDim(DATA.colorido[n]));
+      document.getElementById('stat-label').textContent = `${{names.length}} de ${{allColorido.length}} ícones (Colorido original)`;
       document.getElementById('grid').innerHTML = names.map(name => `<button class="card" data-name="${{name}}" data-mode="colorido">
         <div class="stage ${{cls}}">${{renderSvg(name, state.size, 'fc'+(++uid), 'colorido')}}</div>
         <span style="font-size:.78rem; font-family:ui-monospace,monospace;">${{name}}</span>
-        <span class="badge">colorido</span>
+        <span class="badge">colorido · ${{DATA.colorido[name].width}}px</span>
       </button>`).join('');
       document.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => openModal(c.dataset.name, c.dataset.mode)));
       return;
     }}
     const names = Object.keys(DATA.icons).sort().filter(n =>
-      n.includes(state.q) && (
-        state.filter === 'all' ||
-        (state.filter === 'custom' ? DATA.icons[n].origin === 'custom' : DATA.icons[n].category === state.filter)
-      )
+      n.includes(state.q) &&
+      (state.filter === 'all' || DATA.icons[n].category === state.filter) &&
+      matchesDim(DATA.icons[n])
     );
     document.getElementById('stat-label').textContent = `${{names.length}} de ${{Object.keys(DATA.icons).length}} ícones`;
-    const catLabels = {{ usuarios:'usuários', documentos:'documentos', comunicacao:'comunicação', navegacao:'navegação', acoes:'ações/ui', calendario:'calendário', financas:'finanças', midia:'mídia', dados:'dados', seguranca:'segurança', tecnologia:'tecnologia', apps:'apps', edificios:'edifícios', geral:'geral', custom:'custom' }};
+    const catLabels = {{ usuarios:'usuários', documentos:'documentos', comunicacao:'comunicação', navegacao:'navegação', acoes:'ações/ui', calendario:'calendário', financas:'finanças', midia:'mídia', dados:'dados', seguranca:'segurança', tecnologia:'tecnologia', apps:'apps', edificios:'edifícios', geral:'geral' }};
     document.getElementById('grid').innerHTML = names.map(name => {{
-      const cat = DATA.icons[name].category;
-      const isCustom = DATA.icons[name].origin === 'custom';
-      const label = isCustom ? `${{catLabels[cat] || cat}} · custom` : (catLabels[cat] || cat);
+      const icon = DATA.icons[name];
+      const cat = icon.category;
+      const label = catLabels[cat] || cat;
       return `<button class="card" data-name="${{name}}" data-mode="recolor">
         <div class="stage ${{cls}}">${{renderSvg(name, state.size, 'g'+(++uid), 'recolor')}}</div>
         <span style="font-size:.78rem; font-family:ui-monospace,monospace;">${{name}}</span>
-        <span class="badge ${{isCustom ? 'custom' : ''}}">${{label}}</span>
+        <span class="badge">${{label}}</span>
       </button>`;
     }}).join('');
     document.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => openModal(c.dataset.name, c.dataset.mode)));
@@ -514,13 +562,14 @@ def build_preview_html(
   function openModal(name, mode='recolor') {{
     activeName = name;
     activeMode = mode;
+    const icon = mode === 'colorido' ? DATA.colorido[name] : DATA.icons[name];
     const slug = mode === 'colorido' ? `fluent-color:${{name}}` : `${{currentPrefix}}:${{name}}`;
     document.getElementById('m-name').textContent = name;
     document.getElementById('m-slug').textContent = slug;
     document.getElementById('m-preview').className = 'stage ' + (state.stage === 'auto' ? '' : state.stage);
     document.getElementById('m-preview').innerHTML = renderSvg(name, 88, 'm'+(++uid), mode);
     document.getElementById('m-iconify').textContent = `<iconify-icon icon="${{slug}}"></iconify-icon>`;
-    document.getElementById('m-svg-code').textContent = renderSvg(name, 24, '', mode);
+    document.getElementById('m-svg-code').textContent = renderSvg(name, icon.width, '', mode);
     document.getElementById('modal').classList.add('open');
   }}
 
@@ -528,7 +577,7 @@ def build_preview_html(
   document.getElementById('prefix-input').addEventListener('input', e => {{
     currentPrefix = e.target.value.trim() || 'custom-color';
     document.getElementById('header-prefix').textContent = currentPrefix;
-    if (activeName) openModal(activeName);
+    if (activeName) openModal(activeName, activeMode);
   }});
   document.getElementById('size-range').addEventListener('input', e => {{
     state.size = Number(e.target.value);
@@ -538,6 +587,11 @@ def build_preview_html(
   document.querySelectorAll('.filter-btn').forEach(b => b.addEventListener('click', () => {{
     state.filter = b.dataset.filter;
     document.querySelectorAll('.filter-btn').forEach(x => x.classList.toggle('primary', x === b));
+    renderGrid();
+  }}));
+  document.querySelectorAll('.dim-btn').forEach(b => b.addEventListener('click', () => {{
+    state.dim = b.dataset.dim;
+    document.querySelectorAll('.dim-btn').forEach(x => x.classList.toggle('primary', x === b));
     renderGrid();
   }}));
   document.querySelectorAll('.stage-btn').forEach(b => b.addEventListener('click', () => {{
@@ -574,9 +628,13 @@ def build_preview_html(
   document.getElementById('m-close').addEventListener('click', () => {{ document.getElementById('modal').classList.remove('open'); activeName = null; }});
   document.getElementById('modal').addEventListener('click', e => {{ if (e.target.id === 'modal') {{ document.getElementById('modal').classList.remove('open'); activeName = null; }} }});
   document.getElementById('m-copy-iconify').addEventListener('click', () => copy(document.getElementById('m-iconify').textContent, 'Snippet Iconify copiado!'));
-  document.getElementById('m-copy-svg').addEventListener('click', () => copy(renderSvg(activeName, 24, '', activeMode), 'SVG copiado!'));
+  document.getElementById('m-copy-svg').addEventListener('click', () => {{
+    const icon = activeMode === 'colorido' ? DATA.colorido[activeName] : DATA.icons[activeName];
+    copy(renderSvg(activeName, icon.width, '', activeMode), 'SVG copiado!');
+  }});
   document.getElementById('m-dl-svg').addEventListener('click', () => {{
-    const blob = new Blob([renderSvg(activeName, 24, '', activeMode)], {{type:'image/svg+xml'}});
+    const icon = activeMode === 'colorido' ? DATA.colorido[activeName] : DATA.icons[activeName];
+    const blob = new Blob([renderSvg(activeName, icon.width, '', activeMode)], {{type:'image/svg+xml'}});
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = activeName + '.svg'; a.click(); URL.revokeObjectURL(a.href);
   }});
 
