@@ -197,6 +197,50 @@ def load_fluent_original_icons() -> dict[str, dict]:
     return out
 
 
+TARGET_SIZES = (16, 20, 24, 28, 32, 48)
+
+
+def ensure_all_sizes(icons: dict[str, dict], sizes: tuple[int, ...] = TARGET_SIZES) -> dict[str, dict]:
+    """Garante que todo ícone base tenha variantes em 16, 20, 24, 28, 32 e 48px.
+
+    Variantes nativas existentes são preservadas sem alteração; variantes ausentes
+    são geradas por escala vetorial a partir do tamanho nativo mais próximo.
+    """
+    bases: dict[str, dict[int, dict]] = {}
+    for name, info in icons.items():
+        m = re.match(r"^(.+)-(\d+)$", name)
+        if not m:
+            continue
+        base, sz = m.group(1), int(m.group(2))
+        bases.setdefault(base, {})[sz] = info
+
+    out = dict(icons)
+    generated = 0
+    for base, available in sorted(bases.items()):
+        for target in sizes:
+            key = f"{base}-{target}"
+            if key in out:
+                continue
+            # Prefere o tamanho nativo mais próximo (desempate pelo maior detalhe)
+            src_size = min(
+                available.keys(),
+                key=lambda s: (abs(s - target), -s),
+            )
+            src = available[src_size]
+            scale = target / float(src["width"])
+            scale_str = f"{scale:.6f}".rstrip("0").rstrip(".")
+            body = namespace_ids(f"{base}-{target}", src["body"])
+            out[key] = {
+                "body": f'<g transform="scale({scale_str})">{body}</g>',
+                "width": target,
+                "height": target,
+            }
+            generated += 1
+
+    print(f"Tamanhos padronizados: {generated} variante(s) gerada(s) ({len(bases)} bases × {len(sizes)} tamanhos)")
+    return dict(sorted(out.items()))
+
+
 def build_preview_html(
     prefix: str,
     icons: dict[str, dict],
@@ -1054,6 +1098,7 @@ def main() -> None:
     icons = fetch_source_icons()
     custom_icons = load_custom_icons()
     icons.update(custom_icons)
+    icons = ensure_all_sizes(icons)
     colorido_icons = load_fluent_original_icons()
 
     collection = {
