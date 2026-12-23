@@ -1,0 +1,12 @@
+{
+  "name": "fluent-color-icon-library",
+  "version": "1.0.0",
+  "description": "Biblioteca personalizável de ícones coloridos baseada em Fluent UI System Color.",
+  "main": "dist/icons.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "python build.py"
+  }
+}

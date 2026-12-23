@@ -1,0 +1,17 @@
+{
+  "primary": "#3E0E89",
+  "primary_dark": "#23005D",
+  "primary_mid": "#7644C8",
+  "primary_light": "#B595EC",
+  "primary_soft": "#EEE2FF",
+  "accent": "#2AD100",
+  "accent_dark": "#23B100",
+  "accent_deep": "#146C00",
+  "accent_light": "#76E858",
+  "accent_soft": "#BFFFAF",
+  "white": "#FCFCFC",
+  "carbon": "#1A1A1A",
+  "black": "#020202",
+  "neutral_mid": "#C4B5DC",
+  "neutral_dark": "#594A73"
+}

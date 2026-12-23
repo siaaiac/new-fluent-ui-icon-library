@@ -1,0 +1,25 @@
+{
+  "prefix": "custom-color",
+  "source_collection": "fluent-color",
+  "width": 24,
+  "height": 24,
+  "icons": [
+    "alert-24",
+    "apps-24",
+    "book-open-24",
+    "building-store-24",
+    "calendar-24",
+    "calendar-data-bar-24",
+    "certificate-24",
+    "chat-multiple-24",
+    "clipboard-text-edit-24",
+    "data-area-24",
+    "document-text-24",
+    "home-24",
+    "notebook-24",
+    "people-24",
+    "person-24",
+    "settings-24",
+    "shield-checkmark-24"
+  ]
+}
