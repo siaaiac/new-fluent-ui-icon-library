@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="paper-top" x1="7" y1="2.5" x2="17" y2="8.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FCFCFC"/>
+      <stop offset="1" stop-color="#EEE2FF"/>
+    </linearGradient>
+    <linearGradient id="body" x1="3" y1="7.5" x2="21" y2="17.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="paper-bot" x1="7" y1="14" x2="17" y2="21.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FCFCFC"/>
+      <stop offset="1" stop-color="#C4B5DC"/>
+    </linearGradient>
+  </defs>
+  <rect x="6.5" y="2.5" width="11" height="6.5" rx="1.5" fill="url(#paper-top)"/>
+  <rect x="2.5" y="7.5" width="19" height="10" rx="2.75" fill="url(#body)"/>
+  <circle cx="17.75" cy="11" r="1.15" fill="#76E858"/>
+  <rect x="6.5" y="13.5" width="11" height="8" rx="1.5" fill="url(#paper-bot)"/>
+  <rect x="8.75" y="16" width="6.5" height="1.25" rx="0.625" fill="#594A73"/>
+  <rect x="8.75" y="18.5" width="4.5" height="1.25" rx="0.625" fill="#594A73"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="pin" x1="5" y1="2" x2="19" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B595EC"/>
+      <stop offset="0.5" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="dot" x1="9" y1="6.5" x2="15" y2="12.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#BFFFAF"/>
+      <stop offset="1" stop-color="#2AD100"/>
+    </linearGradient>
+  </defs>
+  <path d="M12 2.25A7.25 7.25 0 0 0 4.75 9.5c0 4.92 5.42 10.67 6.53 11.79a1 1 0 0 0 1.44 0c1.11-1.12 6.53-6.87 6.53-11.79A7.25 7.25 0 0 0 12 2.25Z" fill="url(#pin)"/>
+  <circle cx="12" cy="9.5" r="3" fill="url(#dot)"/>
+</svg>

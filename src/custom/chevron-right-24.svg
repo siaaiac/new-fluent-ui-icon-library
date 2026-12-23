@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="chev" x1="8" y1="4" x2="16.5" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B595EC"/>
+      <stop offset="0.55" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+  </defs>
+  <path d="M8.12 4.38a1.35 1.35 0 0 1 1.91 0l6.67 6.66a1.35 1.35 0 0 1 0 1.92l-6.67 6.66a1.35 1.35 0 1 1-1.91-1.91L13.83 12 8.12 6.29a1.35 1.35 0 0 1 0-1.91Z" fill="url(#chev)"/>
+</svg>

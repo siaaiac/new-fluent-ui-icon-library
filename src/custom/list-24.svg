@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="lines" x1="7" y1="5" x2="21" y2="19" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B595EC"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="dots" x1="3" y1="5" x2="6.5" y2="19" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#76E858"/>
+      <stop offset="1" stop-color="#2AD100"/>
+    </linearGradient>
+  </defs>
+  <circle cx="4.75" cy="6.5" r="1.65" fill="url(#dots)"/>
+  <circle cx="4.75" cy="12" r="1.65" fill="url(#dots)"/>
+  <circle cx="4.75" cy="17.5" r="1.65" fill="url(#dots)"/>
+  <rect x="8.25" y="5.1" width="12.75" height="2.8" rx="1.4" fill="url(#lines)"/>
+  <rect x="8.25" y="10.6" width="12.75" height="2.8" rx="1.4" fill="url(#lines)"/>
+  <rect x="8.25" y="16.1" width="9.5" height="2.8" rx="1.4" fill="url(#lines)"/>
+</svg>

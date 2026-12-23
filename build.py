@@ -131,8 +131,8 @@ def load_custom_icons() -> dict[str, dict]:
 
 
 def categorize_icon(name: str, is_custom: bool) -> str:
-    if is_custom:
-        return "custom"
+    if re.search(r"^(whatsapp|apps|approvals-app)", name):
+        return "apps"
     if re.search(r"^(agents|bot|cloud|code|laptop|phone-laptop|wifi|molecule)", name):
         return "tecnologia"
     if re.search(r"^(lock-|shield|globe-shield|settings|toolbox)", name):
@@ -143,19 +143,19 @@ def categorize_icon(name: str, is_custom: bool) -> str:
         return "edificios"
     if re.search(r"^(person|people|guest|contact-card|building-people|org|checkbox-person|layer-diagonal-person|patient|scan-person|diversity)", name):
         return "usuarios"
-    if re.search(r"^(document|clipboard|book|bookmark|notebook|receipt|text-bullet|drafts)", name):
+    if re.search(r"^(document|clipboard|book|bookmark|notebook|receipt|text-bullet|drafts|folder)", name):
         return "documentos"
     if re.search(r"^(alert|chat|comment|headphone|headset|mail|megaphone|mic|news|phone|question-circle|send|share|video)", name):
         return "comunicacao"
-    if re.search(r"^(apps|arrow|building-home|globe|home|link|list-bar|location|pin|search|table)", name):
+    if re.search(r"^(arrow|chevron|building-home|globe|home|link|list|location|pin|search|table|filter|refresh)", name):
         return "navegacao"
     if re.search(r"^(calendar|shifts)", name):
         return "calendario"
-    if re.search(r"^(briefcase|building-store|certificate|coin-|gift|premium|reward|ribbon|savings|trophy|vault)", name):
+    if re.search(r"^(briefcase|building-store|certificate|coin-|gift|premium|reward|ribbon|savings|trophy|vault|wallet)", name):
         return "financas"
     if re.search(r"^(camera|image|slide-text)", name):
         return "midia"
-    if re.search(r"^(add-|approvals|checkbox|checkmark|circle-multiple|clock|content-view|design-ideas|dismiss|edit|error|fast-forward|flag|form|heart|history|lightbulb|options|paint-brush|puzzle-piece|scan-type|star|text-edit-style|warning|wrench)", name):
+    if re.search(r"^(add-|checkbox|checkmark|circle-multiple|clock|content-view|delete|design-ideas|dismiss|download|edit|error|eye|fast-forward|flag|form|heart|history|info|lightbulb|options|paint-brush|print|puzzle-piece|save|scan-type|sign-out|star|text-edit-style|upload|warning|wrench)", name):
         return "acoes"
     return "geral"
 
@@ -292,6 +292,7 @@ def build_preview_html(
       <button class="btn filter-btn" data-filter="dados">Dados</button>
       <button class="btn filter-btn" data-filter="seguranca">Segurança</button>
       <button class="btn filter-btn" data-filter="tecnologia">Tecnologia</button>
+      <button class="btn filter-btn" data-filter="apps">Apps</button>
       <button class="btn filter-btn" data-filter="edificios">Edifícios</button>
       <button class="btn filter-btn" data-filter="geral">Geral</button>
       <button class="btn filter-btn" data-filter="custom">Custom</button>
@@ -455,18 +456,22 @@ def build_preview_html(
 
   function renderGrid() {{
     const names = Object.keys(DATA.icons).sort().filter(n =>
-      n.includes(state.q) && (state.filter === 'all' || DATA.icons[n].category === state.filter)
+      n.includes(state.q) && (
+        state.filter === 'all' ||
+        (state.filter === 'custom' ? DATA.icons[n].origin === 'custom' : DATA.icons[n].category === state.filter)
+      )
     );
     document.getElementById('stat-label').textContent = `${{names.length}} de ${{Object.keys(DATA.icons).length}} ícones`;
     const cls = state.stage === 'auto' ? '' : state.stage;
-    const catLabels = {{ usuarios:'usuários', documentos:'documentos', comunicacao:'comunicação', navegacao:'navegação', acoes:'ações/ui', calendario:'calendário', financas:'finanças', midia:'mídia', dados:'dados', seguranca:'segurança', tecnologia:'tecnologia', edificios:'edifícios', geral:'geral', custom:'custom' }};
+    const catLabels = {{ usuarios:'usuários', documentos:'documentos', comunicacao:'comunicação', navegacao:'navegação', acoes:'ações/ui', calendario:'calendário', financas:'finanças', midia:'mídia', dados:'dados', seguranca:'segurança', tecnologia:'tecnologia', apps:'apps', edificios:'edifícios', geral:'geral', custom:'custom' }};
     document.getElementById('grid').innerHTML = names.map(name => {{
       const cat = DATA.icons[name].category;
-      const isCustom = cat === 'custom';
+      const isCustom = DATA.icons[name].origin === 'custom';
+      const label = isCustom ? `${{catLabels[cat] || cat}} · custom` : (catLabels[cat] || cat);
       return `<button class="card" data-name="${{name}}">
         <div class="stage ${{cls}}">${{renderSvg(name, state.size, 'g'+(++uid))}}</div>
         <span style="font-size:.78rem; font-family:ui-monospace,monospace;">${{name}}</span>
-        <span class="badge ${{isCustom ? 'custom' : ''}}">${{catLabels[cat] || cat}}</span>
+        <span class="badge ${{isCustom ? 'custom' : ''}}">${{label}}</span>
       </button>`;
     }}).join('');
     document.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => openModal(c.dataset.name)));

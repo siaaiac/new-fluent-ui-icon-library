@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="top" x1="2" y1="4" x2="22" y2="13" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B595EC"/>
+      <stop offset="0.6" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="band" x1="6" y1="11" x2="18" y2="19.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#23005D"/>
+    </linearGradient>
+    <linearGradient id="tassel" x1="19" y1="9" x2="21.5" y2="17" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#BFFFAF"/>
+      <stop offset="1" stop-color="#2AD100"/>
+    </linearGradient>
+  </defs>
+  <path d="M6 12.1 12 15l6-2.9v3.6c0 1.95-2.69 3.55-6 3.55s-6-1.6-6-3.55v-3.6Z" fill="url(#band)"/>
+  <path d="M11.1 4.2a2 2 0 0 1 1.8 0l8.7 4.25a.9.9 0 0 1 0 1.6l-8.7 4.25a2 2 0 0 1-1.8 0L2.4 10.05a.9.9 0 0 1 0-1.6L11.1 4.2Z" fill="url(#top)"/>
+  <path d="M20.2 10.1a.85.85 0 0 1 .85.85v4.3a1.3 1.3 0 1 1-1.7 0v-4.3a.85.85 0 0 1 .85-.85Z" fill="url(#tassel)"/>
+</svg>

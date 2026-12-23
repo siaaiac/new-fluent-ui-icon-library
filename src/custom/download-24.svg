@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="tray" x1="3" y1="14" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="arrow" x1="12" y1="2.5" x2="12" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#76E858"/>
+      <stop offset="1" stop-color="#2AD100"/>
+    </linearGradient>
+  </defs>
+  <path d="M4 14.5a1.25 1.25 0 0 1 1.25 1.25v1.75A1.25 1.25 0 0 0 6.5 18.75h11a1.25 1.25 0 0 0 1.25-1.25v-1.75a1.25 1.25 0 1 1 2.5 0v1.75A3.75 3.75 0 0 1 17.5 21.25h-11A3.75 3.75 0 0 1 2.75 17.5v-1.75A1.25 1.25 0 0 1 4 14.5Z" fill="url(#tray)"/>
+  <path d="M12 2.75a1.25 1.25 0 0 1 1.25 1.25v7.8l2.12-2.12a1.25 1.25 0 0 1 1.77 1.77l-4.25 4.25a1.25 1.25 0 0 1-1.77 0l-4.25-4.25a1.25 1.25 0 0 1 1.77-1.77l2.11 2.12V4A1.25 1.25 0 0 1 12 2.75Z" fill="url(#arrow)"/>
+</svg>

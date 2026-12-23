@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="disk" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="shutter" x1="7" y1="3" x2="17" y2="9" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FCFCFC"/>
+      <stop offset="1" stop-color="#EEE2FF"/>
+    </linearGradient>
+    <linearGradient id="label" x1="6.5" y1="13" x2="17.5" y2="21" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#BFFFAF"/>
+      <stop offset="1" stop-color="#76E858"/>
+    </linearGradient>
+  </defs>
+  <path d="M5.5 3h10.8a2.5 2.5 0 0 1 1.77.73l2.2 2.2A2.5 2.5 0 0 1 21 7.7V18.5A2.5 2.5 0 0 1 18.5 21h-13A2.5 2.5 0 0 1 3 18.5v-13A2.5 2.5 0 0 1 5.5 3Z" fill="url(#disk)"/>
+  <rect x="6.5" y="3" width="9.5" height="6" rx="1.2" fill="url(#shutter)"/>
+  <rect x="12.5" y="4.25" width="2" height="3.5" rx="0.6" fill="#594A73"/>
+  <rect x="6.5" y="13" width="11" height="8" rx="1.5" fill="url(#label)"/>
+  <rect x="8.5" y="15.25" width="7" height="1.25" rx="0.625" fill="#146C00"/>
+  <rect x="8.5" y="17.75" width="4.5" height="1.25" rx="0.625" fill="#146C00"/>
+</svg>

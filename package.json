@@ -1,6 +1,6 @@
 {
   "name": "fluent-color-icon-library",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Biblioteca personalizável de ícones coloridos baseada em Fluent UI System Color.",
   "main": "dist/icons.js",
   "files": [

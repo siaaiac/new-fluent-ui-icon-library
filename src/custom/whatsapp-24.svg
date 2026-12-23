@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="wa-bg" x1="3" y1="2.5" x2="21" y2="21.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#76E858"/>
+      <stop offset="0.55" stop-color="#2AD100"/>
+      <stop offset="1" stop-color="#146C00"/>
+    </linearGradient>
+    <linearGradient id="wa-phone" x1="7" y1="7" x2="17" y2="17" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FCFCFC"/>
+      <stop offset="1" stop-color="#BFFFAF"/>
+    </linearGradient>
+  </defs>
+  <path d="M12.05 2.5a9.4 9.4 0 0 0-8.1 14.17L2.6 21.4a.6.6 0 0 0 .74.74l4.82-1.26A9.4 9.4 0 1 0 12.05 2.5Z" fill="url(#wa-bg)"/>
+  <path d="M9.6 7.9c-.22-.48-.45-.49-.66-.5h-.56c-.2 0-.52.07-.79.37s-1.03 1-1.03 2.45 1.05 2.85 1.2 3.04c.14.2 2.04 3.26 5.03 4.44 2.49.98 3 .79 3.54.74.54-.05 1.74-.71 1.98-1.4.25-.68.25-1.27.17-1.4-.07-.12-.27-.2-.56-.34-.3-.15-1.74-.86-2-.96-.27-.1-.47-.14-.67.15-.2.3-.76.96-.93 1.15-.17.2-.35.22-.64.08-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.04-.17-.3-.02-.46.13-.6.13-.13.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.65-1.61-.91-2.2Z" fill="url(#wa-phone)"/>
+</svg>
