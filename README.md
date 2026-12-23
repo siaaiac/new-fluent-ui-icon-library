@@ -1,11 +1,12 @@
-# New Fluent UI Icon Library (`v3.1.0`)
+# New Fluent UI Icon Library (`v3.2.0`)
 
-Biblioteca personalizável de ícones vetoriais baseada em **Fluent UI System Color**, com **1.338 ícones** cobrindo todos os tamanhos (`16px`, `20px`, `24px`, `28px`, `32px` e `48px`), **Web Component nativo `<f-icon>`**, zero dependências externas e recoloração dinâmica via paleta configurável (`palette.json`).
+Biblioteca personalizável de ícones vetoriais baseada em **Fluent UI System Color**, com **1.338 ícones** em **duas versões** (**Gradiente** e **Sólido** sem gradientes), cobrindo todos os tamanhos (`16px`, `20px`, `24px`, `28px`, `32px` e `48px`), **Web Component nativo `<f-icon>`**, zero dependências externas e recoloração dinâmica via paleta configurável (`palette.json`).
 
 **Catálogo público (GitHub Pages):** https://siaaiac.github.io/new-fluent-ui-icon-library/
 
 ## Destaques
-- **1.338 ícones customizáveis** (`223` ícones base × `6` tamanhos: `16`, `20`, `24`, `28`, `32` e `48px`).
+- **1.338 ícones em Gradiente** (`dist/icons.js` / `dist/icons.json`) — `223` ícones base × `6` tamanhos (`16`, `20`, `24`, `28`, `32` e `48px`).
+- **1.338 ícones em Cores Sólidas (sem gradientes)** (`dist/icons-solid.js` / `dist/icons-solid.json`) — prontos para uso leve e recoloração limpa.
 - **890 SVGs originais** da Microsoft preservados localmente na aba **Colorido**.
 - **Zero dependências externas / sem CDN:** substitui totalmente o Iconify pelo Web Component nativo `<f-icon>`.
 - **Recoloração ao vivo:** altere a paleta por token, gere tons automaticamente por cor **Primária** + **Destaque** ou aplique presets prontos no catálogo.
@@ -18,16 +19,20 @@ Biblioteca personalizável de ícones vetoriais baseada em **Fluent UI System Co
 ├── icons.json                   # Prefixo e lista de ícones incluídos no build
 ├── src/fluentui-system-icons/   # 890 SVGs originais importados localmente (MIT)
 ├── src/custom/                  # 24 SVGs próprios (24×24, sobrescrevem os importados)
-├── build.py                     # Compila dist/icons.js, dist/icons.json, dist/preview.html e index.html
+├── build.py                     # Compila dist/icons*.js/json, dist/preview.html e index.html
 ├── index.html                   # Catálogo visual offline (publicado no GitHub Pages)
 └── dist/                        # Artefatos prontos para uso em qualquer projeto
 ```
 
 ## Como usar no seu projeto web
-Carregue apenas `dist/icons.js` (nenhuma CDN externa necessária):
+Carregue `dist/icons.js` (versão **Gradiente**) ou `dist/icons-solid.js` (versão **Sólido**, sem gradientes) — nenhuma CDN externa necessária:
 
 ```html
+<!-- Versão com gradientes -->
 <script src="./dist/icons.js" defer></script>
+
+<!-- Ou versão com cores sólidas (sem gradientes) -->
+<!-- <script src="./dist/icons-solid.js" defer></script> -->
 
 <!-- Web Component nativo -->
 <f-icon name="home-24" size="24"></f-icon>

@@ -244,12 +244,82 @@ def ensure_all_sizes(icons: dict[str, dict], sizes: tuple[int, ...] = TARGET_SIZ
     return dict(sorted(out.items()))
 
 
+def _pick_gradient_solid_color(grad_body: str) -> str:
+    """Escolhe uma cor sólida representativa a partir dos <stop> de um gradiente."""
+    stops = re.findall(r"<stop\b[^>]*>", grad_body, re.I)
+    fallback = None
+    for stop in stops:
+        m_color = re.search(r'stop-color="([^"]+)"', stop, re.I)
+        if not m_color:
+            continue
+        color = m_color.group(1).strip()
+        if fallback is None:
+            fallback = color
+        m_op = re.search(r'stop-opacity="([^"]+)"', stop, re.I)
+        if m_op:
+            try:
+                if float(m_op.group(1)) <= 0.05:
+                    continue
+            except ValueError:
+                pass
+        return color
+    return fallback or PALETTE["primary"]
+
+
+def flatten_to_solid(body: str) -> str:
+    """Converte gradientes lineares/radiais em cores sólidas e remove <defs> de gradiente/filtro."""
+    grad_map: dict[str, str] = {}
+    for m in re.finditer(
+        r'<(linearGradient|radialGradient)\b[^>]*\bid="([^"]+)"[^>]*>(.*?)</\1>',
+        body,
+        re.S | re.I,
+    ):
+        grad_map[m.group(2)] = _pick_gradient_solid_color(m.group(3))
+
+    def replace_url(match: re.Match[str]) -> str:
+        attr, ref_id = match.group(1), match.group(2)
+        color = grad_map.get(ref_id, PALETTE["primary"])
+        return f'{attr}="{color}"'
+
+    out = re.sub(r'(fill|stroke)="url\(#([^)]+)\)"', replace_url, body)
+    # Remove filtros (sombras/blur) e referências url(#...) residuais
+    out = re.sub(r'\s*filter="url\(#[^)]+\)"', "", out)
+    out = re.sub(
+        r"<(linearGradient|radialGradient|filter)\b[^>]*>.*?</\1>",
+        "",
+        out,
+        flags=re.S | re.I,
+    )
+    out = re.sub(
+        r"<(linearGradient|radialGradient|filter)\b[^>]*/\s*>",
+        "",
+        out,
+        flags=re.I,
+    )
+    # Remove <defs> vazios
+    out = re.sub(r"<defs>\s*</defs>", "", out, flags=re.S | re.I)
+    return out.strip()
+
+
+def build_solid_icons(icons: dict[str, dict]) -> dict[str, dict]:
+    """Gera a versão sólida (sem gradientes) de toda a biblioteca."""
+    out = {}
+    for name, info in sorted(icons.items()):
+        out[name] = {
+            "body": flatten_to_solid(info["body"]),
+            "width": info["width"],
+            "height": info["height"],
+        }
+    return out
+
+
 def build_preview_html(
     prefix: str,
     icons: dict[str, dict],
     custom_names: set[str],
     palette: dict[str, str],
     colorido_icons: dict[str, dict] | None = None,
+    solid_icons: dict[str, dict] | None = None,
 ) -> str:
     payload = {
         "name": LIBRARY_NAME,
@@ -268,6 +338,7 @@ def build_preview_html(
             }
             for name in sorted(icons)
         },
+        "solid": solid_icons or {},
         "colorido": colorido_icons or {},
     }
     data_json = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
@@ -743,6 +814,10 @@ def build_preview_html(
           <span id="size-val" style="font-family:ui-monospace,monospace; min-width:34px; color:var(--text);">40px</span>
         </label>
         <div class="row" style="gap:4px;">
+          <button class="btn pill primary style-btn" data-style="gradient">Gradiente</button>
+          <button class="btn pill style-btn" data-style="solid">Sólido</button>
+        </div>
+        <div class="row" style="gap:4px;">
           <button class="btn pill primary stage-btn" data-stage="auto">Auto</button>
           <button class="btn pill stage-btn" data-stage="light">Claro</button>
           <button class="btn pill stage-btn" data-stage="dark">Escuro</button>
@@ -809,7 +884,7 @@ def build_preview_html(
   const BASE_PALETTE = {{ ...DATA.palette }};
   let currentPalette = {{ ...DATA.palette }};
   let currentPrefix = DATA.prefix;
-  let state = {{ q: '', filter: 'all', dim: 'all', size: 40, stage: 'auto' }};
+  let state = {{ q: '', filter: 'all', dim: 'all', style: 'gradient', size: 40, stage: 'auto' }};
   let activeName = null;
   let activeMode = 'recolor';
   let uid = 0;
@@ -869,8 +944,14 @@ def build_preview_html(
     }});
   }}
 
+  function getIconSource(name, mode='recolor') {{
+    if (mode === 'colorido') return DATA.colorido[name];
+    if (mode === 'solid' || (mode === 'recolor' && state.style === 'solid')) return DATA.solid[name] || DATA.icons[name];
+    return DATA.icons[name];
+  }}
+
   function renderSvg(name, size, suffix='', mode='recolor') {{
-    const icon = mode === 'colorido' ? DATA.colorido[name] : DATA.icons[name];
+    const icon = getIconSource(name, mode);
     let body = mode === 'colorido' ? icon.body : recolorBody(icon.body);
     if (suffix) {{
       const ids = [...new Set([...body.matchAll(/id="([^"]+)"/g)].map(m => m[1]))].sort((a,b) => b.length-a.length);
@@ -978,7 +1059,8 @@ def build_preview_html(
       (state.filter === 'all' || DATA.icons[n].category === state.filter) &&
       matchesDim(DATA.icons[n])
     );
-    document.getElementById('stat-label').textContent = `Exibindo ${{names.length}} de ${{allNames.length}} ícones`;
+    const styleTag = state.style === 'solid' ? ' (Sólido)' : ' (Gradiente)';
+    document.getElementById('stat-label').textContent = `Exibindo ${{names.length}} de ${{allNames.length}} ícones${{styleTag}}`;
     if (!names.length) {{
       gridEl.innerHTML = `<div class="empty-state">Nenhum ícone encontrado para o filtro atual.</div>`;
       return;
@@ -986,10 +1068,11 @@ def build_preview_html(
     gridEl.innerHTML = names.map(name => {{
       const icon = DATA.icons[name];
       const label = CAT_LABELS[icon.category] || icon.category;
-      return `<button class="card" data-name="${{name}}" data-mode="recolor">
-        <div class="stage ${{cls}}">${{renderSvg(name, state.size, 'g'+(++uid), 'recolor')}}</div>
+      const mode = state.style === 'solid' ? 'solid' : 'recolor';
+      return `<button class="card" data-name="${{name}}" data-mode="${{mode}}">
+        <div class="stage ${{cls}}">${{renderSvg(name, state.size, 'g'+(++uid), mode)}}</div>
         <span class="card-name" title="${{name}}">${{name}}</span>
-        <span class="badge">${{label}}</span>
+        <span class="badge">${{label}}${{state.style === 'solid' ? ' · sólido' : ''}}</span>
       </button>`;
     }}).join('');
     gridEl.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => openModal(c.dataset.name, c.dataset.mode)));
@@ -997,17 +1080,22 @@ def build_preview_html(
 
   function openModal(name, mode='recolor') {{
     activeName = name;
-    activeMode = mode;
-    const icon = mode === 'colorido' ? DATA.colorido[name] : DATA.icons[name];
-    const slug = mode === 'colorido' ? `fluent-color:${{name}}` : `${{currentPrefix}}:${{name}}`;
+    activeMode = mode === 'colorido' ? 'colorido' : (state.style === 'solid' ? 'solid' : 'recolor');
+    const icon = getIconSource(name, activeMode);
+    const slug = activeMode === 'colorido' ? `fluent-color:${{name}}` : `${{currentPrefix}}:${{name}}`;
+    const styleNote = activeMode === 'solid' ? ' · sólido (use dist/icons-solid.js)' : '';
     document.getElementById('m-name').textContent = name;
-    document.getElementById('m-slug').textContent = `${{slug}} · ${{icon.width}}×${{icon.height}}px`;
+    document.getElementById('m-slug').textContent = `${{slug}} · ${{icon.width}}×${{icon.height}}px${{styleNote}}`;
     document.getElementById('m-preview').className = 'stage ' + (state.stage === 'auto' ? '' : state.stage);
-    document.getElementById('m-preview').innerHTML = renderSvg(name, 88, 'm'+(++uid), mode);
-    document.getElementById('m-scales').innerHTML = [16,20,24,32,48].map(sz => renderSvg(name, sz, `sc${{sz}}-${{++uid}}`, mode)).join('');
+    document.getElementById('m-preview').innerHTML = renderSvg(name, 88, 'm'+(++uid), activeMode);
+    document.getElementById('m-scales').innerHTML = [16,20,24,32,48].map(sz => renderSvg(name, sz, `sc${{sz}}-${{++uid}}`, activeMode)).join('');
     document.getElementById('m-ficon').textContent = `<f-icon name="${{name}}" size="${{icon.width}}"></f-icon>`;
-    document.getElementById('m-svg-label').textContent = mode === 'colorido' ? 'SVG original (Microsoft Fluent Color)' : `SVG inline (${{icon.width}}×${{icon.height}} com cores atuais)`;
-    document.getElementById('m-svg-code').textContent = renderSvg(name, icon.width, '', mode);
+    document.getElementById('m-svg-label').textContent = activeMode === 'colorido'
+      ? 'SVG original (Microsoft Fluent Color)'
+      : (activeMode === 'solid'
+        ? `SVG sólido (${{icon.width}}×${{icon.height}} sem gradientes)`
+        : `SVG inline (${{icon.width}}×${{icon.height}} com cores atuais)`);
+    document.getElementById('m-svg-code').textContent = renderSvg(name, icon.width, '', activeMode);
     document.getElementById('modal').classList.add('open');
   }}
 
@@ -1031,6 +1119,12 @@ def build_preview_html(
     state.dim = b.dataset.dim;
     document.querySelectorAll('.dim-btn').forEach(x => x.classList.toggle('primary', x === b));
     renderGrid();
+  }}));
+  document.querySelectorAll('.style-btn').forEach(b => b.addEventListener('click', () => {{
+    state.style = b.dataset.style;
+    document.querySelectorAll('.style-btn').forEach(x => x.classList.toggle('primary', x === b));
+    renderGrid();
+    if (activeName && activeMode !== 'colorido') openModal(activeName, state.style === 'solid' ? 'solid' : 'recolor');
   }}));
   document.querySelectorAll('.stage-btn').forEach(b => b.addEventListener('click', () => {{
     state.stage = b.dataset.stage;
@@ -1073,14 +1167,15 @@ def build_preview_html(
   document.addEventListener('keydown', e => {{ if (e.key === 'Escape') closeModal(); }});
   document.getElementById('m-copy-ficon').addEventListener('click', () => copy(document.getElementById('m-ficon').textContent, 'Snippet <f-icon> copiado!'));
   document.getElementById('m-copy-svg').addEventListener('click', () => {{
-    const icon = activeMode === 'colorido' ? DATA.colorido[activeName] : DATA.icons[activeName];
+    const icon = getIconSource(activeName, activeMode);
     copy(renderSvg(activeName, icon.width, '', activeMode), 'SVG copiado!');
   }});
   document.getElementById('m-dl-svg').addEventListener('click', () => {{
-    const icon = activeMode === 'colorido' ? DATA.colorido[activeName] : DATA.icons[activeName];
+    const icon = getIconSource(activeName, activeMode);
     const blob = new Blob([renderSvg(activeName, icon.width, '', activeMode)], {{type:'image/svg+xml'}});
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = activeName + '.svg'; a.click(); URL.revokeObjectURL(a.href);
-    toast(`Baixado: ${{activeName}}.svg`);
+    const fname = activeMode === 'solid' ? `${{activeName}}-solid.svg` : `${{activeName}}.svg`;
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; a.click(); URL.revokeObjectURL(a.href);
+    toast(`Baixado: ${{fname}}`);
   }});
 
   const toTop = document.getElementById('to-top');
@@ -1098,36 +1193,10 @@ def build_preview_html(
 """
 
 
-def main() -> None:
-    DIST_DIR.mkdir(parents=True, exist_ok=True)
-    icons = fetch_source_icons()
-    custom_icons = load_custom_icons()
-    icons.update(custom_icons)
-    icons = ensure_all_sizes(icons)
-    colorido_icons = load_fluent_original_icons()
-
-    collection = {
-        "prefix": CONFIG["prefix"],
-        "width": CONFIG["width"],
-        "height": CONFIG["height"],
-        "icons": icons,
-    }
-
-    (DIST_DIR / "icons.json").write_text(
-        json.dumps(collection, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-
-    runtime_data = {
-        "name": LIBRARY_NAME,
-        "version": VERSION,
-        "prefix": CONFIG["prefix"],
-        "width": CONFIG["width"],
-        "height": CONFIG["height"],
-        "palette": PALETTE,
-        "icons": icons,
-    }
-    js_bundle = (
-        f"/* {LIBRARY_NAME} v{VERSION} — Web Component nativo <f-icon> (zero dependências) */\n"
+def build_runtime_js(runtime_data: dict, variant: str = "gradient") -> str:
+    label = "sólido (sem gradientes)" if variant == "solid" else "gradiente"
+    return (
+        f"/* {LIBRARY_NAME} v{VERSION} [{label}] — Web Component nativo <f-icon> (zero dependências) */\n"
         "(() => {\n"
         f"  const DATA = {json.dumps(runtime_data, ensure_ascii=False)};\n"
         "  const BASE_PALETTE = Object.assign({}, DATA.palette);\n"
@@ -1252,15 +1321,82 @@ def main() -> None:
         "  }\n"
         "})();\n"
     )
-    (DIST_DIR / "icons.js").write_text(js_bundle, encoding="utf-8")
+
+
+def main() -> None:
+    DIST_DIR.mkdir(parents=True, exist_ok=True)
+    icons = fetch_source_icons()
+    custom_icons = load_custom_icons()
+    icons.update(custom_icons)
+    icons = ensure_all_sizes(icons)
+    solid_icons = build_solid_icons(icons)
+    colorido_icons = load_fluent_original_icons()
+
+    collection = {
+        "name": LIBRARY_NAME,
+        "version": VERSION,
+        "prefix": CONFIG["prefix"],
+        "width": CONFIG["width"],
+        "height": CONFIG["height"],
+        "icons": icons,
+    }
+    solid_collection = {
+        "name": LIBRARY_NAME,
+        "version": VERSION,
+        "prefix": CONFIG["prefix"],
+        "variant": "solid",
+        "width": CONFIG["width"],
+        "height": CONFIG["height"],
+        "icons": solid_icons,
+    }
+
+    (DIST_DIR / "icons.json").write_text(
+        json.dumps(collection, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    (DIST_DIR / "icons-solid.json").write_text(
+        json.dumps(solid_collection, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+
+    runtime_data = {
+        "name": LIBRARY_NAME,
+        "version": VERSION,
+        "prefix": CONFIG["prefix"],
+        "width": CONFIG["width"],
+        "height": CONFIG["height"],
+        "palette": PALETTE,
+        "icons": icons,
+    }
+    solid_runtime_data = {
+        "name": LIBRARY_NAME,
+        "version": VERSION,
+        "prefix": CONFIG["prefix"],
+        "variant": "solid",
+        "width": CONFIG["width"],
+        "height": CONFIG["height"],
+        "palette": PALETTE,
+        "icons": solid_icons,
+    }
+
+    (DIST_DIR / "icons.js").write_text(
+        build_runtime_js(runtime_data, variant="gradient"), encoding="utf-8"
+    )
+    (DIST_DIR / "icons-solid.js").write_text(
+        build_runtime_js(solid_runtime_data, variant="solid"), encoding="utf-8"
+    )
+
     preview_html = build_preview_html(
-        CONFIG["prefix"], icons, set(custom_icons.keys()), PALETTE, colorido_icons
+        CONFIG["prefix"],
+        icons,
+        set(custom_icons.keys()),
+        PALETTE,
+        colorido_icons,
+        solid_icons,
     )
     (DIST_DIR / "preview.html").write_text(preview_html, encoding="utf-8")
     (ROOT / "index.html").write_text(preview_html, encoding="utf-8")
 
     print(
-        f"OK: {len(icons)} ícones customizáveis + {len(colorido_icons)} ícones Colorido originais gerados em {DIST_DIR} e {ROOT / 'index.html'}"
+        f"OK: {len(icons)} ícones gradiente + {len(solid_icons)} sólidos + {len(colorido_icons)} Colorido originais gerados em {DIST_DIR} e {ROOT / 'index.html'}"
     )
 
 
