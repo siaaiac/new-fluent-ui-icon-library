@@ -1385,6 +1385,8 @@ def main() -> None:
     DIST_DIR.mkdir(parents=True, exist_ok=True)
     icons = fetch_source_icons()
     custom_icons = load_custom_icons()
+    custom_bases = {re.sub(r"-\d+$", "", k) for k in custom_icons}
+    icons = {k: v for k, v in icons.items() if re.sub(r"-\d+$", "", k) not in custom_bases}
     icons.update(custom_icons)
     icons = ensure_all_sizes(icons)
     solid_icons = build_solid_icons(icons)
