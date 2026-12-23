@@ -9,8 +9,8 @@
       <stop offset="1" stop-color="#3E0E89"/>
     </linearGradient>
     <linearGradient id="badge" x1="12.5" y1="12.5" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#2AD100"/>
-      <stop offset="1" stop-color="#146C00"/>
+      <stop offset="0" stop-color="#F83F54"/>
+      <stop offset="1" stop-color="#CA2134"/>
     </linearGradient>
   </defs>
   <path d="M8.25 3.5A1.5 1.5 0 0 1 9.75 2h2a1.5 1.5 0 0 1 1.5 1.5V5h-5V3.5Z" fill="#23005D"/>

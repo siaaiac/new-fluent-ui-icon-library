@@ -6,5 +6,7 @@
   "accent_dark": "#146C00",
   "accent": "#2AD100",
   "accent_light": "#9CF285",
+  "danger": "#F83F54",
+  "danger_dark": "#CA2134",
   "neutral": "#FCFCFC"
 }

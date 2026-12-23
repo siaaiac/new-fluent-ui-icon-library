@@ -1,16 +1,16 @@
-# New Fluent UI Icon Library (`v3.6.0`)
+# New Fluent UI Icon Library (`v3.6.1`)
 
-Biblioteca personalizável de ícones vetoriais baseada em **Fluent UI System Color**, com **2.202 ícones** em **duas versões** (**Coloridos** com gradiente e **Sólidos** sem gradientes), cobrindo todos os tamanhos (`16px`, `20px`, `24px`, `28px`, `32px` e `48px`), **paleta simplificada de 8 cores** (`palette.json`) e **Web Component nativo `<f-icon>`** (zero dependências externas).
+Biblioteca personalizável de ícones vetoriais baseada em **Fluent UI System Color**, com **2.202 ícones** em **duas versões** (**Coloridos** com gradiente e **Sólidos** sem gradientes), cobrindo todos os tamanhos (`16px`, `20px`, `24px`, `28px`, `32px` e `48px`), **paleta enxuta de 8 cores base + 2 tons semânticos vermelhos para exclusão** (`palette.json`) e **Web Component nativo `<f-icon>`** (zero dependências externas).
 
 **Catálogo público (GitHub Pages):** https://siaaiac.github.io/new-fluent-ui-icon-library/
 
 ## Destaques
-- **Paleta reduzida de 8 cores** (`primary_dark`, `primary`, `primary_mid`, `primary_light`, `accent_dark`, `accent`, `accent_light`, `neutral`) — fácil de personalizar e recolorir.
+- **Paleta enxuta e semântica** (`primary_dark`, `primary`, `primary_mid`, `primary_light`, `accent_dark`, `accent`, `accent_light`, `neutral` + `danger` e `danger_dark` para ícones de exclusão/cancelamento) — fácil de personalizar e recolorir.
 - **2.202 ícones Coloridos (Gradiente)** (`dist/icons.js` / `dist/icons.json`) — `367` ícones base × `6` tamanhos (`16`, `20`, `24`, `28`, `32` e `48px`).
 - **2.202 ícones Sólidos (sem gradientes)** (`dist/icons-solid.js` / `dist/icons-solid.json`) — prontos para uso leve e recoloração limpa.
 - **890 SVGs originais** da Microsoft preservados localmente na aba **Microsoft**.
 - **Zero dependências externas / sem CDN:** substitui totalmente o Iconify pelo Web Component nativo `<f-icon>`.
-- **Recoloração ao vivo:** altere qualquer uma das 8 cores, gere tons automaticamente por cor **Primária** + **Destaque** ou aplique presets prontos no catálogo.
+- **Recoloração ao vivo:** altere qualquer cor da paleta, gere tons automaticamente por cor **Primária** + **Destaque** ou aplique presets prontos no catálogo.
 - **14 categorias organizadas** no catálogo (sem categoria `custom` separada — todos os ícones compõem a biblioteca).
 
 ## Estrutura

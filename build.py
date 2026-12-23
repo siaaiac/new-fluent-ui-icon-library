@@ -25,7 +25,10 @@ def hex_to_rgb(h: str) -> tuple[float, float, float]:
     return int(h[0:2], 16) / 255.0, int(h[2:4], 16) / 255.0, int(h[4:6], 16) / 255.0
 
 
-def map_color(hex_color: str) -> str:
+RED_SEMANTIC_PREFIXES = ("dismiss-circle-", "cloud-dismiss-", "calendar-cancel-", "error-circle-")
+
+
+def map_color(hex_color: str, icon_name: str = "") -> str:
     raw = hex_color.strip()
     low = raw.lower()
     if low in ("none", "currentcolor", "transparent", "inherit") or not low.startswith("#"):
@@ -41,6 +44,13 @@ def map_color(hex_color: str) -> str:
         return PALETTE["neutral"]
     if l <= 0.16:
         return PALETTE["primary_dark"]
+    if (
+        icon_name.startswith(RED_SEMANTIC_PREFIXES)
+        and (deg >= 340 or deg <= 15)
+        and s >= 0.45
+        and 0.25 <= l <= 0.78
+    ):
+        return PALETTE["danger"] if l >= 0.48 else PALETTE["danger_dark"]
     if s < 0.14:
         if l >= 0.62:
             return PALETTE["primary_light"]
@@ -76,7 +86,7 @@ def recolor_body(name: str, body: str) -> str:
     body = namespace_ids(name, body)
     return re.sub(
         r'(stop-color|fill|stroke)="(#[0-9a-fA-F]{3,6})"',
-        lambda m: f'{m.group(1)}="{map_color(m.group(2))}"',
+        lambda m: f'{m.group(1)}="{map_color(m.group(2), name)}"',
         body,
     )
 
@@ -898,9 +908,9 @@ def build_preview_html(
 
   const PRESETS = {{
     default: {{ ...BASE_PALETTE }},
-    ocean: {{ primary_dark:'#073568', primary:'#0B5CAD', primary_mid:'#2B82D9', primary_light:'#A9D2FC', accent_dark:'#005B56', accent:'#00C2B8', accent_light:'#89F2EC', neutral:'#FCFCFC' }},
-    solar: {{ primary_dark:'#7C2D12', primary:'#C2410C', primary_mid:'#EA580C', primary_light:'#FECBA1', accent_dark:'#854D0E', accent:'#EAB308', accent_light:'#FDE98A', neutral:'#FCFCFC' }},
-    forest: {{ primary_dark:'#14532D', primary:'#15803D', primary_mid:'#22C55E', primary_light:'#B2F5CA', accent_dark:'#075985', accent:'#0EA5E9', accent_light:'#9DE0FC', neutral:'#FCFCFC' }}
+    ocean: {{ primary_dark:'#073568', primary:'#0B5CAD', primary_mid:'#2B82D9', primary_light:'#A9D2FC', accent_dark:'#005B56', accent:'#00C2B8', accent_light:'#89F2EC', danger:'#F83F54', danger_dark:'#CA2134', neutral:'#FCFCFC' }},
+    solar: {{ primary_dark:'#7C2D12', primary:'#C2410C', primary_mid:'#EA580C', primary_light:'#FECBA1', accent_dark:'#854D0E', accent:'#EAB308', accent_light:'#FDE98A', danger:'#F83F54', danger_dark:'#CA2134', neutral:'#FCFCFC' }},
+    forest: {{ primary_dark:'#14532D', primary:'#15803D', primary_mid:'#22C55E', primary_light:'#B2F5CA', accent_dark:'#075985', accent:'#0EA5E9', accent_light:'#9DE0FC', danger:'#F83F54', danger_dark:'#CA2134', neutral:'#FCFCFC' }}
   }};
 
   const TOKEN_LABELS = {{
@@ -911,6 +921,8 @@ def build_preview_html(
     accent_dark:'Dest. escura',
     accent:'Destaque',
     accent_light:'Dest. clara',
+    danger:'Exclusão',
+    danger_dark:'Exclusão escura',
     neutral:'Neutro / Branco'
   }};
 
@@ -1181,7 +1193,7 @@ def build_preview_html(
     currentPalette.accent_dark = hslToHex(ah, as, Math.max(14, al-18));
     currentPalette.accent = hslToHex(ah, as, al);
     currentPalette.accent_light = hslToHex(ah, Math.max(30, as-8), Math.min(82, al+26));
-    renderTokenFields(); renderGrid(); toast('Paleta de 8 cores atualizada!');
+    renderTokenFields(); renderGrid(); toast('Paleta atualizada!');
   }});
   document.getElementById('preset-default').addEventListener('click', () => {{ currentPalette = {{...PRESETS.default}}; renderTokenFields(); renderGrid(); toast('Preset: Padrão'); }});
   document.getElementById('preset-ocean').addEventListener('click', () => {{ currentPalette = {{...PRESETS.ocean}}; renderTokenFields(); renderGrid(); toast('Preset: Oceano'); }});
