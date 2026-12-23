@@ -579,12 +579,13 @@ def main() -> None:
         "})();\n"
     )
     (DIST_DIR / "icons.js").write_text(js_bundle, encoding="utf-8")
-    (DIST_DIR / "preview.html").write_text(
-        build_preview_html(CONFIG["prefix"], icons, set(custom_icons.keys()), PALETTE),
-        encoding="utf-8",
+    preview_html = build_preview_html(
+        CONFIG["prefix"], icons, set(custom_icons.keys()), PALETTE
     )
+    (DIST_DIR / "preview.html").write_text(preview_html, encoding="utf-8")
+    (ROOT / "index.html").write_text(preview_html, encoding="utf-8")
 
-    print(f"OK: {len(icons)} ícones gerados em {DIST_DIR}")
+    print(f"OK: {len(icons)} ícones gerados em {DIST_DIR} e {ROOT / 'index.html'}")
 
 
 if __name__ == "__main__":
