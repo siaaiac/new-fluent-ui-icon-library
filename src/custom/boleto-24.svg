@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="bol-card" x1="2.5" y1="3.5" x2="21.5" y2="20.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FCFCFC"/>
+      <stop offset="1" stop-color="#C9B3F2"/>
+    </linearGradient>
+    <linearGradient id="bol-hdr" x1="2.5" y1="3.5" x2="21.5" y2="8.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+  </defs>
+  <rect x="2.5" y="4" width="19" height="16" rx="2.6" fill="url(#bol-card)" stroke="#7644C8" stroke-width="1"/>
+  <path d="M2.5 6.6A2.6 2.6 0 0 1 5.1 4h13.8a2.6 2.6 0 0 1 2.6 2.6v2.1h-19V6.6Z" fill="url(#bol-hdr)"/>
+  <rect x="5" y="5.7" width="6.5" height="1.4" rx="0.7" fill="#FCFCFC"/>
+  <rect x="16.5" y="5.7" width="2.8" height="1.4" rx="0.7" fill="#9CF285"/>
+  <rect x="5" y="10.8" width="1.6" height="6.8" rx="0.5" fill="#23005D"/>
+  <rect x="7.6" y="10.8" width="1" height="6.8" rx="0.4" fill="#3E0E89"/>
+  <rect x="9.6" y="10.8" width="2.1" height="6.8" rx="0.5" fill="#23005D"/>
+  <rect x="12.7" y="10.8" width="1" height="6.8" rx="0.4" fill="#3E0E89"/>
+  <rect x="14.7" y="10.8" width="1.6" height="6.8" rx="0.5" fill="#23005D"/>
+  <rect x="17.3" y="10.8" width="1.7" height="6.8" rx="0.5" fill="#2AD100"/>
+</svg>

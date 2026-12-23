@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="hp-bg" x1="2" y1="4.5" x2="22" y2="19.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F83F54"/>
+      <stop offset="1" stop-color="#CA2134"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="4.5" width="20" height="15" rx="3" fill="url(#hp-bg)"/>
+  <path d="M6.8 8h2.25v3h3.2V8h2.25v8h-2.25v-3.1h-3.2V16H6.8V8Z" fill="#FCFCFC"/>
+  <circle cx="17.2" cy="14.7" r="1.4" fill="#9CF285"/>
+  <rect x="16.2" y="8" width="2" height="4.4" rx="1" fill="#FCFCFC"/>
+</svg>

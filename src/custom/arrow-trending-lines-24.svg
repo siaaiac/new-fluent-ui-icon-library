@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="tr-bar" x1="4" y1="11" x2="20" y2="21" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C9B3F2"/>
+      <stop offset="0.5" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="tr-line" x1="4" y1="4" x2="20" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9CF285"/>
+      <stop offset="1" stop-color="#2AD100"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="16" width="2.8" height="4.8" rx="1.4" fill="url(#tr-bar)"/>
+  <rect x="8.4" y="13.5" width="2.8" height="7.3" rx="1.4" fill="url(#tr-bar)"/>
+  <rect x="12.8" y="14.5" width="2.8" height="6.3" rx="1.4" fill="url(#tr-bar)"/>
+  <rect x="17.2" y="11" width="2.8" height="9.8" rx="1.4" fill="url(#tr-bar)"/>
+  <path d="M4.5 12.2 9.5 7.4l4.1 3.1 6-5.7" fill="none" stroke="url(#tr-line)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15.4 4.6h4.5v4.5" fill="none" stroke="#2AD100" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

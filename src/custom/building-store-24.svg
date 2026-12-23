@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="st-body" x1="4" y1="9" x2="20" y2="21.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C9B3F2"/>
+      <stop offset="1" stop-color="#7644C8"/>
+    </linearGradient>
+    <linearGradient id="st-awn" x1="2.5" y1="3" x2="21.5" y2="10.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9CF285"/>
+      <stop offset="1" stop-color="#2AD100"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="9" width="16" height="12" rx="2" fill="url(#st-body)"/>
+  <path d="M6.75 15.25A1.75 1.75 0 0 1 8.5 13.5h2a1.75 1.75 0 0 1 1.75 1.75V21h-5.5v-5.75Z" fill="#3E0E89"/>
+  <rect x="13.75" y="13.5" width="4" height="4" rx="1" fill="#FCFCFC"/>
+  <path d="M4.6 3.5h14.8a1.6 1.6 0 0 1 1.54 1.16l.96 3.4A2.5 2.5 0 0 1 19.5 11.2a2.5 2.5 0 0 1-2.5-1.9 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-2.5 1.9 2.5 2.5 0 0 1-2.4-3.14l.96-3.4A1.6 1.6 0 0 1 4.6 3.5Z" fill="url(#st-awn)"/>
+  <path d="M9 3.5h6l.45 5.2a2.5 2.5 0 0 1-4.95.6 2.5 2.5 0 0 1-1.95-.6L9 3.5Z" fill="#FCFCFC"/>
+</svg>

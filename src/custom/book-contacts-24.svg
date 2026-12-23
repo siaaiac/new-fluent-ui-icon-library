@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="bkc-cover" x1="4" y1="2" x2="19" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="bkc-user" x1="9" y1="6" x2="15" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9CF285"/>
+      <stop offset="1" stop-color="#2AD100"/>
+    </linearGradient>
+  </defs>
+  <path d="M6.5 2.5h11A2.5 2.5 0 0 1 20 5v14a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 19V5a2.5 2.5 0 0 1 2.5-2.5Z" fill="#23005D"/>
+  <path d="M6.5 2.5h11A2.5 2.5 0 0 1 20 5v11.5H6.5A2.5 2.5 0 0 0 4 19V5a2.5 2.5 0 0 1 2.5-2.5Z" fill="url(#bkc-cover)"/>
+  <path d="M6.5 17.5H20v2H6.5a1 1 0 0 1 0-2Z" fill="#FCFCFC"/>
+  <circle cx="12" cy="8.2" r="2.1" fill="url(#bkc-user)"/>
+  <path d="M8.5 13.7a3.5 3.5 0 0 1 7 0 .6.6 0 0 1-.6.6H9.1a.6.6 0 0 1-.6-.6Z" fill="url(#bkc-user)"/>
+</svg>
