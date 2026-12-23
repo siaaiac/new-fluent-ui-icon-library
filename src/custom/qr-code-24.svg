@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="q" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7644C8"/><stop offset="1" stop-color="#3E0E89"/></linearGradient>
+  </defs>
+  <rect x="3" y="3" width="7" height="7" rx="1.6" fill="none" stroke="url(#q)" stroke-width="2"/>
+  <rect x="5.4" y="5.4" width="2.2" height="2.2" rx="0.5" fill="#2AD100"/>
+  <rect x="14" y="3" width="7" height="7" rx="1.6" fill="none" stroke="url(#q)" stroke-width="2"/>
+  <rect x="16.4" y="5.4" width="2.2" height="2.2" rx="0.5" fill="#3E0E89"/>
+  <rect x="3" y="14" width="7" height="7" rx="1.6" fill="none" stroke="url(#q)" stroke-width="2"/>
+  <rect x="5.4" y="16.4" width="2.2" height="2.2" rx="0.5" fill="#3E0E89"/>
+  <rect x="13.5" y="13.5" width="3" height="3" rx="0.6" fill="#2AD100"/>
+  <rect x="18" y="13.5" width="3" height="3" rx="0.6" fill="url(#q)"/>
+  <rect x="13.5" y="18" width="3" height="3" rx="0.6" fill="url(#q)"/>
+  <rect x="18" y="18" width="3" height="3" rx="0.6" fill="#2AD100"/>
+</svg>

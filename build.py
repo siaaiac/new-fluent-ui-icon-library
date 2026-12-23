@@ -153,9 +153,9 @@ def load_custom_icons() -> dict[str, dict]:
 
 
 def categorize_icon(name: str, is_custom: bool = False) -> str:
-    if re.search(r"^(whatsapp|apps|approvals-app)", name):
+    if re.search(r"^(whatsapp|apps|approvals-app|telegram|instagram|facebook|linkedin|youtube|github|discord|slack|teams)", name):
         return "apps"
-    if re.search(r"^(agents|bot|cloud|code|laptop|phone-laptop|wifi|molecule)", name):
+    if re.search(r"^(agents|bot|cloud|code|laptop|phone-laptop|wifi|molecule|battery|bluetooth|usb|server|hard-drive|terminal|bug)", name):
         return "tecnologia"
     if re.search(r"^(lock-|shield|globe-shield|settings|toolbox)", name):
         return "seguranca"
@@ -165,19 +165,19 @@ def categorize_icon(name: str, is_custom: bool = False) -> str:
         return "edificios"
     if re.search(r"^(person|people|guest|contact-card|building-people|org|checkbox-person|layer-diagonal-person|patient|scan-person|diversity)", name):
         return "usuarios"
-    if re.search(r"^(document|clipboard|book|bookmark|notebook|receipt|text-bullet|drafts|folder)", name):
+    if re.search(r"^(document|clipboard|book|bookmark|notebook|receipt|text-bullet|drafts|folder|archive)", name):
         return "documentos"
-    if re.search(r"^(alert|call|chat|comment|email|headphone|headset|mail|megaphone|mic|news|phone|question-circle|send|share|telephone|video)", name):
+    if re.search(r"^(alert|call|chat|comment|email|headphone|headset|mail|megaphone|mic|news|phone|question-circle|send|share|telephone|video|sms|voicemail|fax)", name):
         return "comunicacao"
-    if re.search(r"^(arrow|chevron|building-home|globe|home|link|list|location|pin|search|table|filter|refresh)", name):
+    if re.search(r"^(arrow|chevron|building-home|globe|home|link|list|location|pin|search|table|filter|refresh|external-link|compass|map|menu|sidebar)", name):
         return "navegacao"
     if re.search(r"^(calendar|shifts)", name):
         return "calendario"
-    if re.search(r"^(briefcase|building-store|certificate|coin-|gift|premium|reward|ribbon|savings|trophy|vault|wallet)", name):
+    if re.search(r"^(briefcase|building-store|certificate|coin-|gift|premium|reward|ribbon|savings|trophy|vault|wallet|pix|credit-card|bank|money|dollar|calculator|cart|shopping-bag|barcode|qr-code|tag)", name):
         return "financas"
-    if re.search(r"^(camera|image|slide-text)", name):
+    if re.search(r"^(camera|image|slide-text|play|pause|stop|volume-|music|film)", name):
         return "midia"
-    if re.search(r"^(add-|checkbox|checkmark|circle-multiple|clock|content-view|delete|design-ideas|dismiss|download|edit|error|eye|fast-forward|flag|form|heart|history|info|lightbulb|options|paint-brush|print|puzzle-piece|save|scan-type|sign-out|star|text-edit-style|trash|upload|warning|wrench)", name):
+    if re.search(r"^(add-|attach|check|checkmark|circle-multiple|clock|close|content-view|copy|cut|delete|design-ideas|dismiss|download|edit|error|eye|fast-forward|flag|form|full-screen|heart|history|info|lightbulb|more-|options|paint-brush|paste|print|puzzle-piece|redo|save|scan-type|sign-in|sign-out|sort|star|text-edit-style|trash|undo|upload|warning|wrench|zoom-)", name):
         return "acoes"
     return "geral"
 

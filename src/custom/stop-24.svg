@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="bg" x1="2.5" y1="2.5" x2="21.5" y2="21.5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7644C8"/><stop offset="1" stop-color="#23005D"/></linearGradient>
+  </defs>
+  <circle cx="12" cy="12" r="9.5" fill="url(#bg)"/>
+  <rect x="8.1" y="8.1" width="7.8" height="7.8" rx="1.6" fill="#FCFCFC"/>
+</svg>
