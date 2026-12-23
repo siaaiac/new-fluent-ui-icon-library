@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="coin-side" x1="5" y1="6" x2="19" y2="21" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2AD100"/>
+      <stop offset="1" stop-color="#146C00"/>
+    </linearGradient>
+    <linearGradient id="coin-top" x1="6" y1="3" x2="18" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9CF285"/>
+      <stop offset="1" stop-color="#2AD100"/>
+    </linearGradient>
+  </defs>
+  <path d="M5 15.5c0 2.07 3.13 3.75 7 3.75s7-1.68 7-3.75V18c0 2.07-3.13 3.75-7 3.75S5 20.07 5 18v-2.5Z" fill="url(#coin-side)"/>
+  <ellipse cx="12" cy="15.5" rx="7" ry="3.25" fill="#9CF285"/>
+  <path d="M5 11.25c0 2.07 3.13 3.75 7 3.75s7-1.68 7-3.75v2.5c0 2.07-3.13 3.75-7 3.75s-7-1.68-7-3.75v-2.5Z" fill="url(#coin-side)"/>
+  <ellipse cx="12" cy="11.25" rx="7" ry="3.25" fill="#9CF285"/>
+  <path d="M5 7c0 2.07 3.13 3.75 7 3.75S19 9.07 19 7v2.5c0 2.07-3.13 3.75-7 3.75S5 11.57 5 9.5V7Z" fill="url(#coin-side)"/>
+  <ellipse cx="12" cy="7" rx="7" ry="3.25" fill="url(#coin-top)"/>
+</svg>

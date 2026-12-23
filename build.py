@@ -57,10 +57,10 @@ def map_color(hex_color: str, icon_name: str = "") -> str:
         if l >= 0.30:
             return PALETTE["primary"]
         return PALETTE["primary_dark"]
-    if 25 <= deg <= 165:
-        if l >= 0.62:
+    if 8 <= deg <= 185:
+        if l >= 0.59:
             return PALETTE["accent_light"]
-        if l >= 0.38:
+        if l >= 0.42:
             return PALETTE["accent"]
         return PALETTE["accent_dark"]
     if l >= 0.68:

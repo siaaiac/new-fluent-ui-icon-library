@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="pie-a" x1="2" y1="3" x2="16" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C9B3F2"/>
+      <stop offset="1" stop-color="#7644C8"/>
+    </linearGradient>
+    <linearGradient id="pie-b" x1="9" y1="2" x2="18" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="bars-g" x1="12" y1="11" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9CF285"/>
+      <stop offset="0.55" stop-color="#2AD100"/>
+      <stop offset="1" stop-color="#146C00"/>
+    </linearGradient>
+  </defs>
+  <path d="M9.5 4A7.5 7.5 0 1 0 17 11.5H9.5V4Z" fill="url(#pie-a)"/>
+  <path d="M11 2.2A7.5 7.5 0 0 1 18.8 10H11V2.2Z" fill="url(#pie-b)"/>
+  <rect x="12.2" y="15.2" width="2.6" height="6.3" rx="1.3" fill="url(#bars-g)"/>
+  <rect x="15.9" y="11" width="2.6" height="10.5" rx="1.3" fill="url(#bars-g)"/>
+  <rect x="19.6" y="13.2" width="2.6" height="8.3" rx="1.3" fill="url(#bars-g)"/>
+</svg>

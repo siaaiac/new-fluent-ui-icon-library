@@ -1,4 +1,4 @@
-# New Fluent UI Icon Library (`v3.6.2`)
+# New Fluent UI Icon Library (`v3.6.3`)
 
 Biblioteca personalizável de ícones vetoriais baseada em **Fluent UI System Color**, com **2.202 ícones** em **duas versões** (**Coloridos** com gradiente e **Sólidos** sem gradientes), cobrindo todos os tamanhos (`16px`, `20px`, `24px`, `28px`, `32px` e `48px`), **paleta enxuta de 8 cores base + 2 tons semânticos vermelhos para exclusão** (`palette.json`) e **Web Component nativo `<f-icon>`** (zero dependências externas).
 
@@ -19,7 +19,7 @@ Biblioteca personalizável de ícones vetoriais baseada em **Fluent UI System Co
 ├── palette.json                 # Paleta configurável de cores da biblioteca
 ├── icons.json                   # Prefixo e lista de ícones incluídos no build
 ├── src/fluentui-system-icons/   # 890 SVGs originais importados localmente (MIT)
-├── src/custom/                  # 168 SVGs próprios (24×24, sobrescrevem os importados)
+├── src/custom/                  # 178 SVGs próprios (24×24, sobrescrevem os importados)
 ├── build.py                     # Compila dist/icons*.js/json, dist/preview.html e index.html
 ├── index.html                   # Catálogo visual offline (publicado no GitHub Pages)
 └── dist/                        # Artefatos prontos para uso em qualquer projeto

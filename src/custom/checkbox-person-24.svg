@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="chk-box" x1="3" y1="3" x2="18.5" y2="18.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9CF285"/>
+      <stop offset="1" stop-color="#2AD100"/>
+    </linearGradient>
+    <linearGradient id="chk-person" x1="12" y1="10" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="15" height="15" rx="3.2" fill="url(#chk-box)"/>
+  <path d="m6.7 10.6 2.55 2.55 5.05-5.05" fill="none" stroke="#FCFCFC" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="17.5" cy="13.2" r="2.7" fill="url(#chk-person)"/>
+  <path d="M12.75 20.5a4.75 4.75 0 0 1 9.5 0 .75.75 0 0 1-.75.75h-8a.75.75 0 0 1-.75-.75Z" fill="url(#chk-person)"/>
+</svg>

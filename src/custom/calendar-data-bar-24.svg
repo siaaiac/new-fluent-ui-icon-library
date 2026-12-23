@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="cal-top" x1="3" y1="3" x2="21" y2="8.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="cal-body" x1="3" y1="8" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FCFCFC"/>
+      <stop offset="1" stop-color="#C9B3F2"/>
+    </linearGradient>
+    <linearGradient id="bar-g" x1="12" y1="11" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9CF285"/>
+      <stop offset="0.5" stop-color="#2AD100"/>
+      <stop offset="1" stop-color="#146C00"/>
+    </linearGradient>
+  </defs>
+  <path d="M3 8h18v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8Z" fill="url(#cal-body)"/>
+  <path d="M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v2.5H3V6Z" fill="url(#cal-top)"/>
+  <rect x="12.5" y="15.5" width="2.4" height="6" rx="1.2" fill="url(#bar-g)"/>
+  <rect x="16" y="11" width="2.4" height="10.5" rx="1.2" fill="url(#bar-g)"/>
+  <rect x="19.5" y="13.5" width="2.4" height="8" rx="1.2" fill="url(#bar-g)"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="chat-body" x1="2.5" y1="3" x2="19.5" y2="19.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C9B3F2"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="badge-add" x1="13" y1="13" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9CF285"/>
+      <stop offset="1" stop-color="#2AD100"/>
+    </linearGradient>
+  </defs>
+  <path d="M12 2.5a8.9 8.9 0 0 0-7.74 13.3l-1.15 3.63a.9.9 0 0 0 1.13 1.13l3.63-1.15A8.9 8.9 0 1 0 12 2.5Z" fill="url(#chat-body)"/>
+  <circle cx="17.5" cy="17.5" r="4.75" fill="url(#badge-add)"/>
+  <path d="M17.5 14.9v5.2m-2.6-2.6h5.2" stroke="#FCFCFC" stroke-width="1.65" stroke-linecap="round"/>
+</svg>
