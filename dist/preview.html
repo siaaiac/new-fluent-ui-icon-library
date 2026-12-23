@@ -419,7 +419,7 @@
         </label>
         <button class="btn" id="apply-quick">Gerar tons automaticamente</button>
         <label class="row" style="font-size:.8rem; color:var(--muted); margin-left:auto;">
-          Prefixo Iconify:
+          Prefixo:
           <input type="text" id="prefix-input" value="custom-color" style="width:155px; font-family:ui-monospace,monospace;">
         </label>
       </div>
@@ -481,7 +481,7 @@
 
   <div class="results-bar">
     <span id="stat-label">914 ícones</span>
-    <span>Clique em um ícone para inspecionar escalas, copiar <code>&lt;iconify-icon&gt;</code> ou baixar <code>.svg</code></span>
+    <span>Clique em um ícone para inspecionar escalas, copiar <code>&lt;f-icon&gt;</code> ou baixar <code>.svg</code></span>
   </div>
 
   <main class="grid" id="grid"></main>
@@ -511,10 +511,10 @@
       </div>
     </div>
     <div style="display:grid; gap:6px;">
-      <span style="font-size:.76rem; font-weight:600; color:var(--muted);">Snippet Iconify</span>
+      <span style="font-size:.76rem; font-weight:600; color:var(--muted);">Snippet <code>&lt;f-icon&gt;</code></span>
       <div class="row" style="justify-content:space-between;">
-        <code id="m-iconify" style="flex:1; overflow:auto; padding:9px 11px;"></code>
-        <button class="btn primary" id="m-copy-iconify">Copiar</button>
+        <code id="m-ficon" style="flex:1; overflow:auto; padding:9px 11px;"></code>
+        <button class="btn primary" id="m-copy-ficon">Copiar</button>
       </div>
     </div>
     <div style="display:grid; gap:6px;">
@@ -732,7 +732,7 @@
     document.getElementById('m-preview').className = 'stage ' + (state.stage === 'auto' ? '' : state.stage);
     document.getElementById('m-preview').innerHTML = renderSvg(name, 88, 'm'+(++uid), mode);
     document.getElementById('m-scales').innerHTML = [16,20,24,32,48].map(sz => renderSvg(name, sz, `sc${sz}-${++uid}`, mode)).join('');
-    document.getElementById('m-iconify').textContent = `<iconify-icon icon="${slug}"></iconify-icon>`;
+    document.getElementById('m-ficon').textContent = `<f-icon name="${name}" size="${icon.width}"></f-icon>`;
     document.getElementById('m-svg-label').textContent = mode === 'colorido' ? 'SVG original (Microsoft Fluent Color)' : `SVG inline (${icon.width}×${icon.height} com cores atuais)`;
     document.getElementById('m-svg-code').textContent = renderSvg(name, icon.width, '', mode);
     document.getElementById('modal').classList.add('open');
@@ -798,7 +798,7 @@
   document.getElementById('m-close').addEventListener('click', closeModal);
   document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-  document.getElementById('m-copy-iconify').addEventListener('click', () => copy(document.getElementById('m-iconify').textContent, 'Snippet Iconify copiado!'));
+  document.getElementById('m-copy-ficon').addEventListener('click', () => copy(document.getElementById('m-ficon').textContent, 'Snippet <f-icon> copiado!'));
   document.getElementById('m-copy-svg').addEventListener('click', () => {
     const icon = activeMode === 'colorido' ? DATA.colorido[activeName] : DATA.icons[activeName];
     copy(renderSvg(activeName, icon.width, '', activeMode), 'SVG copiado!');

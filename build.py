@@ -5,7 +5,6 @@ from __future__ import annotations
 import colorsys
 import json
 import re
-import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -107,7 +106,6 @@ def parse_svg_dims(content: str) -> tuple[int, int]:
 
 
 def fetch_source_icons() -> dict[str, dict]:
-    source = CONFIG["source_collection"]
     names = CONFIG.get("icons", [])
     if not names:
         return {}
@@ -128,18 +126,8 @@ def fetch_source_icons() -> dict[str, dict]:
         else:
             missing.append(name)
 
-    for i in range(0, len(missing), 50):
-        chunk = ",".join(missing[i : i + 50])
-        url = f"https://api.iconify.design/{source}.json?icons={chunk}"
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        data = json.loads(urllib.request.urlopen(req).read().decode("utf-8"))
-        raw = data.get("icons", {})
-        for name in sorted(raw):
-            out[name] = {
-                "body": recolor_body(name, raw[name]["body"]),
-                "width": raw[name].get("width", data.get("width", CONFIG["width"])),
-                "height": raw[name].get("height", data.get("height", CONFIG["height"])),
-            }
+    if missing:
+        print(f"Aviso: {len(missing)} ícone(s) não encontrado(s) em {FLUENT_DIR}: {', '.join(missing[:10])}")
     return dict(sorted(out.items()))
 
 
@@ -655,7 +643,7 @@ def build_preview_html(
         </label>
         <button class="btn" id="apply-quick">Gerar tons automaticamente</button>
         <label class="row" style="font-size:.8rem; color:var(--muted); margin-left:auto;">
-          Prefixo Iconify:
+          Prefixo:
           <input type="text" id="prefix-input" value="{prefix}" style="width:155px; font-family:ui-monospace,monospace;">
         </label>
       </div>
@@ -717,7 +705,7 @@ def build_preview_html(
 
   <div class="results-bar">
     <span id="stat-label">{len(icons)} ícones</span>
-    <span>Clique em um ícone para inspecionar escalas, copiar <code>&lt;iconify-icon&gt;</code> ou baixar <code>.svg</code></span>
+    <span>Clique em um ícone para inspecionar escalas, copiar <code>&lt;f-icon&gt;</code> ou baixar <code>.svg</code></span>
   </div>
 
   <main class="grid" id="grid"></main>
@@ -747,10 +735,10 @@ def build_preview_html(
       </div>
     </div>
     <div style="display:grid; gap:6px;">
-      <span style="font-size:.76rem; font-weight:600; color:var(--muted);">Snippet Iconify</span>
+      <span style="font-size:.76rem; font-weight:600; color:var(--muted);">Snippet <code>&lt;f-icon&gt;</code></span>
       <div class="row" style="justify-content:space-between;">
-        <code id="m-iconify" style="flex:1; overflow:auto; padding:9px 11px;"></code>
-        <button class="btn primary" id="m-copy-iconify">Copiar</button>
+        <code id="m-ficon" style="flex:1; overflow:auto; padding:9px 11px;"></code>
+        <button class="btn primary" id="m-copy-ficon">Copiar</button>
       </div>
     </div>
     <div style="display:grid; gap:6px;">
@@ -968,7 +956,7 @@ def build_preview_html(
     document.getElementById('m-preview').className = 'stage ' + (state.stage === 'auto' ? '' : state.stage);
     document.getElementById('m-preview').innerHTML = renderSvg(name, 88, 'm'+(++uid), mode);
     document.getElementById('m-scales').innerHTML = [16,20,24,32,48].map(sz => renderSvg(name, sz, `sc${{sz}}-${{++uid}}`, mode)).join('');
-    document.getElementById('m-iconify').textContent = `<iconify-icon icon="${{slug}}"></iconify-icon>`;
+    document.getElementById('m-ficon').textContent = `<f-icon name="${{name}}" size="${{icon.width}}"></f-icon>`;
     document.getElementById('m-svg-label').textContent = mode === 'colorido' ? 'SVG original (Microsoft Fluent Color)' : `SVG inline (${{icon.width}}×${{icon.height}} com cores atuais)`;
     document.getElementById('m-svg-code').textContent = renderSvg(name, icon.width, '', mode);
     document.getElementById('modal').classList.add('open');
@@ -1034,7 +1022,7 @@ def build_preview_html(
   document.getElementById('m-close').addEventListener('click', closeModal);
   document.getElementById('modal').addEventListener('click', e => {{ if (e.target.id === 'modal') closeModal(); }});
   document.addEventListener('keydown', e => {{ if (e.key === 'Escape') closeModal(); }});
-  document.getElementById('m-copy-iconify').addEventListener('click', () => copy(document.getElementById('m-iconify').textContent, 'Snippet Iconify copiado!'));
+  document.getElementById('m-copy-ficon').addEventListener('click', () => copy(document.getElementById('m-ficon').textContent, 'Snippet <f-icon> copiado!'));
   document.getElementById('m-copy-svg').addEventListener('click', () => {{
     const icon = activeMode === 'colorido' ? DATA.colorido[activeName] : DATA.icons[activeName];
     copy(renderSvg(activeName, icon.width, '', activeMode), 'SVG copiado!');
@@ -1079,17 +1067,137 @@ def main() -> None:
         json.dumps(collection, ensure_ascii=False, indent=2), encoding="utf-8"
     )
 
+    runtime_data = {
+        "prefix": CONFIG["prefix"],
+        "width": CONFIG["width"],
+        "height": CONFIG["height"],
+        "palette": PALETTE,
+        "icons": icons,
+    }
     js_bundle = (
-        f"/* Biblioteca {CONFIG['prefix']} — gerada por build.py */\n"
+        f"/* Biblioteca {CONFIG['prefix']} — Web Component nativo <f-icon> (zero dependências) */\n"
         "(() => {\n"
-        f"    const collection = {json.dumps(collection, ensure_ascii=False, indent=2)};\n"
-        "    function register() {\n"
-        "        const el = customElements.get('iconify-icon');\n"
-        "        if (el && typeof el.addCollection === 'function') { el.addCollection(collection); return true; }\n"
-        "        if (window.Iconify && typeof window.Iconify.addCollection === 'function') { window.Iconify.addCollection(collection); return true; }\n"
-        "        return false;\n"
+        f"  const DATA = {json.dumps(runtime_data, ensure_ascii=False)};\n"
+        "  const BASE_PALETTE = Object.assign({}, DATA.palette);\n"
+        "  let currentPalette = Object.assign({}, DATA.palette);\n"
+        "  let uid = 0;\n"
+        "  const instances = new Set();\n"
+        "\n"
+        "  function normalizeName(raw) {\n"
+        "    if (!raw) return '';\n"
+        "    const s = String(raw).trim();\n"
+        "    return s.includes(':') ? s.split(':').pop() : s;\n"
+        "  }\n"
+        "\n"
+        "  function recolorBody(body, palette) {\n"
+        "    const map = {};\n"
+        "    for (const key in BASE_PALETTE) {\n"
+        "      map[BASE_PALETTE[key].toLowerCase()] = palette[key] || BASE_PALETTE[key];\n"
         "    }\n"
-        "    if (!register()) customElements.whenDefined('iconify-icon').then(register);\n"
+        "    return body.replace(/(stop-color|fill|stroke)=\"(#[0-9a-fA-F]{3,6})\"/g, (_, attr, hex) => {\n"
+        "      const next = map[hex.toLowerCase()];\n"
+        "      return attr + '=\"' + (next || hex) + '\"';\n"
+        "    });\n"
+        "  }\n"
+        "\n"
+        "  function namespaceBody(body, suffix) {\n"
+        "    const ids = Array.from(new Set((body.match(/id=\"([^\"]+)\"/g) || []).map(m => m.slice(4, -1))))\n"
+        "      .sort((a, b) => b.length - a.length);\n"
+        "    let out = body;\n"
+        "    for (const id of ids) {\n"
+        "      out = out.split('id=\"' + id + '\"').join('id=\"' + id + '-' + suffix + '\"');\n"
+        "      out = out.split('url(#' + id + ')').join('url(#' + id + '-' + suffix + ')');\n"
+        "    }\n"
+        "    return out;\n"
+        "  }\n"
+        "\n"
+        "  function render(name, opts) {\n"
+        "    const key = normalizeName(name);\n"
+        "    const icon = DATA.icons[key];\n"
+        "    if (!icon) return '';\n"
+        "    const o = opts || {};\n"
+        "    const palette = o.palette ? Object.assign({}, currentPalette, o.palette) : currentPalette;\n"
+        "    const sizeAttr = o.size != null && o.size !== ''\n"
+        "      ? (typeof o.size === 'number' || /^\\d+$/.test(String(o.size)) ? o.size + 'px' : String(o.size))\n"
+        "      : '1em';\n"
+        "    const suffix = o.unique === false ? '' : ('fi' + (++uid));\n"
+        "    let body = recolorBody(icon.body, palette);\n"
+        "    if (suffix) body = namespaceBody(body, suffix);\n"
+        "    const labelAttr = o.label ? ' role=\"img\" aria-label=\"' + String(o.label).replace(/\"/g, '&quot;') + '\"' : ' aria-hidden=\"true\"';\n"
+        "    return '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 ' + icon.width + ' ' + icon.height + '\"' +\n"
+        "      ' width=\"' + sizeAttr + '\" height=\"' + sizeAttr + '\" style=\"display:block;flex-shrink:0;\"' + labelAttr + '>' +\n"
+        "      body + '</svg>';\n"
+        "  }\n"
+        "\n"
+        "  function mount(root) {\n"
+        "    const scope = root || document;\n"
+        "    scope.querySelectorAll('[data-icon]').forEach(el => {\n"
+        "      const svg = render(el.getAttribute('data-icon'), {\n"
+        "        size: el.getAttribute('data-size'),\n"
+        "        label: el.getAttribute('aria-label'),\n"
+        "      });\n"
+        "      if (svg) el.innerHTML = svg;\n"
+        "    });\n"
+        "  }\n"
+        "\n"
+        "  function refreshAll() {\n"
+        "    instances.forEach(el => el._render());\n"
+        "    if (typeof document !== 'undefined') mount(document);\n"
+        "  }\n"
+        "\n"
+        "  if (typeof HTMLElement !== 'undefined' && typeof customElements !== 'undefined' && !customElements.get('f-icon')) {\n"
+        "    class FIconElement extends HTMLElement {\n"
+        "      static get observedAttributes() { return ['name', 'size', 'aria-label']; }\n"
+        "      connectedCallback() {\n"
+        "        instances.add(this);\n"
+        "        this.style.display = this.style.display || 'inline-flex';\n"
+        "        this.style.alignItems = this.style.alignItems || 'center';\n"
+        "        this.style.justifyContent = this.style.justifyContent || 'center';\n"
+        "        this.style.verticalAlign = this.style.verticalAlign || 'middle';\n"
+        "        this.style.lineHeight = '0';\n"
+        "        this._render();\n"
+        "      }\n"
+        "      disconnectedCallback() { instances.delete(this); }\n"
+        "      attributeChangedCallback() { if (this.isConnected) this._render(); }\n"
+        "      _render() {\n"
+        "        const name = this.getAttribute('name');\n"
+        "        if (!name) { this.innerHTML = ''; return; }\n"
+        "        this.innerHTML = render(name, {\n"
+        "          size: this.getAttribute('size'),\n"
+        "          label: this.getAttribute('aria-label'),\n"
+        "        });\n"
+        "      }\n"
+        "    }\n"
+        "    customElements.define('f-icon', FIconElement);\n"
+        "  }\n"
+        "\n"
+        "  window.FIconLibrary = {\n"
+        "    prefix: DATA.prefix,\n"
+        "    count: Object.keys(DATA.icons).length,\n"
+        "    render,\n"
+        "    mount,\n"
+        "    list: () => Object.keys(DATA.icons).sort(),\n"
+        "    has: name => Boolean(DATA.icons[normalizeName(name)]),\n"
+        "    getPalette: () => Object.assign({}, currentPalette),\n"
+        "    setPalette(overrides) {\n"
+        "      currentPalette = Object.assign({}, currentPalette, overrides || {});\n"
+        "      refreshAll();\n"
+        "      return Object.assign({}, currentPalette);\n"
+        "    },\n"
+        "    resetPalette() {\n"
+        "      currentPalette = Object.assign({}, BASE_PALETTE);\n"
+        "      refreshAll();\n"
+        "      return Object.assign({}, currentPalette);\n"
+        "    },\n"
+        "  };\n"
+        "\n"
+        "  if (typeof document !== 'undefined') {\n"
+        "    if (document.readyState === 'loading') {\n"
+        "      document.addEventListener('DOMContentLoaded', () => mount(document));\n"
+        "    } else {\n"
+        "      mount(document);\n"
+        "    }\n"
+        "  }\n"
         "})();\n"
     )
     (DIST_DIR / "icons.js").write_text(js_bundle, encoding="utf-8")
