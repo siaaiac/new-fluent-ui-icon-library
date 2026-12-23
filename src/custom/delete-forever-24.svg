@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
   <defs>
     <linearGradient id="lid" x1="3" y1="3" x2="18" y2="7.5" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#B595EC"/>
+      <stop offset="0" stop-color="#C9B3F2"/>
       <stop offset="1" stop-color="#7644C8"/>
     </linearGradient>
     <linearGradient id="bin" x1="4" y1="7" x2="17" y2="21.5" gradientUnits="userSpaceOnUse">
@@ -16,7 +16,7 @@
   <path d="M8.25 3.5A1.5 1.5 0 0 1 9.75 2h2a1.5 1.5 0 0 1 1.5 1.5V5h-5V3.5Z" fill="#23005D"/>
   <path d="M4.5 7.5h12.5l-.95 11.7a2.4 2.4 0 0 1-2.39 2.2H7.84a2.4 2.4 0 0 1-2.39-2.2L4.5 7.5Z" fill="url(#bin)"/>
   <rect x="2.75" y="4.75" width="16" height="2.75" rx="1.375" fill="url(#lid)"/>
-  <rect x="8.1" y="10.25" width="1.5" height="7" rx="0.75" fill="#EEE2FF"/>
+  <rect x="8.1" y="10.25" width="1.5" height="7" rx="0.75" fill="#C9B3F2"/>
   <circle cx="17.25" cy="17.25" r="4.75" fill="url(#badge)"/>
   <path d="m15.35 15.35 3.8 3.8m0-3.8-3.8 3.8" stroke="#FCFCFC" stroke-width="1.65" stroke-linecap="round"/>
 </svg>

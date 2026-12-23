@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
   <defs>
     <linearGradient id="funnel" x1="3" y1="4" x2="21" y2="20" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#B595EC"/>
+      <stop offset="0" stop-color="#C9B3F2"/>
       <stop offset="0.55" stop-color="#7644C8"/>
       <stop offset="1" stop-color="#3E0E89"/>
     </linearGradient>
     <linearGradient id="rim" x1="3" y1="4" x2="21" y2="7" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#EEE2FF"/>
-      <stop offset="1" stop-color="#B595EC"/>
+      <stop offset="0" stop-color="#C9B3F2"/>
+      <stop offset="1" stop-color="#C9B3F2"/>
     </linearGradient>
   </defs>
   <path d="M3.25 6.4A1.4 1.4 0 0 1 4.6 4.5h14.8a1.4 1.4 0 0 1 1.07 2.3l-5.82 6.86a1.5 1.5 0 0 0-.35.97v4.47a1.15 1.15 0 0 1-.64 1.03l-2.6 1.3a1.1 1.1 0 0 1-1.59-.98v-5.82a1.5 1.5 0 0 0-.35-.97L3.25 6.4Z" fill="url(#funnel)"/>

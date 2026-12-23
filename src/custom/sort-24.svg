@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
   <defs>
-    <linearGradient id="a1" x1="4" y1="4" x2="10" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B595EC"/><stop offset="1" stop-color="#3E0E89"/></linearGradient>
-    <linearGradient id="a2" x1="14" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#76E858"/><stop offset="1" stop-color="#2AD100"/></linearGradient>
+    <linearGradient id="a1" x1="4" y1="4" x2="10" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#C9B3F2"/><stop offset="1" stop-color="#3E0E89"/></linearGradient>
+    <linearGradient id="a2" x1="14" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9CF285"/><stop offset="1" stop-color="#2AD100"/></linearGradient>
   </defs>
   <path d="M7.5 3.5a1.25 1.25 0 0 1 1.25 1.25v11.6l2.12-2.12a1.25 1.25 0 0 1 1.77 1.77l-4.25 4.25a1.25 1.25 0 0 1-1.77 0l-4.25-4.25a1.25 1.25 0 0 1 1.77-1.77l2.11 2.12V4.75A1.25 1.25 0 0 1 7.5 3.5Z" fill="url(#a1)"/>
   <path d="M16.5 20.5a1.25 1.25 0 0 1-1.25-1.25V7.65l-2.12 2.12a1.25 1.25 0 1 1-1.77-1.77l4.25-4.25a1.25 1.25 0 0 1 1.77 0l4.25 4.25a1.25 1.25 0 0 1-1.77 1.77L17.75 7.65v11.6A1.25 1.25 0 0 1 16.5 20.5Z" fill="url(#a2)"/>

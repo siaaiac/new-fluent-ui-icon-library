@@ -4,6 +4,6 @@
   </defs>
   <rect x="2" y="5" width="20" height="14" rx="3" fill="url(#c)"/>
   <rect x="2" y="8.25" width="20" height="3" fill="#23005D"/>
-  <rect x="5" y="13.75" width="4.5" height="2.4" rx="0.7" fill="#76E858"/>
-  <rect x="11.2" y="14.3" width="5.5" height="1.4" rx="0.7" fill="#EEE2FF"/>
+  <rect x="5" y="13.75" width="4.5" height="2.4" rx="0.7" fill="#9CF285"/>
+  <rect x="11.2" y="14.3" width="5.5" height="1.4" rx="0.7" fill="#C9B3F2"/>
 </svg>

@@ -3,12 +3,12 @@
     <linearGradient id="f" x1="2.5" y1="4" x2="21.5" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7644C8"/><stop offset="1" stop-color="#23005D"/></linearGradient>
   </defs>
   <rect x="2.5" y="4" width="19" height="16" rx="2.75" fill="url(#f)"/>
-  <rect x="4.5" y="6.2" width="2.2" height="2.2" rx="0.5" fill="#EEE2FF"/>
-  <rect x="4.5" y="10.9" width="2.2" height="2.2" rx="0.5" fill="#EEE2FF"/>
-  <rect x="4.5" y="15.6" width="2.2" height="2.2" rx="0.5" fill="#EEE2FF"/>
-  <rect x="17.3" y="6.2" width="2.2" height="2.2" rx="0.5" fill="#EEE2FF"/>
-  <rect x="17.3" y="10.9" width="2.2" height="2.2" rx="0.5" fill="#EEE2FF"/>
-  <rect x="17.3" y="15.6" width="2.2" height="2.2" rx="0.5" fill="#EEE2FF"/>
-  <rect x="8.2" y="6.5" width="7.6" height="4.8" rx="0.9" fill="#76E858"/>
-  <rect x="8.2" y="12.7" width="7.6" height="4.8" rx="0.9" fill="#B595EC"/>
+  <rect x="4.5" y="6.2" width="2.2" height="2.2" rx="0.5" fill="#C9B3F2"/>
+  <rect x="4.5" y="10.9" width="2.2" height="2.2" rx="0.5" fill="#C9B3F2"/>
+  <rect x="4.5" y="15.6" width="2.2" height="2.2" rx="0.5" fill="#C9B3F2"/>
+  <rect x="17.3" y="6.2" width="2.2" height="2.2" rx="0.5" fill="#C9B3F2"/>
+  <rect x="17.3" y="10.9" width="2.2" height="2.2" rx="0.5" fill="#C9B3F2"/>
+  <rect x="17.3" y="15.6" width="2.2" height="2.2" rx="0.5" fill="#C9B3F2"/>
+  <rect x="8.2" y="6.5" width="7.6" height="4.8" rx="0.9" fill="#9CF285"/>
+  <rect x="8.2" y="12.7" width="7.6" height="4.8" rx="0.9" fill="#C9B3F2"/>
 </svg>

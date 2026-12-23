@@ -37,43 +37,27 @@ def map_color(hex_color: str) -> str:
     h, l, s = colorsys.rgb_to_hls(r, g, b)
     deg = h * 360.0
 
-    if l >= 0.94:
-        return PALETTE["white"]
-    if l <= 0.14:
-        return PALETTE["carbon"] if s < 0.25 else PALETTE["primary_dark"]
+    if l >= 0.92:
+        return PALETTE["neutral"]
+    if l <= 0.16:
+        return PALETTE["primary_dark"]
     if s < 0.14:
-        if l >= 0.78:
-            return PALETTE["primary_soft"]
-        if l >= 0.52:
-            return PALETTE["neutral_mid"]
+        if l >= 0.62:
+            return PALETTE["primary_light"]
         if l >= 0.30:
-            return PALETTE["neutral_dark"]
-        return PALETTE["carbon"]
-    if 75 <= deg <= 165:
-        if l >= 0.80:
-            return PALETTE["accent_soft"]
-        if l >= 0.58:
-            return PALETTE["accent_light"]
-        if l >= 0.42:
-            return PALETTE["accent"]
-        if l >= 0.28:
-            return PALETTE["accent_dark"]
-        return PALETTE["accent_deep"]
-    if 25 <= deg < 75:
-        if l >= 0.78:
-            return PALETTE["accent_soft"]
-        if l >= 0.55:
+            return PALETTE["primary"]
+        return PALETTE["primary_dark"]
+    if 25 <= deg <= 165:
+        if l >= 0.62:
             return PALETTE["accent_light"]
         if l >= 0.38:
             return PALETTE["accent"]
         return PALETTE["accent_dark"]
-    if l >= 0.82:
-        return PALETTE["primary_soft"]
-    if l >= 0.65:
+    if l >= 0.68:
         return PALETTE["primary_light"]
     if l >= 0.48:
         return PALETTE["primary_mid"]
-    if l >= 0.32:
+    if l >= 0.30:
         return PALETTE["primary"]
     return PALETTE["primary_dark"]
 
@@ -914,15 +898,20 @@ def build_preview_html(
 
   const PRESETS = {{
     default: {{ ...BASE_PALETTE }},
-    ocean: {{ ...BASE_PALETTE, primary:'#0B5CAD', primary_dark:'#073568', primary_mid:'#2B82D9', primary_light:'#85BEFA', primary_soft:'#E3F1FF', accent:'#00C2B8', accent_dark:'#00948C', accent_deep:'#005B56', accent_light:'#5CE6DE', accent_soft:'#C7FAF7', neutral_mid:'#B7CEE3', neutral_dark:'#455D75' }},
-    solar: {{ ...BASE_PALETTE, primary:'#C2410C', primary_dark:'#7C2D12', primary_mid:'#EA580C', primary_light:'#FDBA74', primary_soft:'#FFF1E6', accent:'#EAB308', accent_dark:'#CA8A04', accent_deep:'#854D0E', accent_light:'#FDE047', accent_soft:'#FEF9C3', neutral_mid:'#DEC7B8', neutral_dark:'#6B5142' }},
-    forest: {{ ...BASE_PALETTE, primary:'#15803D', primary_dark:'#14532D', primary_mid:'#22C55E', primary_light:'#86EFAC', primary_soft:'#E8FCEB', accent:'#0EA5E9', accent_dark:'#0284C7', accent_deep:'#075985', accent_light:'#7DD3FC', accent_soft:'#E0F2FE', neutral_mid:'#B6D4C2', neutral_dark:'#446350' }}
+    ocean: {{ primary_dark:'#073568', primary:'#0B5CAD', primary_mid:'#2B82D9', primary_light:'#A9D2FC', accent_dark:'#005B56', accent:'#00C2B8', accent_light:'#89F2EC', neutral:'#FCFCFC' }},
+    solar: {{ primary_dark:'#7C2D12', primary:'#C2410C', primary_mid:'#EA580C', primary_light:'#FECBA1', accent_dark:'#854D0E', accent:'#EAB308', accent_light:'#FDE98A', neutral:'#FCFCFC' }},
+    forest: {{ primary_dark:'#14532D', primary:'#15803D', primary_mid:'#22C55E', primary_light:'#B2F5CA', accent_dark:'#075985', accent:'#0EA5E9', accent_light:'#9DE0FC', neutral:'#FCFCFC' }}
   }};
 
   const TOKEN_LABELS = {{
-    primary:'Primária', primary_dark:'Prim. escura', primary_mid:'Prim. média', primary_light:'Prim. clara', primary_soft:'Prim. suave',
-    accent:'Destaque', accent_dark:'Dest. escura', accent_deep:'Dest. profunda', accent_light:'Dest. clara', accent_soft:'Dest. suave',
-    white:'Branco', carbon:'Grafite', black:'Preto', neutral_mid:'Neutra média', neutral_dark:'Neutra escura'
+    primary_dark:'Prim. escura',
+    primary:'Primária',
+    primary_mid:'Prim. média',
+    primary_light:'Prim. clara',
+    accent_dark:'Dest. escura',
+    accent:'Destaque',
+    accent_light:'Dest. clara',
+    neutral:'Neutro / Branco'
   }};
 
   const CAT_LABELS = {{
@@ -1185,17 +1174,14 @@ def build_preview_html(
   document.getElementById('apply-quick').addEventListener('click', () => {{
     const [ph, ps, pl] = hexToHsl(document.getElementById('quick-primary').value);
     const [ah, as, al] = hexToHsl(document.getElementById('quick-accent').value);
-    currentPalette.primary = hslToHex(ph, ps, pl);
     currentPalette.primary_dark = hslToHex(ph, Math.min(100, ps+8), Math.max(12, pl-14));
-    currentPalette.primary_mid = hslToHex(ph, Math.max(20, ps-12), Math.min(68, pl+18));
-    currentPalette.primary_light = hslToHex(ph, Math.max(20, ps-10), Math.min(82, pl+38));
-    currentPalette.primary_soft = hslToHex(ph, Math.max(30, ps-5), 94);
+    currentPalette.primary = hslToHex(ph, ps, pl);
+    currentPalette.primary_mid = hslToHex(ph, Math.max(20, ps-10), Math.min(64, pl+18));
+    currentPalette.primary_light = hslToHex(ph, Math.max(22, ps-6), Math.min(86, pl+44));
+    currentPalette.accent_dark = hslToHex(ah, as, Math.max(14, al-18));
     currentPalette.accent = hslToHex(ah, as, al);
-    currentPalette.accent_dark = hslToHex(ah, as, Math.max(18, al-10));
-    currentPalette.accent_deep = hslToHex(ah, as, Math.max(12, al-24));
-    currentPalette.accent_light = hslToHex(ah, Math.max(30, as-10), Math.min(80, al+20));
-    currentPalette.accent_soft = hslToHex(ah, Math.max(30, as-5), 90);
-    renderTokenFields(); renderGrid(); toast('Tons gerados automaticamente!');
+    currentPalette.accent_light = hslToHex(ah, Math.max(30, as-8), Math.min(82, al+26));
+    renderTokenFields(); renderGrid(); toast('Paleta de 8 cores atualizada!');
   }});
   document.getElementById('preset-default').addEventListener('click', () => {{ currentPalette = {{...PRESETS.default}}; renderTokenFields(); renderGrid(); toast('Preset: Padrão'); }});
   document.getElementById('preset-ocean').addEventListener('click', () => {{ currentPalette = {{...PRESETS.ocean}}; renderTokenFields(); renderGrid(); toast('Preset: Oceano'); }});

@@ -5,7 +5,7 @@
       <stop offset="1" stop-color="#3E0E89"/>
     </linearGradient>
     <linearGradient id="arrow" x1="12" y1="2.5" x2="12" y2="16" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#76E858"/>
+      <stop offset="0" stop-color="#9CF285"/>
       <stop offset="1" stop-color="#2AD100"/>
     </linearGradient>
   </defs>

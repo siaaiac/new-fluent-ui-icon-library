@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
   <defs>
-    <linearGradient id="bd" x1="2" y1="6.5" x2="20" y2="17.5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B595EC"/><stop offset="1" stop-color="#3E0E89"/></linearGradient>
+    <linearGradient id="bd" x1="2" y1="6.5" x2="20" y2="17.5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#C9B3F2"/><stop offset="1" stop-color="#3E0E89"/></linearGradient>
   </defs>
   <rect x="2" y="6.5" width="18" height="11" rx="2.75" fill="url(#bd)"/>
-  <rect x="20.7" y="9.6" width="1.8" height="4.8" rx="0.9" fill="#594A73"/>
+  <rect x="20.7" y="9.6" width="1.8" height="4.8" rx="0.9" fill="#3E0E89"/>
   <rect x="4.5" y="9" width="9.5" height="6" rx="1.2" fill="#2AD100"/>
 </svg>

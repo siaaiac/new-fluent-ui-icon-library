@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
   <defs>
     <linearGradient id="sheet" x1="4" y1="2" x2="20" y2="22" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#EEE2FF"/>
-      <stop offset="1" stop-color="#B595EC"/>
+      <stop offset="0" stop-color="#C9B3F2"/>
+      <stop offset="1" stop-color="#C9B3F2"/>
     </linearGradient>
     <linearGradient id="corner" x1="13" y1="2" x2="20" y2="9" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#FCFCFC"/>
-      <stop offset="1" stop-color="#C4B5DC"/>
+      <stop offset="1" stop-color="#C9B3F2"/>
     </linearGradient>
     <linearGradient id="badge" x1="2" y1="12" x2="18" y2="19" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#7644C8"/>

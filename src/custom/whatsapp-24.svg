@@ -2,10 +2,10 @@
   <defs>
     <linearGradient id="wa-ring" x1="2.5" y1="2.5" x2="21.5" y2="21.5" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#FCFCFC"/>
-      <stop offset="1" stop-color="#BFFFAF"/>
+      <stop offset="1" stop-color="#9CF285"/>
     </linearGradient>
     <linearGradient id="wa-bubble" x1="4" y1="3.5" x2="20" y2="20" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#76E858"/>
+      <stop offset="0" stop-color="#9CF285"/>
       <stop offset="0.55" stop-color="#2AD100"/>
       <stop offset="1" stop-color="#146C00"/>
     </linearGradient>

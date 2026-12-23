@@ -2,8 +2,8 @@
   <defs>
     <linearGradient id="b" x1="7" y1="6" x2="17" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7644C8"/><stop offset="1" stop-color="#3E0E89"/></linearGradient>
   </defs>
-  <path d="M6.5 9.5H3.5m17 0h-3M6 13.5H3m18 0h-3M6.8 17.5 4.2 19.5m13-2 2.6 2M9.5 4.5l1 2m4-2-1 2" stroke="#594A73" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M6.5 9.5H3.5m17 0h-3M6 13.5H3m18 0h-3M6.8 17.5 4.2 19.5m13-2 2.6 2M9.5 4.5l1 2m4-2-1 2" stroke="#3E0E89" stroke-width="1.7" stroke-linecap="round"/>
   <ellipse cx="12" cy="13.5" rx="5.2" ry="6.2" fill="url(#b)"/>
   <circle cx="12" cy="7.5" r="3" fill="#23005D"/>
-  <path d="M12 9.8v9.5" stroke="#76E858" stroke-width="1.35" stroke-linecap="round"/>
+  <path d="M12 9.8v9.5" stroke="#9CF285" stroke-width="1.35" stroke-linecap="round"/>
 </svg>
