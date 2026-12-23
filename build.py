@@ -193,6 +193,7 @@ def load_fluent_original_icons() -> dict[str, dict]:
         w, h = parse_svg_dims(content)
         name = svg_file.stem
         out[name] = {
+            "category": categorize_icon(name),
             "body": namespace_ids(f"fc-{name}", body),
             "width": w,
             "height": h,
@@ -548,6 +549,28 @@ def build_preview_html(
   .search-wrap {{ position:relative; flex:1; min-width:210px; }}
   .search-wrap svg {{ position:absolute; left:11px; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none; }}
   .search-wrap input {{ width:100%; padding-left:36px; }}
+  .style-tabs {{
+    display:inline-flex; gap:4px; padding:4px;
+    border-radius:12px; background:var(--stage-bg); border:1px solid var(--border);
+    flex-wrap:wrap;
+  }}
+  .style-tab {{
+    padding:7px 14px; border:none; border-radius:9px;
+    background:transparent; color:var(--muted);
+    font-size:.82rem; font-weight:600; cursor:pointer;
+    display:inline-flex; align-items:center; gap:6px;
+    transition:all .15s ease; white-space:nowrap;
+  }}
+  .style-tab:hover {{ color:var(--text); background:var(--surface); }}
+  .style-tab.primary {{
+    background:var(--accent-ui); color:var(--accent-ui-text);
+    box-shadow:0 3px 10px rgba(62,14,137,.22);
+  }}
+  .style-tab .cnt {{
+    font-size:.7rem; padding:1px 6px; border-radius:999px;
+    background:rgba(128,128,128,.16); font-variant-numeric:tabular-nums;
+  }}
+  .style-tab.primary .cnt {{ background:rgba(255,255,255,.22); }}
   .filter-strip {{ display:flex; gap:6px; flex-wrap:wrap; align-items:center; }}
   .sub-toolbar {{
     display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap;
@@ -772,7 +795,12 @@ def build_preview_html(
   </details>
 
   <section class="panel toolbar">
-    <div class="row" style="justify-content:space-between;">
+    <div class="row" style="justify-content:space-between; gap:12px;">
+      <div class="style-tabs" role="tablist" aria-label="Estilo dos ícones">
+        <button class="style-tab primary style-btn" data-style="gradient" role="tab">Coloridos <span class="cnt">{len(icons)}</span></button>
+        <button class="style-tab style-btn" data-style="solid" role="tab">Sólidos <span class="cnt">{len(solid_icons or {})}</span></button>
+        <button class="style-tab style-btn" data-style="microsoft" role="tab">Microsoft <span class="cnt">{len(colorido_icons or {})}</span></button>
+      </div>
       <div class="search-wrap">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="q" type="search" placeholder="Filtrar ícone por nome (ex.: wallet, calendar, pdf, arrow)...">
@@ -780,7 +808,6 @@ def build_preview_html(
     </div>
     <div class="filter-strip" id="cat-filters">
       <button class="btn pill primary filter-btn" data-filter="all">Todos</button>
-      <button class="btn pill filter-btn" data-filter="colorido">Colorido</button>
       <button class="btn pill filter-btn" data-filter="usuarios">Usuários</button>
       <button class="btn pill filter-btn" data-filter="documentos">Documentos</button>
       <button class="btn pill filter-btn" data-filter="comunicacao">Comunicação</button>
@@ -813,10 +840,6 @@ def build_preview_html(
           <input type="range" id="size-range" min="20" max="72" step="2" value="40" style="width:96px;">
           <span id="size-val" style="font-family:ui-monospace,monospace; min-width:34px; color:var(--text);">40px</span>
         </label>
-        <div class="row" style="gap:4px;">
-          <button class="btn pill primary style-btn" data-style="gradient">Gradiente</button>
-          <button class="btn pill style-btn" data-style="solid">Sólido</button>
-        </div>
         <div class="row" style="gap:4px;">
           <button class="btn pill primary stage-btn" data-stage="auto">Auto</button>
           <button class="btn pill stage-btn" data-stage="light">Claro</button>
@@ -981,10 +1004,17 @@ def build_preview_html(
     document.execCommand('copy'); ta.remove(); toast(msg);
   }}
 
+  function getActiveMap() {{
+    if (state.style === 'microsoft') return DATA.colorido || {{}};
+    return DATA.icons;
+  }}
+
   function updateCategoryCounts() {{
-    const counts = {{ all: Object.keys(DATA.icons).length, colorido: Object.keys(DATA.colorido || {{}}).length }};
-    for (const info of Object.values(DATA.icons)) {{
-      counts[info.category] = (counts[info.category] || 0) + 1;
+    const map = getActiveMap();
+    const counts = {{ all: Object.keys(map).length }};
+    for (const info of Object.values(map)) {{
+      const cat = info.category || 'geral';
+      counts[cat] = (counts[cat] || 0) + 1;
     }}
     document.querySelectorAll('.filter-btn').forEach(btn => {{
       const key = btn.dataset.filter;
@@ -1037,19 +1067,28 @@ def build_preview_html(
   function renderGrid() {{
     const cls = state.stage === 'auto' ? '' : state.stage;
     const gridEl = document.getElementById('grid');
-    if (state.filter === 'colorido') {{
-      const allColorido = Object.keys(DATA.colorido || {{}}).sort();
-      const names = allColorido.filter(n => n.includes(state.q) && matchesDim(DATA.colorido[n]));
-      document.getElementById('stat-label').textContent = `Exibindo ${{names.length}} de ${{allColorido.length}} ícones (Colorido original)`;
+    if (state.style === 'microsoft') {{
+      const allMicrosoft = Object.keys(DATA.colorido || {{}}).sort();
+      const names = allMicrosoft.filter(n =>
+        n.includes(state.q) &&
+        (state.filter === 'all' || (DATA.colorido[n].category || 'geral') === state.filter) &&
+        matchesDim(DATA.colorido[n])
+      );
+      document.getElementById('stat-label').textContent = `Exibindo ${{names.length}} de ${{allMicrosoft.length}} ícones (Microsoft original)`;
       if (!names.length) {{
         gridEl.innerHTML = `<div class="empty-state">Nenhum ícone encontrado para o filtro atual.</div>`;
         return;
       }}
-      gridEl.innerHTML = names.map(name => `<button class="card" data-name="${{name}}" data-mode="colorido">
-        <div class="stage ${{cls}}">${{renderSvg(name, state.size, 'fc'+(++uid), 'colorido')}}</div>
-        <span class="card-name" title="${{name}}">${{name}}</span>
-        <span class="badge">colorido · ${{DATA.colorido[name].width}}px</span>
-      </button>`).join('');
+      gridEl.innerHTML = names.map(name => {{
+        const info = DATA.colorido[name];
+        const cat = info.category || 'geral';
+        const label = CAT_LABELS[cat] || cat;
+        return `<button class="card" data-name="${{name}}" data-mode="colorido">
+          <div class="stage ${{cls}}">${{renderSvg(name, state.size, 'fc'+(++uid), 'colorido')}}</div>
+          <span class="card-name" title="${{name}}">${{name}}</span>
+          <span class="badge">${{label}} · ${{info.width}}px</span>
+        </button>`;
+      }}).join('');
       gridEl.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => openModal(c.dataset.name, c.dataset.mode)));
       return;
     }}
@@ -1059,7 +1098,7 @@ def build_preview_html(
       (state.filter === 'all' || DATA.icons[n].category === state.filter) &&
       matchesDim(DATA.icons[n])
     );
-    const styleTag = state.style === 'solid' ? ' (Sólido)' : ' (Gradiente)';
+    const styleTag = state.style === 'solid' ? ' (Sólidos)' : ' (Coloridos)';
     document.getElementById('stat-label').textContent = `Exibindo ${{names.length}} de ${{allNames.length}} ícones${{styleTag}}`;
     if (!names.length) {{
       gridEl.innerHTML = `<div class="empty-state">Nenhum ícone encontrado para o filtro atual.</div>`;
@@ -1080,9 +1119,11 @@ def build_preview_html(
 
   function openModal(name, mode='recolor') {{
     activeName = name;
-    activeMode = mode === 'colorido' ? 'colorido' : (state.style === 'solid' ? 'solid' : 'recolor');
+    activeMode = mode === 'colorido' || state.style === 'microsoft'
+      ? 'colorido'
+      : (state.style === 'solid' ? 'solid' : 'recolor');
     const icon = getIconSource(name, activeMode);
-    const slug = activeMode === 'colorido' ? `fluent-color:${{name}}` : `${{currentPrefix}}:${{name}}`;
+    const slug = activeMode === 'colorido' ? `microsoft:${{name}}` : `${{currentPrefix}}:${{name}}`;
     const styleNote = activeMode === 'solid' ? ' · sólido (use dist/icons-solid.js)' : '';
     document.getElementById('m-name').textContent = name;
     document.getElementById('m-slug').textContent = `${{slug}} · ${{icon.width}}×${{icon.height}}px${{styleNote}}`;
@@ -1091,10 +1132,10 @@ def build_preview_html(
     document.getElementById('m-scales').innerHTML = [16,20,24,32,48].map(sz => renderSvg(name, sz, `sc${{sz}}-${{++uid}}`, activeMode)).join('');
     document.getElementById('m-ficon').textContent = `<f-icon name="${{name}}" size="${{icon.width}}"></f-icon>`;
     document.getElementById('m-svg-label').textContent = activeMode === 'colorido'
-      ? 'SVG original (Microsoft Fluent Color)'
+      ? 'SVG original (Microsoft Fluent System Icons)'
       : (activeMode === 'solid'
         ? `SVG sólido (${{icon.width}}×${{icon.height}} sem gradientes)`
-        : `SVG inline (${{icon.width}}×${{icon.height}} com cores atuais)`);
+        : `SVG colorido (${{icon.width}}×${{icon.height}} com cores atuais)`);
     document.getElementById('m-svg-code').textContent = renderSvg(name, icon.width, '', activeMode);
     document.getElementById('modal').classList.add('open');
   }}
@@ -1123,8 +1164,13 @@ def build_preview_html(
   document.querySelectorAll('.style-btn').forEach(b => b.addEventListener('click', () => {{
     state.style = b.dataset.style;
     document.querySelectorAll('.style-btn').forEach(x => x.classList.toggle('primary', x === b));
+    updateCategoryCounts();
     renderGrid();
-    if (activeName && activeMode !== 'colorido') openModal(activeName, state.style === 'solid' ? 'solid' : 'recolor');
+    if (activeName) {{
+      const existsInNew = state.style === 'microsoft' ? Boolean(DATA.colorido[activeName]) : Boolean(DATA.icons[activeName]);
+      if (existsInNew) openModal(activeName, state.style === 'microsoft' ? 'colorido' : (state.style === 'solid' ? 'solid' : 'recolor'));
+      else closeModal();
+    }}
   }}));
   document.querySelectorAll('.stage-btn').forEach(b => b.addEventListener('click', () => {{
     state.stage = b.dataset.stage;

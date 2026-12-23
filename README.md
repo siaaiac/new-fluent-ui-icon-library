@@ -7,7 +7,7 @@ Biblioteca personalizável de ícones vetoriais baseada em **Fluent UI System Co
 ## Destaques
 - **1.980 ícones em Gradiente** (`dist/icons.js` / `dist/icons.json`) — `330` ícones base × `6` tamanhos (`16`, `20`, `24`, `28`, `32` e `48px`).
 - **1.980 ícones em Cores Sólidas (sem gradientes)** (`dist/icons-solid.js` / `dist/icons-solid.json`) — prontos para uso leve e recoloração limpa.
-- **890 SVGs originais** da Microsoft preservados localmente na aba **Colorido**.
+- **890 SVGs originais** da Microsoft preservados localmente na aba **Microsoft**.
 - **Zero dependências externas / sem CDN:** substitui totalmente o Iconify pelo Web Component nativo `<f-icon>`.
 - **Recoloração ao vivo:** altere a paleta por token, gere tons automaticamente por cor **Primária** + **Destaque** ou aplique presets prontos no catálogo.
 - **14 categorias organizadas** no catálogo (sem categoria `custom` separada — todos os ícones compõem a biblioteca).
