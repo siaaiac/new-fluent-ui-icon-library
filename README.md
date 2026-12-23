@@ -1,14 +1,23 @@
-# Fluent Color Icon Library
+# Fluent Color Icon Library (`v3.1.0`)
 
-Biblioteca personalizável de ícones vetoriais baseada em **Fluent UI System Color** (`16px` a `48px`), com **Web Component nativo `<f-icon>`**, zero dependências externas e recoloração dinâmica via paleta configurável (`palette.json`).
+Biblioteca personalizável de ícones vetoriais baseada em **Fluent UI System Color**, com **1.338 ícones** cobrindo todos os tamanhos (`16px`, `20px`, `24px`, `28px`, `32px` e `48px`), **Web Component nativo `<f-icon>`**, zero dependências externas e recoloração dinâmica via paleta configurável (`palette.json`).
+
+**Catálogo público (GitHub Pages):** https://siaaiac.github.io/new-fluent-ui-icon-library/
+
+## Destaques
+- **1.338 ícones customizáveis** (`223` ícones base × `6` tamanhos: `16`, `20`, `24`, `28`, `32` e `48px`).
+- **890 SVGs originais** da Microsoft preservados localmente na aba **Colorido**.
+- **Zero dependências externas / sem CDN:** substitui totalmente o Iconify pelo Web Component nativo `<f-icon>`.
+- **Recoloração ao vivo:** altere a paleta por token, gere tons automaticamente por cor **Primária** + **Destaque** ou aplique presets prontos no catálogo.
+- **14 categorias organizadas** no catálogo (sem categoria `custom` separada — todos os ícones compõem a biblioteca).
 
 ## Estrutura
 ```
 .
 ├── palette.json                 # Paleta configurável de cores da biblioteca
 ├── icons.json                   # Prefixo e lista de ícones incluídos no build
-├── src/fluentui-system-icons/   # 890 SVGs originais importados localmente
-├── src/custom/                  # SVGs próprios (24×24, sobrescrevem os importados)
+├── src/fluentui-system-icons/   # 890 SVGs originais importados localmente (MIT)
+├── src/custom/                  # 24 SVGs próprios (24×24, sobrescrevem os importados)
 ├── build.py                     # Compila dist/icons.js, dist/icons.json, dist/preview.html e index.html
 ├── index.html                   # Catálogo visual offline (publicado no GitHub Pages)
 └── dist/                        # Artefatos prontos para uso em qualquer projeto
@@ -22,7 +31,7 @@ Carregue apenas `dist/icons.js` (nenhuma CDN externa necessária):
 
 <!-- Web Component nativo -->
 <f-icon name="home-24" size="24"></f-icon>
-<f-icon name="wallet-24" size="32"></f-icon>
+<f-icon name="wallet-32" size="32"></f-icon>
 
 <!-- Ou via atributo data-icon -->
 <span data-icon="document-pdf-24" data-size="24"></span>
@@ -45,14 +54,15 @@ FIconLibrary.has("wallet-24"); // true
 ```
 
 ## Desenvolvimento e build
-1. **Gerar a biblioteca e o catálogo:**
+1. **Gerar a biblioteca e o catálogo (100% offline):**
    ```bash
    python3 build.py
    ```
+   O script preserva todas as variantes nativas existentes e gera automaticamente qualquer tamanho ausente em `16`, `20`, `24`, `28`, `32` e `48px`.
 2. **Visualizar e personalizar cores:** abra [index.html](index.html) (ou `dist/preview.html`) no navegador.
-   - Busca em tempo real, filtros por categoria e dimensão nativa (`16px` a `48px`)
+   - Busca em tempo real, filtros por categoria com contagem e filtro por dimensão nativa (`16px` a `48px`)
    - Aba **Colorido** com os 890 SVGs originais da Microsoft
    - Gerador rápido (Primária/Destaque), presets prontos e exportação de `palette.json`
-   - Cópia direta de `<f-icon>`, SVG inline e download `.svg`
-3. **Adicionar novo ícone:** salve um SVG em `src/custom/meu-icone-24.svg` e rode `python3 build.py`.
+   - Modal com régua de escalas, cópia direta de `<f-icon>`, SVG inline e download `.svg`
+3. **Adicionar novo ícone:** salve um SVG em `src/custom/meu-icone-24.svg` e rode `python3 build.py` — todos os 6 tamanhos serão gerados automaticamente.
 4. **Aplicar uma nova paleta no build:** substitua `palette.json` pelo arquivo exportado e rode `python3 build.py`.
