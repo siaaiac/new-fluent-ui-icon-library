@@ -1,4 +1,4 @@
-# New Fluent UI Icon Library (`v3.9.2`)
+# New Fluent UI Icon Library (`v3.9.3`)
 
 Biblioteca personalizável de ícones vetoriais baseada em **Fluent UI System Color**, com **2.256 ícones** em **duas versões** (**Coloridos** com gradiente e **Sólidos** sem gradientes), cobrindo todos os tamanhos (`16px`, `20px`, `24px`, `28px`, `32px` e `48px`), **paleta enxuta de 8 cores base + 2 tons semânticos vermelhos para exclusão** (`palette.json`) e **Web Component nativo `<f-icon>`** (zero dependências externas).
 
