@@ -575,7 +575,7 @@ def build_preview_html(
     padding:0 4px; font-size:.8rem; color:var(--muted);
   }}
   /* Icon Grid & Cards */
-  .grid {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(148px,1fr)); gap:12px; }}
+  .grid {{ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; }}
   .card {{
     background:var(--card);
     border:1px solid var(--border);
@@ -722,6 +722,9 @@ def build_preview_html(
   #to-top.show {{ opacity:1; pointer-events:auto; }}
   #to-top:hover {{ border-color:var(--accent-ui); color:var(--accent-ui); }}
   footer {{ text-align:center; font-size:.78rem; color:var(--muted); padding:8px 0; }}
+  @media (max-width:960px) {{
+    .grid {{ grid-template-columns:repeat(3,minmax(0,1fr)); }}
+  }}
   @media (max-width:640px) {{
     body {{ padding:12px 10px 40px; }}
     .panel {{ padding:14px; border-radius:14px; }}
