@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="sch-body" x1="3" y1="8" x2="21" y2="21.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C9B3F2"/>
+      <stop offset="1" stop-color="#7644C8"/>
+    </linearGradient>
+    <linearGradient id="sch-roof" x1="2" y1="5" x2="22" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+  </defs>
+  <rect x="11.3" y="2.2" width="1.4" height="5" rx="0.7" fill="#3E0E89"/>
+  <path d="M12.7 2.4h4l-.8 1.5.8 1.5h-4v-3Z" fill="#2AD100"/>
+  <rect x="3" y="10.8" width="18" height="10.2" rx="1.8" fill="url(#sch-body)"/>
+  <path d="M12 5.4a1.4 1.4 0 0 1 .95.37l8.2 7.3a1 1 0 0 1-.66 1.75H3.51a1 1 0 0 1-.66-1.75l8.2-7.3A1.4 1.4 0 0 1 12 5.4Z" transform="translate(0 -1.3) scale(1 0.88)" fill="url(#sch-roof)"/>
+  <path d="M9.6 16.4a2.4 2.4 0 0 1 4.8 0V21H9.6v-4.6Z" fill="#3E0E89"/>
+  <rect x="5" y="14.2" width="2.8" height="2.6" rx="0.7" fill="#FCFCFC"/>
+  <rect x="16.2" y="14.2" width="2.8" height="2.6" rx="0.7" fill="#FCFCFC"/>
+  <circle cx="12" cy="9.2" r="1.8" fill="#FCFCFC"/>
+  <circle cx="12" cy="9.2" r="0.85" fill="#2AD100"/>
+</svg>

@@ -159,6 +159,8 @@ def categorize_icon(name: str, is_custom: bool = False) -> str:
         return "edificios"
     if re.search(r"^(person|people|guest|contact-card|building-people|org|checkbox-person|layer-diagonal-person|patient|scan-person|diversity)", name):
         return "usuarios"
+    if re.search(r"^(hat-graduation|graduation-|school|chalkboard|backpack|microscope|flask|atom|ruler|pencil-ruler|book-stack|student|globe-book)", name):
+        return "educacao"
     if re.search(r"^(document|clipboard|book|bookmark|notebook|receipt|text-bullet|drafts|folder|archive)", name):
         return "documentos"
     if re.search(r"^(alert|call|chat|comment|email|headphone|headset|mail|megaphone|mic|news|phone|question-circle|send|share|telephone|video|sms|voicemail|fax)", name):
@@ -167,7 +169,7 @@ def categorize_icon(name: str, is_custom: bool = False) -> str:
         return "navegacao"
     if re.search(r"^(calendar|shifts)", name):
         return "calendario"
-    if re.search(r"^(briefcase|building-store|certificate|coin-|gift|premium|reward|ribbon|savings|trophy|vault|wallet|pix|visa|mastercard|amex|hipercard|hiper|banesecard|elo|boleto|credit-card|card-exchange|invoice|refund|percent-circle|pos-terminal|bank|money|dollar|calculator|cart|shopping-bag|barcode|qr-code|tag)", name):
+    if re.search(r"^(briefcase|building-store|certificate|coin-|stack-coins|gift|premium|reward|ribbon|savings|trophy|vault|wallet|pix|visa|mastercard|amex|hipercard|hiper|banesecard|elo|boleto|credit-card|card-exchange|invoice|refund|percent-circle|pos-terminal|bank|money|dollar|calculator|cart|shopping-bag|barcode|qr-code|tag)", name):
         return "financas"
     if re.search(r"^(camera|image|slide-text|play|pause|stop|volume-|music|film)", name):
         return "midia"
@@ -818,6 +820,7 @@ def build_preview_html(
       <button class="btn pill filter-btn" data-filter="tecnologia">Tecnologia</button>
       <button class="btn pill filter-btn" data-filter="apps">Apps</button>
       <button class="btn pill filter-btn" data-filter="edificios">Edifícios</button>
+      <button class="btn pill filter-btn" data-filter="educacao">Educação</button>
       <button class="btn pill filter-btn" data-filter="geral">Geral</button>
     </div>
     <div class="sub-toolbar">
@@ -933,7 +936,7 @@ def build_preview_html(
   const CAT_LABELS = {{
     usuarios:'usuários', documentos:'documentos', comunicacao:'comunicação', navegacao:'navegação',
     acoes:'ações/ui', calendario:'calendário', financas:'finanças', midia:'mídia', dados:'dados',
-    seguranca:'segurança', tecnologia:'tecnologia', apps:'apps', edificios:'edifícios', geral:'geral'
+    seguranca:'segurança', tecnologia:'tecnologia', apps:'apps', edificios:'edifícios', educacao:'educação', geral:'geral'
   }};
 
   function hexToHsl(hex) {{

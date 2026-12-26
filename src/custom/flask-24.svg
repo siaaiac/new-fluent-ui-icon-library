@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="flk-glass" x1="5" y1="2.5" x2="19" y2="21" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FCFCFC"/>
+      <stop offset="1" stop-color="#C9B3F2"/>
+    </linearGradient>
+    <linearGradient id="flk-liq" x1="5" y1="13" x2="19" y2="21" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9CF285"/>
+      <stop offset="1" stop-color="#2AD100"/>
+    </linearGradient>
+  </defs>
+  <path d="M9.5 4.2h5v4.6l5.2 9.4A2.2 2.2 0 0 1 17.78 21H6.22a2.2 2.2 0 0 1-1.92-3.28l5.2-9.4V4.2Z" fill="url(#flk-glass)" stroke="#7644C8" stroke-width="1"/>
+  <path d="M7.2 13.5h9.6l2.6 4.7a1.4 1.4 0 0 1-1.22 2.08H5.82a1.4 1.4 0 0 1-1.22-2.08l2.6-4.7Z" fill="url(#flk-liq)"/>
+  <rect x="7.8" y="2.5" width="8.4" height="2.2" rx="1.1" fill="#3E0E89"/>
+  <circle cx="10.4" cy="17.1" r="1.1" fill="#FCFCFC"/>
+  <circle cx="14.2" cy="15.8" r="0.85" fill="#FCFCFC"/>
+</svg>

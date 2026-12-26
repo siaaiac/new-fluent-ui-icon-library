@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="mic-arm" x1="8" y1="6" x2="19" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="mic-base" x1="4" y1="18" x2="20" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9CF285"/>
+      <stop offset="1" stop-color="#2AD100"/>
+    </linearGradient>
+  </defs>
+  <path d="M13.5 8.2a5.4 5.4 0 0 1 0 10.8h-2.1v-2.1h2.1a3.3 3.3 0 0 0 0-6.6h-1.2V8.2h1.2Z" fill="url(#mic-arm)"/>
+  <rect x="8.1" y="2.6" width="4.4" height="10.4" rx="1.6" transform="rotate(-24 10.3 7.8)" fill="#3E0E89"/>
+  <rect x="6.5" y="14.2" width="6.8" height="1.8" rx="0.9" fill="#C9B3F2"/>
+  <rect x="4" y="18.5" width="16" height="3" rx="1.5" fill="url(#mic-base)"/>
+  <circle cx="13.5" cy="9.25" r="1.4" fill="#9CF285"/>
+</svg>

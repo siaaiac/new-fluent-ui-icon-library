@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="rul-body" x1="2" y1="6" x2="22" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-45 12 12)">
+    <rect x="2" y="8.2" width="20" height="7.6" rx="2" fill="url(#rul-body)"/>
+    <rect x="2" y="13.8" width="20" height="2" rx="1" fill="#2AD100"/>
+    <rect x="5" y="8.2" width="1.35" height="3.1" rx="0.6" fill="#FCFCFC"/>
+    <rect x="8.2" y="8.2" width="1.35" height="2.2" rx="0.6" fill="#C9B3F2"/>
+    <rect x="11.4" y="8.2" width="1.35" height="3.1" rx="0.6" fill="#FCFCFC"/>
+    <rect x="14.6" y="8.2" width="1.35" height="2.2" rx="0.6" fill="#C9B3F2"/>
+    <rect x="17.8" y="8.2" width="1.35" height="3.1" rx="0.6" fill="#FCFCFC"/>
+  </g>
+</svg>

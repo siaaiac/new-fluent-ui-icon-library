@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="chk-frame" x1="2" y1="3.5" x2="22" y2="19.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="chk-board" x1="4" y1="5.5" x2="20" y2="16.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2AD100"/>
+      <stop offset="1" stop-color="#146C00"/>
+    </linearGradient>
+  </defs>
+  <rect x="2.2" y="3.8" width="19.6" height="14.4" rx="2.6" fill="url(#chk-frame)"/>
+  <rect x="4.1" y="5.6" width="15.8" height="10.8" rx="1.4" fill="url(#chk-board)"/>
+  <rect x="6.5" y="8.2" width="8" height="1.5" rx="0.75" fill="#FCFCFC"/>
+  <rect x="6.5" y="11" width="11" height="1.4" rx="0.7" fill="#9CF285"/>
+  <rect x="6.5" y="13.6" width="5.5" height="1.4" rx="0.7" fill="#FCFCFC"/>
+  <rect x="1.5" y="17.8" width="21" height="2.4" rx="1.2" fill="#23005D"/>
+  <rect x="14.2" y="16.7" width="3.8" height="1.2" rx="0.6" fill="#FCFCFC"/>
+</svg>

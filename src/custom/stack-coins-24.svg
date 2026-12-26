@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="sc-g-side" x1="2.5" y1="6" x2="14.5" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2AD100"/>
+      <stop offset="1" stop-color="#146C00"/>
+    </linearGradient>
+    <linearGradient id="sc-g-top" x1="3" y1="3" x2="14" y2="9" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9CF285"/>
+      <stop offset="1" stop-color="#2AD100"/>
+    </linearGradient>
+    <linearGradient id="sc-p-side" x1="10" y1="11" x2="21.5" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="sc-p-top" x1="10.5" y1="9" x2="21" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C9B3F2"/>
+      <stop offset="1" stop-color="#7644C8"/>
+    </linearGradient>
+  </defs>
+  <path d="M2.5 14.5c0 1.45 2.55 2.65 5.7 2.65s5.7-1.2 5.7-2.65v2.35c0 1.45-2.55 2.65-5.7 2.65s-5.7-1.2-5.7-2.65V14.5Z" fill="url(#sc-g-side)"/>
+  <ellipse cx="8.2" cy="14.5" rx="5.7" ry="2.45" fill="#9CF285"/>
+  <path d="M2.5 10.6c0 1.45 2.55 2.65 5.7 2.65s5.7-1.2 5.7-2.65v2.35c0 1.45-2.55 2.65-5.7 2.65s-5.7-1.2-5.7-2.65V10.6Z" fill="url(#sc-g-side)"/>
+  <ellipse cx="8.2" cy="10.6" rx="5.7" ry="2.45" fill="#9CF285"/>
+  <path d="M2.5 6.7c0 1.45 2.55 2.65 5.7 2.65s5.7-1.2 5.7-2.65v2.35c0 1.45-2.55 2.65-5.7 2.65s-5.7-1.2-5.7-2.65V6.7Z" fill="url(#sc-g-side)"/>
+  <ellipse cx="8.2" cy="6.7" rx="5.7" ry="2.45" fill="url(#sc-g-top)"/>
+  <path d="M10.1 16.35c0 1.45 2.55 2.65 5.7 2.65s5.7-1.2 5.7-2.65v2.35c0 1.45-2.55 2.65-5.7 2.65s-5.7-1.2-5.7-2.65v-2.35Z" fill="url(#sc-p-side)"/>
+  <ellipse cx="15.8" cy="16.35" rx="5.7" ry="2.45" fill="#C9B3F2"/>
+  <path d="M10.1 12.45c0 1.45 2.55 2.65 5.7 2.65s5.7-1.2 5.7-2.65v2.35c0 1.45-2.55 2.65-5.7 2.65s-5.7-1.2-5.7-2.65v-2.35Z" fill="url(#sc-p-side)"/>
+  <ellipse cx="15.8" cy="12.45" rx="5.7" ry="2.45" fill="url(#sc-p-top)"/>
+</svg>

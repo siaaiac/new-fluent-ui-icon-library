@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="glb-ball" x1="6" y1="3" x2="18" y2="15" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9CF285"/>
+      <stop offset="1" stop-color="#2AD100"/>
+    </linearGradient>
+    <linearGradient id="glb-stand" x1="5" y1="4" x2="19" y2="21.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+  </defs>
+  <circle cx="12" cy="9.8" r="6.3" fill="url(#glb-ball)"/>
+  <path d="M8.8 7.5c1.1-.4 1.8.4 2.4 1.1.7.8 1.9.4 2.7.2.6-.2 1.2.4 1.2 1.2 0 .9-.7 1.6-1.5 1.9-1.1.4-2.1-.1-3-.6-.9-.5-2.1-.8-2.2-2-.1-.7 0-1.5.4-1.8Z" fill="#146C00"/>
+  <path d="M16.9 4.9a7.7 7.7 0 0 1-11 10.6" fill="none" stroke="url(#glb-stand)" stroke-width="1.9" stroke-linecap="round"/>
+  <path d="M12 17.5v3" stroke="#3E0E89" stroke-width="2" stroke-linecap="round"/>
+  <rect x="7.5" y="19.5" width="9" height="2.2" rx="1.1" fill="url(#glb-stand)"/>
+</svg>

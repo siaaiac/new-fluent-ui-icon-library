@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="atm-ring" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="atm-core" x1="9" y1="9" x2="15" y2="15" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9CF285"/>
+      <stop offset="1" stop-color="#2AD100"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="12" cy="12" rx="9.2" ry="4" fill="none" stroke="url(#atm-ring)" stroke-width="1.5"/>
+  <ellipse cx="12" cy="12" rx="9.2" ry="4" transform="rotate(60 12 12)" fill="none" stroke="url(#atm-ring)" stroke-width="1.5"/>
+  <ellipse cx="12" cy="12" rx="9.2" ry="4" transform="rotate(-60 12 12)" fill="none" stroke="url(#atm-ring)" stroke-width="1.5"/>
+  <circle cx="12" cy="12" r="2.7" fill="url(#atm-core)"/>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="stu-body" x1="4" y1="13" x2="20" y2="21.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="stu-head" x1="8" y1="6.5" x2="16" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C9B3F2"/>
+      <stop offset="1" stop-color="#7644C8"/>
+    </linearGradient>
+  </defs>
+  <path d="M4.2 19.2a7.8 5.2 0 0 1 15.6 0 1.8 1.8 0 0 1-1.8 1.8H6a1.8 1.8 0 0 1-1.8-1.8Z" fill="url(#stu-body)"/>
+  <circle cx="12" cy="10.2" r="3.6" fill="url(#stu-head)"/>
+  <path d="M12 2.4 20.6 6.2 12 10 3.4 6.2 12 2.4Z" fill="#23005D"/>
+  <path d="M19.2 6.8v4.2" stroke="#2AD100" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="19.2" cy="11.4" r="1" fill="#9CF285"/>
+</svg>
