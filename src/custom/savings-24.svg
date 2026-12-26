@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="sav-pig" x1="3" y1="7" x2="21" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C9B3F2"/>
+      <stop offset="1" stop-color="#7644C8"/>
+    </linearGradient>
+    <linearGradient id="sav-coin" x1="9" y1="2" x2="15" y2="8" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9CF285"/>
+      <stop offset="1" stop-color="#2AD100"/>
+    </linearGradient>
+  </defs>
+  <circle cx="12" cy="5.2" r="3" fill="url(#sav-coin)"/>
+  <path d="M18.2 11.2h1.3a1.5 1.5 0 0 1 1.5 1.5v1.6a1.5 1.5 0 0 1-1.5 1.5h-1.3v2.5a1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5v-.8h-4.6v.8a1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5V15.4A5.7 5.7 0 0 1 9 7.8h5.2a5.7 5.7 0 0 1 4 3.4Z" fill="url(#sav-pig)"/>
+  <rect x="9.6" y="9.1" width="4.8" height="1.25" rx="0.625" fill="#23005D"/>
+  <circle cx="16.4" cy="11.9" r="0.95" fill="#23005D"/>
+</svg>

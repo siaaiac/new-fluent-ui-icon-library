@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="ccs-body" x1="2" y1="4.5" x2="21" y2="18.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="ccs-shd" x1="13" y1="12" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9CF285"/>
+      <stop offset="0.55" stop-color="#2AD100"/>
+      <stop offset="1" stop-color="#146C00"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="4.5" width="19" height="14" rx="2.8" fill="url(#ccs-body)"/>
+  <rect x="2" y="7.4" width="19" height="2.6" fill="#23005D"/>
+  <rect x="4.5" y="11.5" width="4" height="3" rx="0.8" fill="#C9B3F2"/>
+  <path d="M17.5 12.1c.22 0 .44.06.62.19l3.1 1.68a1 1 0 0 1 .53.88v2.25c0 2.32-1.56 3.92-3.85 4.78a1.1 1.1 0 0 1-.8 0c-2.29-.86-3.85-2.46-3.85-4.78v-2.25a1 1 0 0 1 .53-.88l3.1-1.68c.18-.13.4-.19.62-.19Z" fill="url(#ccs-shd)"/>
+  <path d="m15.65 17.1 1.25 1.25 2.55-2.55" fill="none" stroke="#FCFCFC" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

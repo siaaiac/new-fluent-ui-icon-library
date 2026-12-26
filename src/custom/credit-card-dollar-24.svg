@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="ccd-body" x1="2" y1="4.5" x2="21" y2="18.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="ccd-badge" x1="13" y1="12.5" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2AD100"/>
+      <stop offset="1" stop-color="#146C00"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="4.5" width="19" height="14" rx="2.8" fill="url(#ccd-body)"/>
+  <rect x="2" y="7.4" width="19" height="2.6" fill="#23005D"/>
+  <rect x="4.5" y="11.5" width="4" height="3" rx="0.8" fill="#C9B3F2"/>
+  <circle cx="17.25" cy="17.25" r="4.75" fill="url(#ccd-badge)"/>
+  <path d="M17.65 14.75v.55c.55.1.95.44.98.96h-.84c-.03-.23-.2-.38-.52-.38s-.52.14-.52.34c0 .19.15.29.58.39.8.18 1.36.46 1.36 1.18 0 .56-.38.96-.96 1.08v.54h-.84v-.52c-.6-.12-1.02-.5-1.04-1.04h.86c.03.26.24.42.6.42.34 0 .54-.14.54-.36 0-.2-.15-.3-.62-.4-.76-.18-1.26-.46-1.26-1.16 0-.52.36-.9.92-1.02v-.58h.8Z" fill="#FCFCFC"/>
+</svg>

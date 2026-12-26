@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="brf-body" x1="2.5" y1="6.5" x2="21.5" y2="20.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="brf-flap" x1="2.5" y1="6.5" x2="21.5" y2="13.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C9B3F2"/>
+      <stop offset="1" stop-color="#7644C8"/>
+    </linearGradient>
+  </defs>
+  <path d="M8.5 6.5V5A2.25 2.25 0 0 1 10.75 2.75h2.5A2.25 2.25 0 0 1 15.5 5v1.5h-2V5a.25.25 0 0 0-.25-.25h-2.5a.25.25 0 0 0-.25.25v1.5h-2Z" fill="#23005D"/>
+  <rect x="2.5" y="6.5" width="19" height="14" rx="2.8" fill="url(#brf-body)"/>
+  <path d="M2.5 9.3A2.8 2.8 0 0 1 5.3 6.5h13.4a2.8 2.8 0 0 1 2.8 2.8v2.4a2.2 2.2 0 0 1-1.7 2.14l-7.1 1.66a3 3 0 0 1-1.4 0l-7.1-1.66A2.2 2.2 0 0 1 2.5 11.7V9.3Z" fill="url(#brf-flap)"/>
+  <rect x="10.2" y="12.1" width="3.6" height="3.2" rx="1" fill="#2AD100"/>
+</svg>

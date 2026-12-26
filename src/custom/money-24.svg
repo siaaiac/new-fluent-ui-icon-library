@@ -1,10 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
   <defs>
-    <linearGradient id="n" x1="2" y1="5" x2="22" y2="19" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9CF285"/><stop offset="1" stop-color="#146C00"/></linearGradient>
+    <linearGradient id="bn-outer" x1="2" y1="5.5" x2="22" y2="18.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2AD100"/>
+      <stop offset="1" stop-color="#146C00"/>
+    </linearGradient>
+    <linearGradient id="bn-inner" x1="4" y1="7.5" x2="20" y2="16.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9CF285"/>
+      <stop offset="1" stop-color="#2AD100"/>
+    </linearGradient>
   </defs>
-  <rect x="2" y="5.5" width="20" height="13" rx="2.75" fill="url(#n)"/>
-  <circle cx="12" cy="12" r="3.4" fill="#9CF285"/>
-  <circle cx="12" cy="12" r="1.4" fill="#146C00"/>
-  <circle cx="5.75" cy="9.25" r="1" fill="#146C00"/>
-  <circle cx="18.25" cy="14.75" r="1" fill="#146C00"/>
+  <rect x="2" y="5.5" width="20" height="13" rx="2.6" fill="url(#bn-outer)"/>
+  <rect x="4" y="7.5" width="16" height="9" rx="1.6" fill="url(#bn-inner)"/>
+  <circle cx="12" cy="12" r="3.4" fill="#146C00"/>
+  <circle cx="5.9" cy="12" r="1.05" fill="#FCFCFC"/>
+  <circle cx="18.1" cy="12" r="1.05" fill="#FCFCFC"/>
+  <path d="M12.45 9.8v.6c.55.1.95.46.98 1h-.88c-.03-.24-.22-.4-.55-.4s-.55.14-.55.36c0 .2.16.3.6.4.82.18 1.4.48 1.4 1.24 0 .6-.4 1.02-1 1.14v.58h-.9v-.56c-.62-.12-1.06-.52-1.08-1.1h.9c.03.28.26.44.63.44.36 0 .58-.14.58-.38 0-.22-.16-.32-.66-.42-.8-.18-1.32-.48-1.32-1.22 0-.56.38-.96.95-1.08v-.6h.9Z" fill="#FCFCFC"/>
 </svg>

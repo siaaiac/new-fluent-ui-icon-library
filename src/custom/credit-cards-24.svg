@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="ccs2-back" x1="5" y1="8.5" x2="22" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F83F54"/>
+      <stop offset="1" stop-color="#CA2134"/>
+    </linearGradient>
+    <linearGradient id="ccs2-front" x1="2" y1="4" x2="19" y2="15.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+  </defs>
+  <rect x="5" y="8.5" width="17" height="11.5" rx="2.5" fill="url(#ccs2-back)"/>
+  <rect x="5" y="11" width="17" height="2.2" fill="#23005D" fill-opacity="0.3"/>
+  <rect x="2" y="4" width="17" height="11.5" rx="2.5" fill="url(#ccs2-front)"/>
+  <rect x="2" y="6.6" width="17" height="2.2" fill="#23005D"/>
+  <rect x="4.2" y="10.2" width="3.4" height="2.5" rx="0.65" fill="#C9B3F2"/>
+  <rect x="9" y="12.2" width="3.6" height="1.15" rx="0.575" fill="#FCFCFC"/>
+</svg>
