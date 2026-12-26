@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="inv-paper" x1="4.5" y1="2.5" x2="19.5" y2="21.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FCFCFC"/>
+      <stop offset="1" stop-color="#C9B3F2"/>
+    </linearGradient>
+    <linearGradient id="inv-hdr" x1="4.5" y1="2.5" x2="19.5" y2="7.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="inv-dot" x1="12.5" y1="12.5" x2="21.5" y2="21.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2AD100"/>
+      <stop offset="1" stop-color="#146C00"/>
+    </linearGradient>
+  </defs>
+  <path d="M6.8 2.5h10.4a2.3 2.3 0 0 1 2.3 2.3v16.1l-2.3-1.4-2.2 1.4-2.2-1.4-2.2 1.4-2.2-1.4-2.2 1.4-1.7-1.4V4.8a2.3 2.3 0 0 1 2.3-2.3Z" fill="url(#inv-paper)" stroke="#7644C8" stroke-width="0.9"/>
+  <path d="M4.5 4.8A2.3 2.3 0 0 1 6.8 2.5h10.4a2.3 2.3 0 0 1 2.3 2.3v2.4h-15V4.8Z" fill="url(#inv-hdr)"/>
+  <rect x="7" y="9.8" width="10" height="1.5" rx="0.75" fill="#7644C8"/>
+  <rect x="7" y="12.8" width="6.2" height="1.5" rx="0.75" fill="#3E0E89"/>
+  <circle cx="17.25" cy="17.25" r="4.5" fill="url(#inv-dot)"/>
+  <path d="M17.6 14.9v.5c.5.1.86.42.9.9h-.8c-.02-.2-.18-.34-.48-.34s-.48.12-.48.3c0 .18.14.27.54.36.74.16 1.26.43 1.26 1.1 0 .52-.35.9-.88 1.02v.5h-.8v-.48c-.55-.11-.95-.46-.97-.97h.8c.02.24.22.39.56.39.32 0 .5-.13.5-.33 0-.18-.14-.28-.58-.37-.7-.16-1.16-.43-1.16-1.08 0-.48.34-.84.86-.95v-.55h.73Z" fill="#FCFCFC"/>
+</svg>

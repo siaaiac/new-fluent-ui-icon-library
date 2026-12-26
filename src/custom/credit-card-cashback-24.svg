@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="cb-body" x1="2" y1="4.5" x2="21" y2="18.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="cb-badge" x1="12.5" y1="12.5" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9CF285"/>
+      <stop offset="1" stop-color="#2AD100"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="4.5" width="19" height="14" rx="2.8" fill="url(#cb-body)"/>
+  <rect x="2" y="7.4" width="19" height="2.6" fill="#23005D"/>
+  <rect x="4.5" y="11.5" width="4" height="3" rx="0.8" fill="#C9B3F2"/>
+  <circle cx="17.25" cy="17.25" r="4.75" fill="url(#cb-badge)"/>
+  <path d="M18.8 16a2.3 2.3 0 1 0 .2 2.45" fill="none" stroke="#FCFCFC" stroke-width="1.35" stroke-linecap="round"/>
+  <path d="M19.3 14.3v1.9h-1.9" fill="none" stroke="#FCFCFC" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

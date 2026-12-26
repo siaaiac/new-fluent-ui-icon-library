@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="nfc-body" x1="2" y1="4.5" x2="22" y2="19.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="4.5" width="20" height="15" rx="3" fill="url(#nfc-body)"/>
+  <rect x="2" y="7.4" width="20" height="2.8" fill="#23005D"/>
+  <rect x="4.5" y="11.8" width="4.2" height="3.1" rx="0.8" fill="#C9B3F2"/>
+  <path d="M13.8 12.6a2.3 2.3 0 0 1 0 3.2" fill="none" stroke="#9CF285" stroke-width="1.35" stroke-linecap="round"/>
+  <path d="M15.8 11.4a4 4 0 0 1 0 5.6" fill="none" stroke="#2AD100" stroke-width="1.35" stroke-linecap="round"/>
+  <path d="M17.8 10.2a5.7 5.7 0 0 1 0 8" fill="none" stroke="#FCFCFC" stroke-width="1.35" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="pct-bg" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="pct-dot" x1="7" y1="7" x2="17" y2="17" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9CF285"/>
+      <stop offset="1" stop-color="#2AD100"/>
+    </linearGradient>
+  </defs>
+  <circle cx="12" cy="12" r="9.5" fill="url(#pct-bg)"/>
+  <path d="M8.1 15.9 15.9 8.1" stroke="#FCFCFC" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="8.9" cy="8.9" r="2.1" fill="url(#pct-dot)"/>
+  <circle cx="15.1" cy="15.1" r="2.1" fill="url(#pct-dot)"/>
+</svg>

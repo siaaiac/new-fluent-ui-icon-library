@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="cvv-body" x1="2" y1="4.5" x2="22" y2="19.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="cvv-pill" x1="13" y1="11" x2="20" y2="15" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9CF285"/>
+      <stop offset="1" stop-color="#2AD100"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="4.5" width="20" height="15" rx="3" fill="url(#cvv-body)"/>
+  <rect x="2" y="7.2" width="20" height="2.8" fill="#23005D"/>
+  <rect x="4" y="11.6" width="16" height="3.2" rx="1" fill="#FCFCFC"/>
+  <rect x="13.2" y="11.6" width="6.8" height="3.2" rx="1" fill="url(#cvv-pill)"/>
+  <circle cx="15.1" cy="13.2" r="0.65" fill="#146C00"/>
+  <circle cx="16.9" cy="13.2" r="0.65" fill="#146C00"/>
+  <circle cx="18.7" cy="13.2" r="0.65" fill="#146C00"/>
+  <rect x="4" y="16.3" width="6.5" height="1.25" rx="0.625" fill="#C9B3F2"/>
+</svg>

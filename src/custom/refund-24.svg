@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="ref-arc" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="ref-coin" x1="6.5" y1="6.5" x2="17.5" y2="17.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9CF285"/>
+      <stop offset="1" stop-color="#2AD100"/>
+    </linearGradient>
+  </defs>
+  <path d="M5.2 9.4A7.4 7.4 0 1 1 5.8 16.8" fill="none" stroke="url(#ref-arc)" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M3.2 6.6v3.7h3.7" fill="none" stroke="#3E0E89" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="12" cy="12" r="5" fill="url(#ref-coin)"/>
+  <path d="M12.45 9.15v.55c.6.1 1.02.48 1.05 1.04h-.9c-.03-.24-.22-.4-.56-.4s-.55.14-.55.36c0 .2.16.3.62.4.85.19 1.44.5 1.44 1.28 0 .6-.42 1.04-1.02 1.16v.6h-.9v-.58c-.64-.12-1.1-.52-1.12-1.12h.9c.03.28.26.46.65.46.36 0 .58-.14.58-.38 0-.22-.16-.32-.66-.42-.82-.19-1.36-.5-1.36-1.26 0-.56.39-.98.98-1.1v-.6h.85Z" fill="#FCFCFC"/>
+</svg>
