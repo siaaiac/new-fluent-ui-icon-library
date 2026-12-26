@@ -849,19 +849,38 @@ def build_preview_html(
     :root {{ --sidebar-w:220px; }}
   }}
   @media (max-width:960px) {{
-    .app-shell {{ grid-template-columns:1fr; }}
+    html, body {{ overflow-x:hidden; }}
+    .wrap {{ width:100%; max-width:100%; overflow-x:hidden; }}
+    .panel {{ min-width:0; max-width:100%; }}
+    .app-shell {{ grid-template-columns:minmax(0,1fr); }}
     aside.sidebar {{
       position:static;
       max-height:none;
+      overflow:visible;
+      min-width:0;
+      width:100%;
       display:grid;
       gap:10px;
     }}
-    .style-stack {{ grid-template-columns:repeat(3,minmax(0,1fr)); }}
+    aside.sidebar > div {{ min-width:0; max-width:100%; }}
+    .main-col {{ min-width:0; max-width:100%; }}
+    .style-stack {{ grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; min-width:0; }}
+    .style-tab {{
+      flex-direction:column;
+      justify-content:center;
+      gap:3px;
+      padding:8px 6px;
+      font-size:.78rem;
+      min-width:0;
+    }}
     .cat-nav {{
       display:flex;
       overflow-x:auto;
+      -webkit-overflow-scrolling:touch;
       gap:6px;
       padding-bottom:4px;
+      max-width:100%;
+      scrollbar-width:thin;
     }}
     .cat-item {{ width:auto; flex-shrink:0; border:1px solid var(--border); background:var(--stage-bg); }}
     .grid {{ grid-template-columns:repeat(3,minmax(0,1fr)); }}
@@ -869,10 +888,32 @@ def build_preview_html(
   @media (max-width:640px) {{
     body {{ padding:10px 10px 40px; }}
     .panel {{ padding:12px; border-radius:14px; }}
+    .brand {{ align-items:flex-start; }}
+    .subtitle code {{ white-space:nowrap; }}
+    .hero-actions {{ width:100%; gap:6px; }}
     .toolbar {{ position:static; }}
+    .search-row {{ flex-direction:column; align-items:stretch; gap:8px; }}
+    .search-wrap {{ min-width:0; width:100%; }}
+    .search-wrap input {{ padding:10px 38px 10px 38px; font-size:.86rem; }}
+    .search-kbd {{ display:none !important; }}
+    .search-row > .row {{ display:grid; grid-template-columns:1fr 1fr; width:100%; gap:6px; }}
+    .search-row .view-btn {{ justify-content:center; width:100%; }}
+    .sub-toolbar {{ gap:8px; }}
+    .filter-strip {{
+      width:100%;
+      max-width:100%;
+      flex-wrap:nowrap;
+      overflow-x:auto;
+      -webkit-overflow-scrolling:touch;
+      padding-bottom:4px;
+      scrollbar-width:thin;
+    }}
+    .sub-toolbar > .row {{ width:100%; justify-content:space-between; gap:6px; }}
+    .results-bar {{ font-size:.76rem; }}
+    .cat-sec-head {{ padding:7px 10px; }}
     .grid {{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }}
     .modal-grid {{ grid-template-columns:1fr; }}
-    .filter-strip {{ flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px; }}
+    .customizer-head .row {{ width:100%; }}
   }}
 </style>
 </head>
