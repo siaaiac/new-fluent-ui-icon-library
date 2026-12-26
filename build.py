@@ -347,11 +347,11 @@ def build_preview_html(
 <title>{LIBRARY_NAME} — v{VERSION}</title>
 <style>
   :root {{
-    --bg:#F5F4FA;
-    --bg-radial:radial-gradient(circle at 12% 0%, rgba(118,68,200,.10), transparent 42%), radial-gradient(circle at 92% 6%, rgba(42,209,0,.08), transparent 36%);
+    --bg:#F4F3F9;
+    --bg-radial:radial-gradient(circle at 8% 0%, rgba(118,68,200,.10), transparent 38%), radial-gradient(circle at 95% 4%, rgba(42,209,0,.07), transparent 32%);
     --card:#FFFFFF;
     --card-hover:#FCFBFF;
-    --surface:#F1EEF8;
+    --surface:#F0ECF7;
     --text:#171324;
     --muted:#635C78;
     --border:#E2DCEF;
@@ -363,13 +363,14 @@ def build_preview_html(
     --shadow-md:0 10px 28px rgba(62,14,137,.12), 0 2px 6px rgba(23,19,36,.05);
     --ring:0 0 0 3px rgba(118,68,200,.22);
     --stage-bg:#F8F6FC;
-    --glass:rgba(255,255,255,.86);
+    --glass:rgba(255,255,255,.90);
+    --sidebar-w:252px;
   }}
   body.dark {{
     --bg:#0B0913;
-    --bg-radial:radial-gradient(circle at 12% 0%, rgba(118,68,200,.20), transparent 44%), radial-gradient(circle at 92% 8%, rgba(42,209,0,.10), transparent 38%);
+    --bg-radial:radial-gradient(circle at 8% 0%, rgba(118,68,200,.22), transparent 40%), radial-gradient(circle at 95% 6%, rgba(42,209,0,.10), transparent 34%);
     --card:#151221;
-    --card-hover:#1B172B;
+    --card-hover:#1C182D;
     --surface:#201B32;
     --text:#F6F4FB;
     --muted:#A79EC2;
@@ -382,7 +383,7 @@ def build_preview_html(
     --shadow-md:0 14px 32px rgba(0,0,0,.50);
     --ring:0 0 0 3px rgba(149,106,227,.30);
     --stage-bg:#100D1A;
-    --glass:rgba(21,18,33,.84);
+    --glass:rgba(21,18,33,.88);
   }}
   * {{ box-sizing:border-box; }}
   html {{ scroll-behavior:smooth; }}
@@ -393,45 +394,45 @@ def build_preview_html(
     background-image:var(--bg-radial);
     background-attachment:fixed;
     color:var(--text);
-    padding:20px 18px 48px;
+    padding:16px 18px 48px;
     line-height:1.4;
     -webkit-font-smoothing:antialiased;
   }}
-  .wrap {{ max-width:1240px; margin:0 auto; display:grid; gap:16px; }}
+  .wrap {{ max-width:1380px; margin:0 auto; display:grid; gap:14px; }}
   .panel {{
     background:var(--card);
     border:1px solid var(--border);
-    border-radius:18px;
-    padding:16px 20px;
+    border-radius:16px;
+    padding:14px 18px;
     box-shadow:var(--shadow-sm);
   }}
-  /* Hero Header */
+  /* Compact Top Header */
   header.hero {{
     display:flex;
-    gap:16px;
+    gap:14px;
     align-items:center;
     justify-content:space-between;
     flex-wrap:wrap;
-    padding:20px 22px;
+    padding:14px 18px;
     background:linear-gradient(135deg, var(--card) 0%, var(--surface) 100%);
   }}
-  .brand {{ display:flex; align-items:center; gap:14px; min-width:0; }}
+  .brand {{ display:flex; align-items:center; gap:12px; min-width:0; }}
   .brand-mark {{
-    width:46px; height:46px; border-radius:14px;
+    width:42px; height:42px; border-radius:12px;
     background:linear-gradient(135deg, #7644C8, #3E0E89);
     color:#FCFCFC;
     display:flex; align-items:center; justify-content:center;
-    box-shadow:0 8px 20px rgba(62,14,137,.28);
+    box-shadow:0 6px 16px rgba(62,14,137,.26);
     flex-shrink:0;
   }}
-  h1 {{ margin:0; font-size:1.32rem; font-weight:700; letter-spacing:-.02em; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }}
-  .subtitle {{ margin:4px 0 0; color:var(--muted); font-size:.87rem; }}
-  .hero-actions {{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }}
+  h1 {{ margin:0; font-size:1.18rem; font-weight:700; letter-spacing:-.02em; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }}
+  .subtitle {{ margin:2px 0 0; color:var(--muted); font-size:.81rem; }}
+  .hero-actions {{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }}
   .stat-pill {{
     display:inline-flex; align-items:center; gap:6px;
-    padding:6px 11px; border-radius:999px;
+    padding:5px 10px; border-radius:999px;
     background:var(--card); border:1px solid var(--border);
-    font-size:.78rem; font-weight:600; color:var(--muted);
+    font-size:.76rem; font-weight:600; color:var(--muted);
   }}
   .stat-pill strong {{ color:var(--text); font-variant-numeric:tabular-nums; }}
   .stat-dot {{ width:7px; height:7px; border-radius:50%; background:#2AD100; display:inline-block; }}
@@ -439,8 +440,8 @@ def build_preview_html(
     font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
     background:var(--accent-ui-soft);
     color:var(--accent-ui);
-    padding:2px 8px; border-radius:8px;
-    font-size:.84em; font-weight:600;
+    padding:2px 7px; border-radius:7px;
+    font-size:.83em; font-weight:600;
   }}
   /* Buttons & Inputs */
   .row {{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }}
@@ -459,7 +460,7 @@ def build_preview_html(
     transition:all .15s ease;
     white-space:nowrap;
   }}
-  .btn:hover {{ border-color:var(--accent-ui); background:var(--card); transform:translateY(-1px); }}
+  .btn:hover {{ border-color:var(--accent-ui); background:var(--card); }}
   .btn:focus-visible {{ outline:none; box-shadow:var(--ring); }}
   .btn.primary {{
     background:var(--accent-ui);
@@ -469,11 +470,11 @@ def build_preview_html(
   }}
   .btn.primary:hover {{ background:var(--accent-ui-hover); }}
   .btn .cnt {{
-    font-size:.7rem; opacity:.72; font-variant-numeric:tabular-nums;
-    padding:1px 5px; border-radius:999px; background:rgba(128,128,128,.14);
+    font-size:.7rem; opacity:.75; font-variant-numeric:tabular-nums;
+    padding:1px 5px; border-radius:999px; background:rgba(128,128,128,.15);
   }}
   .btn.primary .cnt {{ background:rgba(255,255,255,.22); opacity:1; }}
-  .btn.pill {{ border-radius:999px; padding:6px 11px; font-size:.78rem; }}
+  .btn.pill {{ border-radius:999px; padding:5px 10px; font-size:.77rem; }}
   .preset-dot {{ width:12px; height:12px; border-radius:50%; border:1px solid rgba(0,0,0,.12); display:inline-block; }}
   input[type="search"], input[type="text"] {{
     padding:9px 12px;
@@ -481,29 +482,19 @@ def build_preview_html(
     border-radius:11px;
     background:var(--stage-bg);
     color:var(--text);
-    font-size:.86rem;
+    font-size:.88rem;
     transition:border-color .15s ease, box-shadow .15s ease;
   }}
   input[type="search"]:focus, input[type="text"]:focus {{
     outline:none; border-color:var(--accent-ui); box-shadow:var(--ring);
   }}
   input[type="range"] {{ accent-color:var(--accent-ui); cursor:pointer; }}
-  /* Collapsible Customizer */
-  details.panel summary {{
-    list-style:none;
-    cursor:pointer;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
-    flex-wrap:wrap;
-    user-select:none;
-  }}
-  details.panel summary::-webkit-details-marker {{ display:none; }}
-  .summary-title {{ display:flex; align-items:center; gap:9px; font-weight:700; font-size:.94rem; }}
-  .chevron {{ transition:transform .2s ease; color:var(--muted); display:inline-flex; }}
-  details[open] .chevron {{ transform:rotate(180deg); }}
-  .customizer-body {{ margin-top:14px; padding-top:14px; border-top:1px solid var(--border); display:grid; gap:12px; }}
+  /* Collapsible Customizer Drawer */
+  #customizer-panel {{ display:none; }}
+  #customizer-panel.open {{ display:block; animation:slideDown .16s ease; }}
+  @keyframes slideDown {{ from {{ opacity:0; transform:translateY(-6px); }} to {{ opacity:1; transform:translateY(0); }} }}
+  .customizer-head {{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px; }}
+  .customizer-body {{ display:grid; gap:12px; padding-top:12px; border-top:1px solid var(--border); }}
   .quick-bar {{
     display:flex; gap:10px; align-items:center; flex-wrap:wrap;
     padding:10px 12px; border-radius:12px;
@@ -517,94 +508,219 @@ def build_preview_html(
     padding:8px 9px;
     display:grid;
     gap:6px;
-    transition:border-color .15s ease;
   }}
   .token-field:hover {{ border-color:var(--accent-ui); }}
-  .token-field label {{ font-size:.74rem; color:var(--muted); font-weight:600; display:flex; justify-content:space-between; gap:4px; }}
+  .token-field label {{ font-size:.73rem; color:var(--muted); font-weight:600; display:flex; justify-content:space-between; gap:4px; }}
   .token-field label span:last-child {{ font-family:ui-monospace,monospace; font-weight:400; opacity:.8; }}
   .color-input-wrap {{ display:flex; align-items:center; gap:7px; }}
   .color-input-wrap input[type="color"] {{
-    width:30px; height:28px; border:1px solid var(--border); border-radius:8px;
+    width:28px; height:26px; border:1px solid var(--border); border-radius:7px;
     background:none; padding:2px; cursor:pointer; flex-shrink:0;
   }}
   .color-input-wrap input[type="text"] {{
     width:100%; padding:5px 7px; border-radius:8px;
-    font-family:ui-monospace,monospace; font-size:.76rem; background:var(--card);
+    font-family:ui-monospace,monospace; font-size:.75rem; background:var(--card);
   }}
-  /* Sticky Toolbar */
-  .toolbar {{
-    position:sticky;
-    top:10px;
-    z-index:25;
-    background:var(--glass);
-    backdrop-filter:blur(12px);
-    -webkit-backdrop-filter:blur(12px);
+  /* 2-Column App Shell */
+  .app-shell {{
     display:grid;
-    gap:10px;
+    grid-template-columns:var(--sidebar-w) minmax(0,1fr);
+    gap:14px;
+    align-items:start;
   }}
-  .search-wrap {{ position:relative; flex:1; min-width:210px; }}
-  .search-wrap svg {{ position:absolute; left:11px; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none; }}
-  .search-wrap input {{ width:100%; padding-left:36px; }}
-  .style-tabs {{
-    display:inline-flex; gap:4px; padding:4px;
-    border-radius:12px; background:var(--stage-bg); border:1px solid var(--border);
-    flex-wrap:wrap;
+  /* Left Sidebar */
+  aside.sidebar {{
+    position:sticky;
+    top:12px;
+    max-height:calc(100vh - 24px);
+    overflow-y:auto;
+    padding:12px;
+    display:grid;
+    gap:14px;
+  }}
+  .side-label {{
+    font-size:.69rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--muted);
+    padding:0 6px;
+    margin-bottom:4px;
+  }}
+  .style-stack {{
+    display:grid;
+    gap:4px;
+    padding:4px;
+    border-radius:12px;
+    background:var(--stage-bg);
+    border:1px solid var(--border);
   }}
   .style-tab {{
-    padding:7px 14px; border:none; border-radius:9px;
-    background:transparent; color:var(--muted);
-    font-size:.82rem; font-weight:600; cursor:pointer;
-    display:inline-flex; align-items:center; gap:6px;
-    transition:all .15s ease; white-space:nowrap;
+    width:100%;
+    padding:7px 10px;
+    border:none;
+    border-radius:9px;
+    background:transparent;
+    color:var(--muted);
+    font-size:.82rem;
+    font-weight:600;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:6px;
+    transition:all .14s ease;
   }}
   .style-tab:hover {{ color:var(--text); background:var(--surface); }}
   .style-tab.primary {{
-    background:var(--accent-ui); color:var(--accent-ui-text);
-    box-shadow:0 3px 10px rgba(62,14,137,.22);
+    background:var(--accent-ui);
+    color:var(--accent-ui-text);
+    box-shadow:0 3px 10px rgba(62,14,137,.20);
   }}
   .style-tab .cnt {{
     font-size:.7rem; padding:1px 6px; border-radius:999px;
     background:rgba(128,128,128,.16); font-variant-numeric:tabular-nums;
   }}
   .style-tab.primary .cnt {{ background:rgba(255,255,255,.22); }}
-  .filter-strip {{ display:flex; gap:6px; flex-wrap:wrap; align-items:center; }}
+  .cat-nav {{ display:grid; gap:2px; }}
+  .cat-item {{
+    width:100%;
+    padding:7px 9px;
+    border:1px solid transparent;
+    border-radius:10px;
+    background:transparent;
+    color:var(--text);
+    font-size:.82rem;
+    font-weight:500;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    transition:all .12s ease;
+    text-align:left;
+  }}
+  .cat-item:hover {{ background:var(--surface); }}
+  .cat-item.primary {{
+    background:var(--accent-ui-soft);
+    border-color:rgba(118,68,200,.28);
+    color:var(--accent-ui);
+    font-weight:700;
+  }}
+  .cat-item-left {{ display:flex; align-items:center; gap:8px; min-width:0; }}
+  .cat-item-left .cat-ico {{
+    width:20px; height:20px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;
+  }}
+  .cat-item-left span.cat-text {{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }}
+  .cat-item .cnt {{
+    font-size:.7rem;
+    font-variant-numeric:tabular-nums;
+    padding:1px 6px;
+    border-radius:999px;
+    background:var(--surface);
+    color:var(--muted);
+    flex-shrink:0;
+  }}
+  .cat-item.primary .cnt {{
+    background:var(--accent-ui);
+    color:var(--accent-ui-text);
+  }}
+  /* Main Column */
+  .main-col {{ display:grid; gap:12px; min-width:0; }}
+  .toolbar {{
+    position:sticky;
+    top:12px;
+    z-index:25;
+    background:var(--glass);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    display:grid;
+    gap:10px;
+    padding:12px 14px;
+  }}
+  .search-row {{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }}
+  .search-wrap {{ position:relative; flex:1; min-width:220px; }}
+  .search-wrap .search-ico {{ position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none; }}
+  .search-wrap input {{ width:100%; padding:10px 64px 10px 38px; font-size:.9rem; border-radius:12px; background:var(--card); }}
+  .search-kbd {{
+    position:absolute; right:10px; top:50%; transform:translateY(-50%);
+    font-family:ui-monospace,monospace; font-size:.7rem; font-weight:700;
+    padding:2px 6px; border-radius:6px; border:1px solid var(--border);
+    background:var(--surface); color:var(--muted); pointer-events:none;
+  }}
+  .search-clear {{
+    position:absolute; right:8px; top:50%; transform:translateY(-50%);
+    border:none; background:var(--surface); color:var(--muted);
+    width:24px; height:24px; border-radius:50%; cursor:pointer;
+    display:none; align-items:center; justify-content:center; font-size:.78rem;
+  }}
+  .search-clear.show {{ display:inline-flex; }}
+  .search-clear:hover {{ background:var(--accent-ui-soft); color:var(--accent-ui); }}
   .sub-toolbar {{
     display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap;
-    padding-top:10px; border-top:1px solid var(--border);
+    padding-top:9px; border-top:1px solid var(--border);
+  }}
+  .filter-strip {{ display:flex; gap:5px; flex-wrap:wrap; align-items:center; }}
+  .active-chips {{ display:flex; gap:6px; align-items:center; flex-wrap:wrap; }}
+  .chip {{
+    display:inline-flex; align-items:center; gap:5px;
+    padding:3px 9px; border-radius:999px; font-size:.73rem; font-weight:600;
+    background:var(--accent-ui-soft); color:var(--accent-ui);
+  }}
+  .chip button {{
+    border:none; background:none; color:inherit; cursor:pointer; padding:0; font-size:.82rem; line-height:1;
   }}
   .results-bar {{
     display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
     padding:0 4px; font-size:.8rem; color:var(--muted);
   }}
-  /* Icon Grid & Cards */
-  .grid {{ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; }}
+  /* Category Sections (when browsing Todos) */
+  .sections-wrap {{ display:grid; gap:20px; }}
+  .cat-section {{ display:grid; gap:10px; }}
+  .cat-sec-head {{
+    display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    padding:8px 12px;
+    border-radius:12px;
+    background:var(--card);
+    border:1px solid var(--border);
+  }}
+  .cat-sec-title {{
+    display:flex; align-items:center; gap:8px; font-size:.9rem; font-weight:700; color:var(--text);
+  }}
+  .cat-sec-title .cat-ico {{ width:20px; height:20px; display:inline-flex; align-items:center; justify-content:center; }}
+  .cat-sec-count {{
+    font-size:.72rem; font-weight:600; color:var(--muted);
+    background:var(--surface); padding:2px 8px; border-radius:999px;
+  }}
+  /* Icon Grid & Cards (6 columns on desktop) */
+  .grid {{ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:11px; }}
   .card {{
     background:var(--card);
     border:1px solid var(--border);
-    border-radius:16px;
-    padding:10px 10px 12px;
+    border-radius:15px;
+    padding:9px 9px 11px;
     display:flex;
     flex-direction:column;
     align-items:center;
-    gap:8px;
+    gap:7px;
     cursor:pointer;
     color:var(--text);
     box-shadow:var(--shadow-sm);
-    transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease, background .16s ease;
+    transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease, background .15s ease;
     text-align:center;
     min-width:0;
   }}
   .card:hover {{
     border-color:var(--accent-ui);
     background:var(--card-hover);
-    transform:translateY(-3px);
+    transform:translateY(-2px);
     box-shadow:var(--shadow-md);
   }}
   .card:focus-visible {{ outline:none; box-shadow:var(--ring); }}
   .stage {{
     width:100%;
-    height:92px;
-    border-radius:12px;
+    height:88px;
+    border-radius:11px;
     border:1px solid var(--border);
     background:var(--stage-bg);
     display:flex;
@@ -612,7 +728,7 @@ def build_preview_html(
     justify-content:center;
     transition:background .15s ease;
   }}
-  .card .stage svg {{ transition:transform .18s ease; }}
+  .card .stage svg {{ transition:transform .16s ease; }}
   .card:hover .stage svg {{ transform:scale(1.12); }}
   .stage.light {{ background:#FCFCFC; border-color:#E7E2F2; }}
   .stage.dark {{ background:#0B0912; border-color:#262038; }}
@@ -627,7 +743,7 @@ def build_preview_html(
   }}
   .card-name {{
     width:100%;
-    font-size:.76rem;
+    font-size:.74rem;
     font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
     font-weight:500;
     overflow:hidden;
@@ -635,8 +751,8 @@ def build_preview_html(
     white-space:nowrap;
   }}
   .badge {{
-    font-size:.68rem;
-    padding:2px 8px;
+    font-size:.66rem;
+    padding:2px 7px;
     border-radius:999px;
     background:var(--surface);
     color:var(--muted);
@@ -651,6 +767,9 @@ def build_preview_html(
     border-radius:16px;
     color:var(--muted);
     font-size:.9rem;
+    display:grid;
+    gap:10px;
+    justify-items:center;
   }}
   /* Modal */
   .modal-bg {{
@@ -723,13 +842,33 @@ def build_preview_html(
   }}
   #to-top.show {{ opacity:1; pointer-events:auto; }}
   #to-top:hover {{ border-color:var(--accent-ui); color:var(--accent-ui); }}
-  footer {{ text-align:center; font-size:.78rem; color:var(--muted); padding:8px 0; }}
+  footer {{ text-align:center; font-size:.78rem; color:var(--muted); padding:10px 0 4px; }}
+  /* Mobile category toggle */
+  .mobile-cat-toggle {{ display:none; }}
+  @media (max-width:1100px) {{
+    :root {{ --sidebar-w:220px; }}
+  }}
   @media (max-width:960px) {{
+    .app-shell {{ grid-template-columns:1fr; }}
+    aside.sidebar {{
+      position:static;
+      max-height:none;
+      display:grid;
+      gap:10px;
+    }}
+    .style-stack {{ grid-template-columns:repeat(3,minmax(0,1fr)); }}
+    .cat-nav {{
+      display:flex;
+      overflow-x:auto;
+      gap:6px;
+      padding-bottom:4px;
+    }}
+    .cat-item {{ width:auto; flex-shrink:0; border:1px solid var(--border); background:var(--stage-bg); }}
     .grid {{ grid-template-columns:repeat(3,minmax(0,1fr)); }}
   }}
   @media (max-width:640px) {{
-    body {{ padding:12px 10px 40px; }}
-    .panel {{ padding:14px; border-radius:14px; }}
+    body {{ padding:10px 10px 40px; }}
+    .panel {{ padding:12px; border-radius:14px; }}
     .toolbar {{ position:static; }}
     .grid {{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }}
     .modal-grid {{ grid-template-columns:1fr; }}
@@ -744,34 +883,35 @@ def build_preview_html(
       <div class="brand-mark" id="brand-mark" aria-hidden="true"></div>
       <div>
         <h1>{LIBRARY_NAME} <code id="header-version">v{VERSION}</code></h1>
-        <p class="subtitle">Biblioteca personalizável baseada em Fluent UI System Color · prefixo <code id="header-prefix">{prefix}</code> · 100% offline</p>
+        <p class="subtitle">Ícones vetoriais personalizáveis · prefixo <code id="header-prefix">{prefix}</code> · 100% offline</p>
       </div>
     </div>
     <div class="hero-actions">
       <span class="stat-pill"><span class="stat-dot"></span><strong id="hero-total">{len(icons)}</strong> ícones</span>
-      <span class="stat-pill"><strong id="hero-colorido">{len(colorido_icons or {})}</strong> originais</span>
+      <span class="stat-pill"><strong id="hero-cats">15</strong> categorias</span>
       <span class="stat-pill"><strong>6</strong> tamanhos</span>
+      <button class="btn" id="toggle-customizer" aria-expanded="false">
+        🎨 Cores e Prefixo
+      </button>
       <button class="btn" id="toggle-theme" title="Alternar tema claro/escuro">
         <span id="theme-icon">🌙</span><span id="theme-label">Escuro</span>
       </button>
     </div>
   </header>
 
-  <details class="panel" id="customizer-panel" open>
-    <summary>
-      <span class="summary-title">
-        <span>🎨 Personalização de Cores e Prefixo</span>
-        <span class="chevron">▾</span>
-      </span>
-      <div class="row" onclick="event.preventDefault(); event.stopPropagation();">
+  <section class="panel" id="customizer-panel" aria-label="Personalização de Cores e Prefixo">
+    <div class="customizer-head">
+      <strong style="font-size:.94rem;">🎨 Personalização de Cores e Prefixo</strong>
+      <div class="row">
         <button class="btn pill" id="preset-default"><span class="preset-dot" style="background:linear-gradient(135deg,#3E0E89,#2AD100)"></span>Padrão</button>
         <button class="btn pill" id="preset-ocean"><span class="preset-dot" style="background:linear-gradient(135deg,#0B5CAD,#00C2B8)"></span>Oceano</button>
         <button class="btn pill" id="preset-solar"><span class="preset-dot" style="background:linear-gradient(135deg,#C2410C,#EAB308)"></span>Solar</button>
         <button class="btn pill" id="preset-forest"><span class="preset-dot" style="background:linear-gradient(135deg,#15803D,#0EA5E9)"></span>Floresta</button>
         <button class="btn pill" id="reset-palette">Restaurar</button>
         <button class="btn primary pill" id="export-palette">Exportar palette.json</button>
+        <button class="btn pill" id="close-customizer" title="Fechar painel">✕</button>
       </div>
-    </summary>
+    </div>
     <div class="customizer-body">
       <div class="quick-bar">
         <span style="font-size:.8rem; font-weight:600; color:var(--text);">Gerador rápido:</span>
@@ -791,72 +931,95 @@ def build_preview_html(
       </div>
       <div class="customizer-grid" id="token-grid"></div>
     </div>
-  </details>
-
-  <section class="panel toolbar">
-    <div class="row" style="justify-content:space-between; gap:12px;">
-      <div class="style-tabs" role="tablist" aria-label="Estilo dos ícones">
-        <button class="style-tab primary style-btn" data-style="gradient" role="tab">Coloridos <span class="cnt">{len(icons)}</span></button>
-        <button class="style-tab style-btn" data-style="solid" role="tab">Sólidos <span class="cnt">{len(solid_icons or {})}</span></button>
-        <button class="style-tab style-btn" data-style="microsoft" role="tab">Microsoft <span class="cnt">{len(colorido_icons or {})}</span></button>
-      </div>
-      <div class="search-wrap">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Filtrar ícone por nome (ex.: wallet, calendar, pdf, arrow)...">
-      </div>
-    </div>
-    <div class="filter-strip" id="cat-filters">
-      <button class="btn pill primary filter-btn" data-filter="all">Todos</button>
-      <button class="btn pill filter-btn" data-filter="usuarios">Usuários</button>
-      <button class="btn pill filter-btn" data-filter="documentos">Documentos</button>
-      <button class="btn pill filter-btn" data-filter="comunicacao">Comunicação</button>
-      <button class="btn pill filter-btn" data-filter="navegacao">Navegação</button>
-      <button class="btn pill filter-btn" data-filter="acoes">Ações/UI</button>
-      <button class="btn pill filter-btn" data-filter="calendario">Calendário</button>
-      <button class="btn pill filter-btn" data-filter="financas">Finanças</button>
-      <button class="btn pill filter-btn" data-filter="midia">Mídia</button>
-      <button class="btn pill filter-btn" data-filter="dados">Dados</button>
-      <button class="btn pill filter-btn" data-filter="seguranca">Segurança</button>
-      <button class="btn pill filter-btn" data-filter="tecnologia">Tecnologia</button>
-      <button class="btn pill filter-btn" data-filter="apps">Apps</button>
-      <button class="btn pill filter-btn" data-filter="edificios">Edifícios</button>
-      <button class="btn pill filter-btn" data-filter="educacao">Educação</button>
-      <button class="btn pill filter-btn" data-filter="geral">Geral</button>
-    </div>
-    <div class="sub-toolbar">
-      <div class="filter-strip">
-        <span style="font-size:.78rem; color:var(--muted); font-weight:600;">Dimensão:</span>
-        <button class="btn pill primary dim-btn" data-dim="all">Todas</button>
-        <button class="btn pill dim-btn" data-dim="16">16px</button>
-        <button class="btn pill dim-btn" data-dim="20">20px</button>
-        <button class="btn pill dim-btn" data-dim="24">24px</button>
-        <button class="btn pill dim-btn" data-dim="28">28px</button>
-        <button class="btn pill dim-btn" data-dim="32">32px</button>
-        <button class="btn pill dim-btn" data-dim="48">48px</button>
-      </div>
-      <div class="row">
-        <label class="row" style="font-size:.78rem; color:var(--muted); font-weight:600;">
-          Zoom
-          <input type="range" id="size-range" min="16" max="72" step="2" value="40" style="width:92px;">
-          <span id="size-val" style="font-family:ui-monospace,monospace; min-width:34px; color:var(--text);">Real</span>
-        </label>
-        <button class="btn pill primary" id="size-native" title="Exibir cada ícone em seu tamanho real (16px a 48px)">Real</button>
-        <div class="row" style="gap:4px;">
-          <button class="btn pill primary stage-btn" data-stage="auto">Auto</button>
-          <button class="btn pill stage-btn" data-stage="light">Claro</button>
-          <button class="btn pill stage-btn" data-stage="dark">Escuro</button>
-          <button class="btn pill stage-btn" data-stage="checker">Grade</button>
-        </div>
-      </div>
-    </div>
   </section>
 
-  <div class="results-bar">
-    <span id="stat-label">{len(icons)} ícones</span>
-    <span>Clique em um ícone para inspecionar escalas, copiar <code>&lt;f-icon&gt;</code> ou baixar <code>.svg</code></span>
-  </div>
+  <div class="app-shell">
+    <aside class="panel sidebar" aria-label="Navegação por estilo e categoria">
+      <div>
+        <div class="side-label">Estilo</div>
+        <div class="style-stack" role="tablist" aria-label="Estilo dos ícones">
+          <button class="style-tab primary style-btn" data-style="gradient" role="tab"><span>Coloridos</span><span class="cnt">{len(icons)}</span></button>
+          <button class="style-tab style-btn" data-style="solid" role="tab"><span>Sólidos</span><span class="cnt">{len(solid_icons or {})}</span></button>
+          <button class="style-tab style-btn" data-style="microsoft" role="tab"><span>Microsoft</span><span class="cnt">{len(colorido_icons or {})}</span></button>
+        </div>
+      </div>
 
-  <main class="grid" id="grid"></main>
+      <div>
+        <div class="side-label">Categorias</div>
+        <nav class="cat-nav" id="cat-filters">
+          <button class="cat-item primary filter-btn" data-filter="all"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="all"></span><span class="cat-text">Todos</span></span><span class="cnt">0</span></button>
+          <button class="cat-item filter-btn" data-filter="usuarios"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="usuarios"></span><span class="cat-text">Usuários</span></span><span class="cnt">0</span></button>
+          <button class="cat-item filter-btn" data-filter="documentos"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="documentos"></span><span class="cat-text">Documentos</span></span><span class="cnt">0</span></button>
+          <button class="cat-item filter-btn" data-filter="comunicacao"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="comunicacao"></span><span class="cat-text">Comunicação</span></span><span class="cnt">0</span></button>
+          <button class="cat-item filter-btn" data-filter="navegacao"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="navegacao"></span><span class="cat-text">Navegação</span></span><span class="cnt">0</span></button>
+          <button class="cat-item filter-btn" data-filter="acoes"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="acoes"></span><span class="cat-text">Ações / UI</span></span><span class="cnt">0</span></button>
+          <button class="cat-item filter-btn" data-filter="calendario"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="calendario"></span><span class="cat-text">Calendário</span></span><span class="cnt">0</span></button>
+          <button class="cat-item filter-btn" data-filter="financas"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="financas"></span><span class="cat-text">Finanças</span></span><span class="cnt">0</span></button>
+          <button class="cat-item filter-btn" data-filter="educacao"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="educacao"></span><span class="cat-text">Educação</span></span><span class="cnt">0</span></button>
+          <button class="cat-item filter-btn" data-filter="midia"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="midia"></span><span class="cat-text">Mídia</span></span><span class="cnt">0</span></button>
+          <button class="cat-item filter-btn" data-filter="dados"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="dados"></span><span class="cat-text">Dados</span></span><span class="cnt">0</span></button>
+          <button class="cat-item filter-btn" data-filter="seguranca"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="seguranca"></span><span class="cat-text">Segurança</span></span><span class="cnt">0</span></button>
+          <button class="cat-item filter-btn" data-filter="tecnologia"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="tecnologia"></span><span class="cat-text">Tecnologia</span></span><span class="cnt">0</span></button>
+          <button class="cat-item filter-btn" data-filter="apps"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="apps"></span><span class="cat-text">Apps</span></span><span class="cnt">0</span></button>
+          <button class="cat-item filter-btn" data-filter="edificios"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="edificios"></span><span class="cat-text">Edifícios</span></span><span class="cnt">0</span></button>
+          <button class="cat-item filter-btn" data-filter="geral"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="geral"></span><span class="cat-text">Geral</span></span><span class="cnt">0</span></button>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <section class="panel toolbar">
+        <div class="search-row">
+          <div class="search-wrap">
+            <svg class="search-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="q" type="search" placeholder="Buscar por nome ou termo em português (ex.: cartão, escola, excluir, pdf, pix)...">
+            <span class="search-kbd" id="search-kbd">/</span>
+            <button class="search-clear" id="search-clear" title="Limpar busca" aria-label="Limpar busca">✕</button>
+          </div>
+          <div class="row" style="gap:5px;">
+            <button class="btn pill primary view-btn" data-view="grouped" title="Agrupar ícones por categoria">Por categoria</button>
+            <button class="btn pill view-btn" data-view="flat" title="Exibir tudo em grade contínua">Grade contínua</button>
+          </div>
+        </div>
+        <div class="sub-toolbar">
+          <div class="filter-strip">
+            <span style="font-size:.76rem; color:var(--muted); font-weight:600;">Dimensão:</span>
+            <button class="btn pill primary dim-btn" data-dim="all">Todas</button>
+            <button class="btn pill dim-btn" data-dim="16">16px</button>
+            <button class="btn pill dim-btn" data-dim="20">20px</button>
+            <button class="btn pill dim-btn" data-dim="24">24px</button>
+            <button class="btn pill dim-btn" data-dim="28">28px</button>
+            <button class="btn pill dim-btn" data-dim="32">32px</button>
+            <button class="btn pill dim-btn" data-dim="48">48px</button>
+          </div>
+          <div class="row">
+            <label class="row" style="font-size:.76rem; color:var(--muted); font-weight:600;">
+              Zoom
+              <input type="range" id="size-range" min="16" max="72" step="2" value="40" style="width:86px;">
+              <span id="size-val" style="font-family:ui-monospace,monospace; min-width:34px; color:var(--text);">Real</span>
+            </label>
+            <button class="btn pill primary" id="size-native" title="Exibir cada ícone em seu tamanho real (16px a 48px)">Real</button>
+            <div class="row" style="gap:4px;">
+              <button class="btn pill primary stage-btn" data-stage="auto">Auto</button>
+              <button class="btn pill stage-btn" data-stage="light">Claro</button>
+              <button class="btn pill stage-btn" data-stage="dark">Escuro</button>
+              <button class="btn pill stage-btn" data-stage="checker">Grade</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="results-bar">
+        <div class="row" style="gap:8px;">
+          <span id="stat-label">{len(icons)} ícones</span>
+          <div class="active-chips" id="active-chips"></div>
+        </div>
+        <span>Clique em um ícone para copiar <code>&lt;f-icon&gt;</code>, SVG ou baixar <code>.svg</code></span>
+      </div>
+
+      <main id="grid-root"></main>
+    </div>
+  </div>
 
   <footer>
     <strong>{LIBRARY_NAME}</strong> v{VERSION} · Baseado em <strong>microsoft/fluentui-system-icons</strong> (MIT) · Clique em qualquer ícone para exportar
@@ -908,7 +1071,7 @@ def build_preview_html(
   const BASE_PALETTE = {{ ...DATA.palette }};
   let currentPalette = {{ ...DATA.palette }};
   let currentPrefix = DATA.prefix;
-  let state = {{ q: '', filter: 'all', dim: 'all', style: 'gradient', size: 40, sizeMode: 'native', stage: 'auto' }};
+  let state = {{ q: '', filter: 'all', dim: 'all', style: 'gradient', view: 'grouped', size: 40, sizeMode: 'native', stage: 'auto' }};
   let activeName = null;
   let activeMode = 'recolor';
   let uid = 0;
@@ -934,10 +1097,108 @@ def build_preview_html(
   }};
 
   const CAT_LABELS = {{
-    usuarios:'usuários', documentos:'documentos', comunicacao:'comunicação', navegacao:'navegação',
-    acoes:'ações/ui', calendario:'calendário', financas:'finanças', midia:'mídia', dados:'dados',
-    seguranca:'segurança', tecnologia:'tecnologia', apps:'apps', edificios:'edifícios', educacao:'educação', geral:'geral'
+    usuarios:'Usuários', documentos:'Documentos', comunicacao:'Comunicação', navegacao:'Navegação',
+    acoes:'Ações / UI', calendario:'Calendário', financas:'Finanças', educacao:'Educação',
+    midia:'Mídia', dados:'Dados', seguranca:'Segurança', tecnologia:'Tecnologia',
+    apps:'Apps', edificios:'Edifícios', geral:'Geral'
   }};
+
+  const CAT_ORDER = ['usuarios','documentos','comunicacao','navegacao','acoes','calendario','financas','educacao','midia','dados','seguranca','tecnologia','apps','edificios','geral'];
+
+  const CAT_ICON_MAP = {{
+    all:'apps-24', usuarios:'people-24', documentos:'document-text-24', comunicacao:'chat-multiple-24',
+    navegacao:'home-24', acoes:'star-24', calendario:'calendar-24', financas:'wallet-24',
+    educacao:'hat-graduation-24', midia:'image-24', dados:'chart-multiple-24', seguranca:'shield-checkmark-24',
+    tecnologia:'cloud-24', apps:'apps-list-24', edificios:'building-multiple-24', geral:'certificate-24'
+  }};
+
+  // Sinônimos em português para facilitar a busca
+  const PT_ALIASES = {{
+    usuario:['person','people','student','guest','patient','contact'],
+    usuarios:['person','people','group'],
+    pessoa:['person','people'],
+    pessoas:['people','person','group'],
+    aluno:['student','hat-graduation','backpack'],
+    professor:['teacher-board','school'],
+    escola:['school','hat-graduation','chalkboard','backpack'],
+    educacao:['school','student','hat-graduation','graduation','chalkboard','quiz','homework','online-course','video-class','e-book','group-study','book-stack','microscope','flask','atom','ruler','pencil-ruler','presentation','headset-class','raise-hand','globe-book'],
+    aula:['video-class','online-course','teacher-board','chalkboard','headset-class','presentation'],
+    ead:['online-course','video-class','e-book','headset-class','quiz'],
+    prova:['quiz','homework','certificate'],
+    tarefa:['homework','clipboard','quiz'],
+    livro:['book','e-book','book-stack'],
+    documento:['document','clipboard','notebook','invoice','receipt'],
+    arquivo:['document','folder','archive'],
+    pasta:['folder'],
+    cartao:['credit-card','visa','mastercard','amex','hiper','hipercard','banesecard','elo'],
+    pagamento:['credit-card','pix','boleto','wallet','money','invoice','pos-terminal','refund','visa','mastercard','amex','elo','hiper','hipercard','banesecard'],
+    dinheiro:['money','dollar','coin','stack-coins','wallet','savings','bank','refund'],
+    moeda:['coin','stack-coins','dollar'],
+    moedas:['coin','stack-coins'],
+    saco:['dollar-bag'],
+    fatura:['invoice','boleto','receipt'],
+    banco:['bank','vault','wallet'],
+    estorno:['refund','credit-card-cashback'],
+    maquininha:['pos-terminal'],
+    excluir:['delete','trash','dismiss'],
+    deletar:['delete','trash'],
+    lixeira:['trash','delete'],
+    remover:['delete','dismiss','close'],
+    novo:['add'],
+    adicionar:['add'],
+    criar:['add'],
+    editar:['edit'],
+    salvar:['save'],
+    buscar:['search'],
+    pesquisar:['search'],
+    filtrar:['filter'],
+    configuracao:['settings','wrench','options'],
+    calendario:['calendar'],
+    agenda:['calendar'],
+    data:['calendar'],
+    hora:['clock','history'],
+    seguranca:['shield','lock','globe-shield'],
+    cadeado:['lock'],
+    escudo:['shield'],
+    mensagem:['chat','comment','mail','email','sms'],
+    email:['mail','email'],
+    telefone:['phone','call','telephone','whatsapp'],
+    ligacao:['call','phone','telephone'],
+    nuvem:['cloud'],
+    grafico:['chart','data','arrow-trending','poll'],
+    inicio:['home'],
+    casa:['home'],
+    loja:['building-store'],
+    empresa:['building'],
+    predio:['building'],
+    seta:['arrow','chevron']
+  }};
+
+  function normalizeText(str) {{
+    return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+  }}
+
+  function buildSearchTerms(rawQuery) {{
+    const q = normalizeText(rawQuery);
+    if (!q) return [];
+    const tokens = q.split(/\\s+/).filter(Boolean);
+    return tokens.map(tok => {{
+      const expanded = new Set([tok]);
+      for (const [pt, engs] of Object.entries(PT_ALIASES)) {{
+        if (pt === tok || (tok.length >= 3 && pt.startsWith(tok))) {{
+          engs.forEach(e => expanded.add(e));
+        }}
+      }}
+      return [...expanded];
+    }});
+  }}
+
+  function matchesQuery(name, category, termGroups) {{
+    if (!termGroups.length) return true;
+    const catLabel = normalizeText(CAT_LABELS[category] || category || '');
+    const haystack = name + ' ' + catLabel;
+    return termGroups.every(group => group.some(term => haystack.includes(term)));
+  }}
 
   function hexToHsl(hex) {{
     let h = hex.replace('#','');
@@ -983,6 +1244,7 @@ def build_preview_html(
 
   function renderSvg(name, size, suffix='', mode='recolor') {{
     const icon = getIconSource(name, mode);
+    if (!icon) return '';
     let body = mode === 'colorido' ? icon.body : recolorBody(icon.body);
     if (suffix) {{
       const ids = [...new Set([...body.matchAll(/id="([^"]+)"/g)].map(m => m[1]))].sort((a,b) => b.length-a.length);
@@ -1017,20 +1279,159 @@ def build_preview_html(
     return DATA.icons;
   }}
 
-  function updateCategoryCounts() {{
+  function renderSidebarIcons() {{
+    document.querySelectorAll('[data-cat-ico]').forEach(el => {{
+      const cat = el.dataset.catIco;
+      const iconName = CAT_ICON_MAP[cat];
+      if (iconName && DATA.icons[iconName]) {{
+        el.innerHTML = renderSvg(iconName, 18, 'side-' + cat + '-' + (++uid), state.style === 'solid' ? 'solid' : 'recolor');
+      }}
+    }});
+  }}
+
+  function matchesDim(icon) {{
+    return state.dim === 'all' || String(icon.width) === state.dim;
+  }}
+
+  function updateCategoryCounts(termGroups) {{
     const map = getActiveMap();
-    const counts = {{ all: Object.keys(map).length }};
-    for (const info of Object.values(map)) {{
+    const counts = {{ all: 0 }};
+    for (const [name, info] of Object.entries(map)) {{
       const cat = info.category || 'geral';
+      if (!matchesDim(info)) continue;
+      if (!matchesQuery(name, cat, termGroups)) continue;
+      counts.all += 1;
       counts[cat] = (counts[cat] || 0) + 1;
     }}
     document.querySelectorAll('.filter-btn').forEach(btn => {{
       const key = btn.dataset.filter;
-      const base = btn.dataset.label || btn.textContent.trim();
-      btn.dataset.label = base;
       const c = counts[key] || 0;
-      btn.innerHTML = `${{base}} <span class="cnt">${{c}}</span>`;
+      btn.querySelector('.cnt').textContent = c;
     }});
+  }}
+
+  function renderActiveChips() {{
+    const box = document.getElementById('active-chips');
+    const chips = [];
+    if (state.filter !== 'all') {{
+      chips.push(`<span class="chip">${{CAT_LABELS[state.filter] || state.filter}} <button data-clear="filter" title="Remover categoria">×</button></span>`);
+    }}
+    if (state.dim !== 'all') {{
+      chips.push(`<span class="chip">${{state.dim}}px <button data-clear="dim" title="Remover dimensão">×</button></span>`);
+    }}
+    if (state.q) {{
+      chips.push(`<span class="chip">"${{state.q}}" <button data-clear="q" title="Limpar busca">×</button></span>`);
+    }}
+    box.innerHTML = chips.join('');
+    box.querySelectorAll('button[data-clear]').forEach(b => b.addEventListener('click', () => {{
+      const k = b.dataset.clear;
+      if (k === 'filter') setCategory('all');
+      if (k === 'dim') setDim('all');
+      if (k === 'q') clearSearch();
+    }}));
+  }}
+
+  function buildCardHtml(name, info, mode, cls) {{
+    const cat = info.category || 'geral';
+    const label = CAT_LABELS[cat] || cat;
+    const displaySize = state.sizeMode === 'native' ? (info.width || 24) : state.size;
+    const badgeText = mode === 'colorido'
+      ? `${{label}} · ${{info.width}}px`
+      : `${{label}}${{state.style === 'solid' ? ' · sólido' : ''}}`;
+    return `<button class="card" data-name="${{name}}" data-mode="${{mode}}">
+      <div class="stage ${{cls}}">${{renderSvg(name, displaySize, 'c'+(++uid), mode)}}</div>
+      <span class="card-name" title="${{name}}">${{name}}</span>
+      <span class="badge">${{badgeText}}</span>
+    </button>`;
+  }}
+
+  function renderGrid() {{
+    const cls = state.stage === 'auto' ? '' : state.stage;
+    const root = document.getElementById('grid-root');
+    const map = getActiveMap();
+    const isMs = state.style === 'microsoft';
+    const mode = isMs ? 'colorido' : (state.style === 'solid' ? 'solid' : 'recolor');
+    const termGroups = buildSearchTerms(state.q);
+
+    updateCategoryCounts(termGroups);
+    renderActiveChips();
+
+    const allNames = Object.keys(map).sort();
+    const names = allNames.filter(n => {{
+      const info = map[n];
+      const cat = info.category || 'geral';
+      return (state.filter === 'all' || cat === state.filter) &&
+             matchesDim(info) &&
+             matchesQuery(n, cat, termGroups);
+    }});
+
+    const styleTag = isMs ? ' (Microsoft original)' : (state.style === 'solid' ? ' (Sólidos)' : ' (Coloridos)');
+    document.getElementById('stat-label').textContent = `Exibindo ${{names.length}} de ${{allNames.length}} ícones${{styleTag}}`;
+
+    if (!names.length) {{
+      root.innerHTML = `<div class="empty-state">
+        <div>Nenhum ícone encontrado para os filtros atuais.</div>
+        <button class="btn primary pill" id="empty-reset">Limpar filtros</button>
+      </div>`;
+      document.getElementById('empty-reset').addEventListener('click', () => {{
+        setCategory('all'); setDim('all'); clearSearch();
+      }});
+      return;
+    }}
+
+    if (state.view === 'grouped' && state.filter === 'all') {{
+      const groups = {{}};
+      for (const n of names) {{
+        const cat = map[n].category || 'geral';
+        (groups[cat] = groups[cat] || []).push(n);
+      }}
+      const orderedCats = CAT_ORDER.filter(c => groups[c]).concat(Object.keys(groups).filter(c => !CAT_ORDER.includes(c)).sort());
+      root.innerHTML = `<div class="sections-wrap">` + orderedCats.map(cat => {{
+        const list = groups[cat];
+        const iconName = CAT_ICON_MAP[cat];
+        const ico = iconName && DATA.icons[iconName] ? renderSvg(iconName, 18, 'sec-' + cat + '-' + (++uid), isMs ? 'recolor' : mode) : '';
+        return `<section class="cat-section">
+          <div class="cat-sec-head">
+            <div class="cat-sec-title">
+              <span class="cat-ico">${{ico}}</span>
+              <span>${{CAT_LABELS[cat] || cat}}</span>
+              <span class="cat-sec-count">${{list.length}}</span>
+            </div>
+            <button class="btn pill sec-only-btn" data-sec-cat="${{cat}}">Ver só esta categoria →</button>
+          </div>
+          <div class="grid">${{list.map(n => buildCardHtml(n, map[n], mode, cls)).join('')}}</div>
+        </section>`;
+      }}).join('') + `</div>`;
+      root.querySelectorAll('.sec-only-btn').forEach(b => b.addEventListener('click', () => {{
+        setCategory(b.dataset.secCat);
+        window.scrollTo({{ top: 0, behavior: 'smooth' }});
+      }}));
+    }} else {{
+      root.innerHTML = `<div class="grid">${{names.map(n => buildCardHtml(n, map[n], mode, cls)).join('')}}</div>`;
+    }}
+
+    root.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => openModal(c.dataset.name, c.dataset.mode)));
+  }}
+
+  function setCategory(cat) {{
+    state.filter = cat;
+    document.querySelectorAll('.filter-btn').forEach(x => x.classList.toggle('primary', x.dataset.filter === cat));
+    renderGrid();
+  }}
+
+  function setDim(dim) {{
+    state.dim = dim;
+    document.querySelectorAll('.dim-btn').forEach(x => x.classList.toggle('primary', x.dataset.dim === dim));
+    renderGrid();
+  }}
+
+  function clearSearch() {{
+    state.q = '';
+    const inp = document.getElementById('q');
+    inp.value = '';
+    document.getElementById('search-clear').classList.remove('show');
+    document.getElementById('search-kbd').style.display = '';
+    renderGrid();
   }}
 
   function renderTokenFields() {{
@@ -1052,7 +1453,7 @@ def build_preview_html(
         grid.querySelector(`input[data-token-hex="${{tok}}"]`).value = val;
         if (tok === 'primary') document.getElementById('quick-primary').value = val;
         if (tok === 'accent') document.getElementById('quick-accent').value = val;
-        renderGrid(); if (activeName) openModal(activeName, activeMode);
+        renderSidebarIcons(); renderGrid(); if (activeName) openModal(activeName, activeMode);
       }});
     }});
     grid.querySelectorAll('input[type="text"]').forEach(inp => {{
@@ -1062,69 +1463,10 @@ def build_preview_html(
         if (/^#[0-9A-F]{{6}}$/.test(val)) {{
           currentPalette[tok] = val;
           grid.querySelector(`input[data-token="${{tok}}"]`).value = val;
-          renderGrid(); if (activeName) openModal(activeName, activeMode);
+          renderSidebarIcons(); renderGrid(); if (activeName) openModal(activeName, activeMode);
         }}
       }});
     }});
-  }}
-
-  function matchesDim(icon) {{
-    return state.dim === 'all' || String(icon.width) === state.dim;
-  }}
-
-  function renderGrid() {{
-    const cls = state.stage === 'auto' ? '' : state.stage;
-    const gridEl = document.getElementById('grid');
-    if (state.style === 'microsoft') {{
-      const allMicrosoft = Object.keys(DATA.colorido || {{}}).sort();
-      const names = allMicrosoft.filter(n =>
-        n.includes(state.q) &&
-        (state.filter === 'all' || (DATA.colorido[n].category || 'geral') === state.filter) &&
-        matchesDim(DATA.colorido[n])
-      );
-      document.getElementById('stat-label').textContent = `Exibindo ${{names.length}} de ${{allMicrosoft.length}} ícones (Microsoft original)`;
-      if (!names.length) {{
-        gridEl.innerHTML = `<div class="empty-state">Nenhum ícone encontrado para o filtro atual.</div>`;
-        return;
-      }}
-      gridEl.innerHTML = names.map(name => {{
-        const info = DATA.colorido[name];
-        const cat = info.category || 'geral';
-        const label = CAT_LABELS[cat] || cat;
-        const displaySize = state.sizeMode === 'native' ? (info.width || 24) : state.size;
-        return `<button class="card" data-name="${{name}}" data-mode="colorido">
-          <div class="stage ${{cls}}">${{renderSvg(name, displaySize, 'fc'+(++uid), 'colorido')}}</div>
-          <span class="card-name" title="${{name}}">${{name}}</span>
-          <span class="badge">${{label}} · ${{info.width}}px</span>
-        </button>`;
-      }}).join('');
-      gridEl.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => openModal(c.dataset.name, c.dataset.mode)));
-      return;
-    }}
-    const allNames = Object.keys(DATA.icons).sort();
-    const names = allNames.filter(n =>
-      n.includes(state.q) &&
-      (state.filter === 'all' || DATA.icons[n].category === state.filter) &&
-      matchesDim(DATA.icons[n])
-    );
-    const styleTag = state.style === 'solid' ? ' (Sólidos)' : ' (Coloridos)';
-    document.getElementById('stat-label').textContent = `Exibindo ${{names.length}} de ${{allNames.length}} ícones${{styleTag}}`;
-    if (!names.length) {{
-      gridEl.innerHTML = `<div class="empty-state">Nenhum ícone encontrado para o filtro atual.</div>`;
-      return;
-    }}
-    gridEl.innerHTML = names.map(name => {{
-      const icon = DATA.icons[name];
-      const label = CAT_LABELS[icon.category] || icon.category;
-      const mode = state.style === 'solid' ? 'solid' : 'recolor';
-      const displaySize = state.sizeMode === 'native' ? (icon.width || 24) : state.size;
-      return `<button class="card" data-name="${{name}}" data-mode="${{mode}}">
-        <div class="stage ${{cls}}">${{renderSvg(name, displaySize, 'g'+(++uid), mode)}}</div>
-        <span class="card-name" title="${{name}}">${{name}}</span>
-        <span class="badge">${{label}}${{state.style === 'solid' ? ' · sólido' : ''}}</span>
-      </button>`;
-    }}).join('');
-    gridEl.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => openModal(c.dataset.name, c.dataset.mode)));
   }}
 
   function openModal(name, mode='recolor') {{
@@ -1150,7 +1492,26 @@ def build_preview_html(
     document.getElementById('modal').classList.add('open');
   }}
 
-  document.getElementById('q').addEventListener('input', e => {{ state.q = e.target.value.trim().toLowerCase(); renderGrid(); }});
+  // Event listeners
+  const qInput = document.getElementById('q');
+  qInput.addEventListener('input', e => {{
+    state.q = e.target.value.trim();
+    document.getElementById('search-clear').classList.toggle('show', state.q.length > 0);
+    document.getElementById('search-kbd').style.display = state.q.length > 0 ? 'none' : '';
+    renderGrid();
+  }});
+  document.getElementById('search-clear').addEventListener('click', () => {{ clearSearch(); qInput.focus(); }});
+
+  const custPanel = document.getElementById('customizer-panel');
+  const custToggle = document.getElementById('toggle-customizer');
+  const setCustOpen = open => {{
+    custPanel.classList.toggle('open', open);
+    custToggle.classList.toggle('primary', open);
+    custToggle.setAttribute('aria-expanded', String(open));
+  }};
+  custToggle.addEventListener('click', () => setCustOpen(!custPanel.classList.contains('open')));
+  document.getElementById('close-customizer').addEventListener('click', () => setCustOpen(false));
+
   document.getElementById('prefix-input').addEventListener('input', e => {{
     currentPrefix = e.target.value.trim() || 'custom-color';
     document.getElementById('header-prefix').textContent = currentPrefix;
@@ -1169,20 +1530,17 @@ def build_preview_html(
     document.getElementById('size-native').classList.add('primary');
     renderGrid();
   }});
-  document.querySelectorAll('.filter-btn').forEach(b => b.addEventListener('click', () => {{
-    state.filter = b.dataset.filter;
-    document.querySelectorAll('.filter-btn').forEach(x => x.classList.toggle('primary', x === b));
-    renderGrid();
-  }}));
-  document.querySelectorAll('.dim-btn').forEach(b => b.addEventListener('click', () => {{
-    state.dim = b.dataset.dim;
-    document.querySelectorAll('.dim-btn').forEach(x => x.classList.toggle('primary', x === b));
+  document.querySelectorAll('.filter-btn').forEach(b => b.addEventListener('click', () => setCategory(b.dataset.filter)));
+  document.querySelectorAll('.dim-btn').forEach(b => b.addEventListener('click', () => setDim(b.dataset.dim)));
+  document.querySelectorAll('.view-btn').forEach(b => b.addEventListener('click', () => {{
+    state.view = b.dataset.view;
+    document.querySelectorAll('.view-btn').forEach(x => x.classList.toggle('primary', x === b));
     renderGrid();
   }}));
   document.querySelectorAll('.style-btn').forEach(b => b.addEventListener('click', () => {{
     state.style = b.dataset.style;
     document.querySelectorAll('.style-btn').forEach(x => x.classList.toggle('primary', x === b));
-    updateCategoryCounts();
+    renderSidebarIcons();
     renderGrid();
     if (activeName) {{
       const existsInNew = state.style === 'microsoft' ? Boolean(DATA.colorido[activeName]) : Boolean(DATA.icons[activeName]);
@@ -1210,13 +1568,13 @@ def build_preview_html(
     currentPalette.accent_dark = hslToHex(ah, as, Math.max(14, al-18));
     currentPalette.accent = hslToHex(ah, as, al);
     currentPalette.accent_light = hslToHex(ah, Math.max(30, as-8), Math.min(82, al+26));
-    renderTokenFields(); renderGrid(); toast('Paleta atualizada!');
+    renderTokenFields(); renderSidebarIcons(); renderGrid(); toast('Paleta atualizada!');
   }});
-  document.getElementById('preset-default').addEventListener('click', () => {{ currentPalette = {{...PRESETS.default}}; renderTokenFields(); renderGrid(); toast('Preset: Padrão'); }});
-  document.getElementById('preset-ocean').addEventListener('click', () => {{ currentPalette = {{...PRESETS.ocean}}; renderTokenFields(); renderGrid(); toast('Preset: Oceano'); }});
-  document.getElementById('preset-solar').addEventListener('click', () => {{ currentPalette = {{...PRESETS.solar}}; renderTokenFields(); renderGrid(); toast('Preset: Solar'); }});
-  document.getElementById('preset-forest').addEventListener('click', () => {{ currentPalette = {{...PRESETS.forest}}; renderTokenFields(); renderGrid(); toast('Preset: Floresta'); }});
-  document.getElementById('reset-palette').addEventListener('click', () => {{ currentPalette = {{...BASE_PALETTE}}; renderTokenFields(); renderGrid(); toast('Paleta restaurada'); }});
+  document.getElementById('preset-default').addEventListener('click', () => {{ currentPalette = {{...PRESETS.default}}; renderTokenFields(); renderSidebarIcons(); renderGrid(); toast('Preset: Padrão'); }});
+  document.getElementById('preset-ocean').addEventListener('click', () => {{ currentPalette = {{...PRESETS.ocean}}; renderTokenFields(); renderSidebarIcons(); renderGrid(); toast('Preset: Oceano'); }});
+  document.getElementById('preset-solar').addEventListener('click', () => {{ currentPalette = {{...PRESETS.solar}}; renderTokenFields(); renderSidebarIcons(); renderGrid(); toast('Preset: Solar'); }});
+  document.getElementById('preset-forest').addEventListener('click', () => {{ currentPalette = {{...PRESETS.forest}}; renderTokenFields(); renderSidebarIcons(); renderGrid(); toast('Preset: Floresta'); }});
+  document.getElementById('reset-palette').addEventListener('click', () => {{ currentPalette = {{...BASE_PALETTE}}; renderTokenFields(); renderSidebarIcons(); renderGrid(); toast('Paleta restaurada'); }});
   document.getElementById('export-palette').addEventListener('click', () => {{
     const blob = new Blob([JSON.stringify(currentPalette, null, 2) + '\\n'], {{type:'application/json'}});
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'palette.json'; a.click(); URL.revokeObjectURL(a.href);
@@ -1225,7 +1583,13 @@ def build_preview_html(
   const closeModal = () => {{ document.getElementById('modal').classList.remove('open'); activeName = null; }};
   document.getElementById('m-close').addEventListener('click', closeModal);
   document.getElementById('modal').addEventListener('click', e => {{ if (e.target.id === 'modal') closeModal(); }});
-  document.addEventListener('keydown', e => {{ if (e.key === 'Escape') closeModal(); }});
+  document.addEventListener('keydown', e => {{
+    if (e.key === 'Escape') closeModal();
+    if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {{
+      e.preventDefault();
+      qInput.focus();
+    }}
+  }});
   document.getElementById('m-copy-ficon').addEventListener('click', () => copy(document.getElementById('m-ficon').textContent, 'Snippet <f-icon> copiado!'));
   document.getElementById('m-copy-svg').addEventListener('click', () => {{
     const icon = getIconSource(activeName, activeMode);
@@ -1245,7 +1609,7 @@ def build_preview_html(
 
   const brandIcon = DATA.icons['apps-24'] ? 'apps-24' : Object.keys(DATA.icons)[0];
   if (brandIcon) document.getElementById('brand-mark').innerHTML = renderSvg(brandIcon, 24, 'brand', 'recolor');
-  updateCategoryCounts();
+  renderSidebarIcons();
   renderTokenFields();
   renderGrid();
 </script>
