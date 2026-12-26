@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="eb-body" x1="4" y1="2.2" x2="20" y2="21.8" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="eb-book" x1="7" y1="7" x2="17" y2="15" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9CF285"/>
+      <stop offset="1" stop-color="#2AD100"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="2.2" width="16" height="19.6" rx="2.8" fill="url(#eb-body)"/>
+  <rect x="6" y="4.4" width="12" height="13.2" rx="1.4" fill="#FCFCFC"/>
+  <path d="M12 8.2a2.6 2.6 0 0 0-2.1-.95H7.7v6.1h2.2a2.6 2.6 0 0 1 2.1.95 2.6 2.6 0 0 1 2.1-.95h2.2v-6.1h-2.2A2.6 2.6 0 0 0 12 8.2Z" fill="url(#eb-book)"/>
+  <path d="M12 8.2v6.1" stroke="#FCFCFC" stroke-width="1"/>
+  <circle cx="12" cy="19.7" r="1" fill="#C9B3F2"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="qz-card" x1="4" y1="2.5" x2="20" y2="21.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FCFCFC"/>
+      <stop offset="1" stop-color="#C9B3F2"/>
+    </linearGradient>
+    <linearGradient id="qz-top" x1="4" y1="2.5" x2="20" y2="7" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="3" width="16" height="18.5" rx="2.8" fill="url(#qz-card)" stroke="#7644C8" stroke-width="0.9"/>
+  <path d="M4 5.8A2.8 2.8 0 0 1 6.8 3h10.4A2.8 2.8 0 0 1 20 5.8v1.7H4V5.8Z" fill="url(#qz-top)"/>
+  <rect x="9" y="1.8" width="6" height="2.4" rx="1.2" fill="#23005D"/>
+  <rect x="6.5" y="9.8" width="3.2" height="3.2" rx="0.9" fill="#2AD100"/>
+  <path d="m7.3 11.4.65.65 1.1-1.15" fill="none" stroke="#FCFCFC" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="11.2" y="10.7" width="6.2" height="1.5" rx="0.75" fill="#7644C8"/>
+  <rect x="6.5" y="14.9" width="3.2" height="3.2" rx="0.9" fill="#2AD100"/>
+  <path d="m7.3 16.5.65.65 1.1-1.15" fill="none" stroke="#FCFCFC" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="11.2" y="15.8" width="4.6" height="1.5" rx="0.75" fill="#3E0E89"/>
+</svg>

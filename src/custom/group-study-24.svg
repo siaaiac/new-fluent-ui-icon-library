@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="gs-p1" x1="2" y1="7" x2="12" y2="17" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C9B3F2"/>
+      <stop offset="1" stop-color="#7644C8"/>
+    </linearGradient>
+    <linearGradient id="gs-p2" x1="12" y1="7" x2="22" y2="17" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="gs-book" x1="5" y1="14" x2="19" y2="21.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9CF285"/>
+      <stop offset="1" stop-color="#2AD100"/>
+    </linearGradient>
+  </defs>
+  <circle cx="7.4" cy="7.2" r="2.9" fill="url(#gs-p1)"/>
+  <path d="M2.6 15.8a4.8 4.2 0 0 1 9.6 0H2.6Z" fill="url(#gs-p1)"/>
+  <circle cx="16.6" cy="7.2" r="2.9" fill="url(#gs-p2)"/>
+  <path d="M11.8 15.8a4.8 4.2 0 0 1 9.6 0h-9.6Z" fill="url(#gs-p2)"/>
+  <path d="M12 15.2a3.4 3.4 0 0 0-2.7-1.2H5.6a.9.9 0 0 0-.9.9v4.9a.9.9 0 0 0 .9.9h3.7A3.4 3.4 0 0 1 12 21.8a3.4 3.4 0 0 1 2.7-1.1h3.7a.9.9 0 0 0 .9-.9v-4.9a.9.9 0 0 0-.9-.9h-3.7A3.4 3.4 0 0 0 12 15.2Z" fill="url(#gs-book)"/>
+  <path d="M12 15.2v6.6" stroke="#FCFCFC" stroke-width="1.15"/>
+</svg>

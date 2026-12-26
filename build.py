@@ -159,7 +159,7 @@ def categorize_icon(name: str, is_custom: bool = False) -> str:
         return "edificios"
     if re.search(r"^(person|people|guest|contact-card|building-people|org|checkbox-person|layer-diagonal-person|patient|scan-person|diversity)", name):
         return "usuarios"
-    if re.search(r"^(hat-graduation|graduation-|school|chalkboard|backpack|microscope|flask|atom|ruler|pencil-ruler|book-stack|student|globe-book)", name):
+    if re.search(r"^(hat-graduation|graduation-|school|chalkboard|backpack|microscope|flask|atom|ruler|pencil-ruler|book-stack|student|globe-book|video-class|online-course|teacher-board|raise-hand|quiz|homework|presentation|headset-class|e-book|group-study)", name):
         return "educacao"
     if re.search(r"^(document|clipboard|book|bookmark|notebook|receipt|text-bullet|drafts|folder|archive)", name):
         return "documentos"

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="oc-screen" x1="3" y1="6" x2="21" y2="17" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="oc-cap" x1="5" y1="2" x2="19" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9CF285"/>
+      <stop offset="1" stop-color="#2AD100"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="6.2" width="18" height="11.2" rx="2.2" fill="url(#oc-screen)"/>
+  <rect x="5" y="8.2" width="14" height="7.2" rx="1.2" fill="#FCFCFC"/>
+  <path d="M1.8 18h20.4a1 1 0 0 1 .92 1.4l-.45.92a1.6 1.6 0 0 1-1.46.93H2.79a1.6 1.6 0 0 1-1.46-.93L.88 19.4A1 1 0 0 1 1.8 18Z" fill="#23005D"/>
+  <rect x="7.5" y="11" width="9" height="1.5" rx="0.75" fill="#C9B3F2"/>
+  <rect x="7.5" y="13.2" width="5.5" height="1.2" rx="0.6" fill="#7644C8"/>
+  <path d="M12 2.1 19.4 5.4 12 8.7 4.6 5.4 12 2.1Z" fill="url(#oc-cap)"/>
+  <path d="M8 7.3v2.1c0 .95 1.8 1.7 4 1.7s4-.75 4-1.7V7.3l-4 1.75L8 7.3Z" fill="#146C00"/>
+  <path d="M18.4 6v3.6" stroke="#2AD100" stroke-width="1.35" stroke-linecap="round"/>
+  <circle cx="18.4" cy="9.9" r="0.9" fill="#9CF285"/>
+</svg>

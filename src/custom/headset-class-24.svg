@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="hc-band" x1="4" y1="3" x2="20" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="hc-cup" x1="3" y1="10" x2="21" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9CF285"/>
+      <stop offset="1" stop-color="#2AD100"/>
+    </linearGradient>
+  </defs>
+  <path d="M5.2 12.5V11a6.8 6.8 0 0 1 13.6 0v1.5" fill="none" stroke="url(#hc-band)" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="3" y="10.8" width="4.2" height="6.8" rx="2" fill="url(#hc-cup)"/>
+  <rect x="16.8" y="10.8" width="4.2" height="6.8" rx="2" fill="url(#hc-cup)"/>
+  <path d="M18.9 16.5v.8a3.2 3.2 0 0 1-3.2 3.2h-2.5" fill="none" stroke="#3E0E89" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="10.2" y="19.1" width="3.8" height="2.6" rx="1.3" fill="#23005D"/>
+</svg>

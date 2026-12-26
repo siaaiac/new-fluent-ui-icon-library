@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="rh-hand" x1="5" y1="3" x2="19" y2="21.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C9B3F2"/>
+      <stop offset="1" stop-color="#7644C8"/>
+    </linearGradient>
+    <linearGradient id="rh-badge" x1="15" y1="2.5" x2="21.5" y2="9" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9CF285"/>
+      <stop offset="1" stop-color="#2AD100"/>
+    </linearGradient>
+  </defs>
+  <path d="M12.2 3.2a1.3 1.3 0 0 1 1.3 1.3v6.2h.4V5.6a1.3 1.3 0 1 1 2.6 0v5.8h.4V8.2a1.25 1.25 0 1 1 2.5 0v6.6a6.4 6.4 0 0 1-6.4 6.4h-.8a6.2 6.2 0 0 1-5.4-3.2l-2.4-4.3a1.35 1.35 0 0 1 2.32-1.36L8.2 14.8V6.2a1.3 1.3 0 1 1 2.6 0v4.5h.1V4.5a1.3 1.3 0 0 1 1.3-1.3Z" transform="translate(-0.7 0.2)" fill="url(#rh-hand)"/>
+  <circle cx="19.1" cy="5.5" r="2.7" fill="url(#rh-badge)"/>
+  <path d="M19.1 4.1v1.7m0 1.2v.05" stroke="#FCFCFC" stroke-width="1.35" stroke-linecap="round"/>
+</svg>
