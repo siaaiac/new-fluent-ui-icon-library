@@ -989,21 +989,21 @@ def build_preview_html(
         <div class="side-label">Categorias</div>
         <nav class="cat-nav" id="cat-filters">
           <button class="cat-item primary filter-btn" data-filter="all"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="all"></span><span class="cat-text">Todos</span></span><span class="cnt">0</span></button>
-          <button class="cat-item filter-btn" data-filter="usuarios"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="usuarios"></span><span class="cat-text">Usuários</span></span><span class="cnt">0</span></button>
-          <button class="cat-item filter-btn" data-filter="documentos"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="documentos"></span><span class="cat-text">Documentos</span></span><span class="cnt">0</span></button>
-          <button class="cat-item filter-btn" data-filter="comunicacao"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="comunicacao"></span><span class="cat-text">Comunicação</span></span><span class="cnt">0</span></button>
-          <button class="cat-item filter-btn" data-filter="navegacao"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="navegacao"></span><span class="cat-text">Navegação</span></span><span class="cnt">0</span></button>
           <button class="cat-item filter-btn" data-filter="acoes"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="acoes"></span><span class="cat-text">Ações / UI</span></span><span class="cnt">0</span></button>
+          <button class="cat-item filter-btn" data-filter="apps"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="apps"></span><span class="cat-text">Apps</span></span><span class="cnt">0</span></button>
           <button class="cat-item filter-btn" data-filter="calendario"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="calendario"></span><span class="cat-text">Calendário</span></span><span class="cnt">0</span></button>
-          <button class="cat-item filter-btn" data-filter="financas"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="financas"></span><span class="cat-text">Finanças</span></span><span class="cnt">0</span></button>
-          <button class="cat-item filter-btn" data-filter="educacao"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="educacao"></span><span class="cat-text">Educação</span></span><span class="cnt">0</span></button>
-          <button class="cat-item filter-btn" data-filter="midia"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="midia"></span><span class="cat-text">Mídia</span></span><span class="cnt">0</span></button>
+          <button class="cat-item filter-btn" data-filter="comunicacao"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="comunicacao"></span><span class="cat-text">Comunicação</span></span><span class="cnt">0</span></button>
           <button class="cat-item filter-btn" data-filter="dados"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="dados"></span><span class="cat-text">Dados</span></span><span class="cnt">0</span></button>
+          <button class="cat-item filter-btn" data-filter="documentos"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="documentos"></span><span class="cat-text">Documentos</span></span><span class="cnt">0</span></button>
+          <button class="cat-item filter-btn" data-filter="edificios"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="edificios"></span><span class="cat-text">Edifícios</span></span><span class="cnt">0</span></button>
+          <button class="cat-item filter-btn" data-filter="educacao"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="educacao"></span><span class="cat-text">Educação</span></span><span class="cnt">0</span></button>
+          <button class="cat-item filter-btn" data-filter="financas"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="financas"></span><span class="cat-text">Finanças</span></span><span class="cnt">0</span></button>
+          <button class="cat-item filter-btn" data-filter="geral"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="geral"></span><span class="cat-text">Geral</span></span><span class="cnt">0</span></button>
+          <button class="cat-item filter-btn" data-filter="midia"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="midia"></span><span class="cat-text">Mídia</span></span><span class="cnt">0</span></button>
+          <button class="cat-item filter-btn" data-filter="navegacao"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="navegacao"></span><span class="cat-text">Navegação</span></span><span class="cnt">0</span></button>
           <button class="cat-item filter-btn" data-filter="seguranca"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="seguranca"></span><span class="cat-text">Segurança</span></span><span class="cnt">0</span></button>
           <button class="cat-item filter-btn" data-filter="tecnologia"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="tecnologia"></span><span class="cat-text">Tecnologia</span></span><span class="cnt">0</span></button>
-          <button class="cat-item filter-btn" data-filter="apps"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="apps"></span><span class="cat-text">Apps</span></span><span class="cnt">0</span></button>
-          <button class="cat-item filter-btn" data-filter="edificios"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="edificios"></span><span class="cat-text">Edifícios</span></span><span class="cnt">0</span></button>
-          <button class="cat-item filter-btn" data-filter="geral"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="geral"></span><span class="cat-text">Geral</span></span><span class="cnt">0</span></button>
+          <button class="cat-item filter-btn" data-filter="usuarios"><span class="cat-item-left"><span class="cat-ico" data-cat-ico="usuarios"></span><span class="cat-text">Usuários</span></span><span class="cnt">0</span></button>
         </nav>
       </div>
     </aside>
@@ -1144,7 +1144,7 @@ def build_preview_html(
     apps:'Apps', edificios:'Edifícios', geral:'Geral'
   }};
 
-  const CAT_ORDER = ['usuarios','documentos','comunicacao','navegacao','acoes','calendario','financas','educacao','midia','dados','seguranca','tecnologia','apps','edificios','geral'];
+  const CAT_ORDER = ['acoes','apps','calendario','comunicacao','dados','documentos','edificios','educacao','financas','geral','midia','navegacao','seguranca','tecnologia','usuarios'];
 
   const CAT_ICON_MAP = {{
     all:'apps-24', usuarios:'people-24', documentos:'document-text-24', comunicacao:'chat-multiple-24',
