@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="cc-hdr" x1="2.5" y1="3" x2="20" y2="8.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="cc-body" x1="2.5" y1="8" x2="20" y2="20.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FCFCFC"/>
+      <stop offset="1" stop-color="#C9B3F2"/>
+    </linearGradient>
+    <linearGradient id="cc-clk" x1="12" y1="12" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2AD100"/>
+      <stop offset="1" stop-color="#146C00"/>
+    </linearGradient>
+  </defs>
+  <path d="M2.5 8H20v9.5a2.8 2.8 0 0 1-2.8 2.8H5.3a2.8 2.8 0 0 1-2.8-2.8V8Z" fill="url(#cc-body)"/>
+  <path d="M2.5 5.8A2.8 2.8 0 0 1 5.3 3h11.9A2.8 2.8 0 0 1 20 5.8v2.7H2.5V5.8Z" fill="url(#cc-hdr)"/>
+  <circle cx="7" cy="12" r="1.15" fill="#7644C8"/>
+  <circle cx="11.2" cy="12" r="1.15" fill="#7644C8"/>
+  <circle cx="7" cy="16" r="1.15" fill="#7644C8"/>
+  <circle cx="17" cy="17" r="4.9" fill="url(#cc-clk)"/>
+  <path d="M17 14.3V17l2 1.25" fill="none" stroke="#FCFCFC" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

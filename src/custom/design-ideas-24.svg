@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="di-sq" x1="10" y1="10" x2="21.5" y2="21.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
+    </linearGradient>
+    <linearGradient id="di-circ" x1="8" y1="3" x2="19" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C9B3F2"/>
+      <stop offset="1" stop-color="#7644C8"/>
+    </linearGradient>
+    <linearGradient id="di-tip" x1="3" y1="3" x2="10" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9CF285"/>
+      <stop offset="1" stop-color="#2AD100"/>
+    </linearGradient>
+  </defs>
+  <circle cx="13.5" cy="8.5" r="5" fill="url(#di-circ)"/>
+  <rect x="11.2" y="11" width="9.8" height="9.8" rx="2.6" fill="url(#di-sq)"/>
+  <rect x="3.5" y="11.2" width="4.4" height="9.8" rx="2.2" fill="#23005D"/>
+  <rect x="3.8" y="9.4" width="3.8" height="2.4" rx="0.8" fill="#FCFCFC"/>
+  <path d="M5.7 3.2c2.1 1.6 2.8 3.6 2.1 5.4a2.2 2.2 0 0 1-4.2 0c-.6-1.8.2-3.8 2.1-5.4Z" fill="url(#di-tip)"/>
+</svg>
