@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="bc-emblem" x1="2.5" y1="2.5" x2="21.5" y2="21.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2AD100"/>
+      <stop offset="1" stop-color="#146C00"/>
+    </linearGradient>
+    <linearGradient id="bc-word" x1="8.3" y1="9.2" x2="23" y2="13.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#146C00"/>
+      <stop offset="1" stop-color="#2AD100"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(4.0 11.7) scale(0.347) translate(-12 -12)">
+    <rect x="2.5" y="2.5" width="19" height="19" rx="3" fill="url(#bc-emblem)"/>
+    <path d="M8.1 9.5c.6-2.1 2.5-2.7 5.2-2.2 2.4.44 4.5-.2 6.2-2.1-1.3 2.8-3.6 4.2-6.5 3.9-2.2-.22-3.7.02-4.9.4Z" fill="#FCFCFC"/>
+    <path d="M2.5 11.1c2-.9 4.5-.95 7.4-.2 3.4.9 6.6.1 9.6-3.1-1.9 3.6-5.2 5.4-9.5 4.8-2.9-.4-5.4-.1-7.5 1.1v-2.6Z" fill="#FCFCFC"/>
+    <path d="M2.5 15.2c2.5.45 5.4.9 8.1.45 3.2-.52 5.8-1.9 7.8-4.5-1.7 4-4.7 6.3-8.7 6.7-2.6.26-5-.1-7.2-.6v-2.05Z" fill="#FCFCFC"/>
+  </g>
+  <text x="8.3" y="13.0" fill="url(#bc-word)" font-family="Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif" font-size="4.45" font-weight="800" letter-spacing="-0.15">Banese</text>
+  <text x="19.3" y="15.7" fill="#3E0E89" font-family="Georgia,Times New Roman,serif" font-size="3.1" font-style="italic" font-weight="700" text-anchor="middle">Card</text>
+</svg>
