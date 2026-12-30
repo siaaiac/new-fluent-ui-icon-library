@@ -3817,32 +3817,32 @@
       "height": 48
     },
     "cut-16": {
-      "body": "<g transform=\"scale(0.666667)\">\n  <path d=\"M8.5 14.5 19.2 4.3a1.3 1.3 0 0 1 1.8 1.9L10.3 16.4l-1.8-1.9Zm7 0L4.8 4.3A1.3 1.3 0 0 0 3 6.2l10.7 10.2 1.8-1.9Z\" fill=\"#C9B3F2\"/>\n  <circle cx=\"6.75\" cy=\"17.5\" r=\"3.25\" fill=\"none\" stroke=\"#2AD100\" stroke-width=\"2.1\"/>\n  <circle cx=\"17.25\" cy=\"17.5\" r=\"3.25\" fill=\"none\" stroke=\"#2AD100\" stroke-width=\"2.1\"/></g>",
+      "body": "<g transform=\"scale(0.666667)\">\n  <path d=\"M8.5 16.2 19.6 4.7a1.15 1.15 0 0 0-1.65-1.6L6.9 14.6l1.6 1.6Z\" fill=\"#3E0E89\"/>\n  <path d=\"M15.5 16.2 4.4 4.7a1.15 1.15 0 0 1 1.65-1.6L17.1 14.6l-1.6 1.6Z\" fill=\"#7644C8\"/>\n  <circle cx=\"12\" cy=\"10.9\" r=\"1.45\" fill=\"#FCFCFC\"/>\n  <circle cx=\"12\" cy=\"10.9\" r=\"0.72\" fill=\"#23005D\"/>\n  <circle cx=\"6.8\" cy=\"17.6\" r=\"3.2\" fill=\"none\" stroke=\"#9CF285\" stroke-width=\"2.15\"/>\n  <circle cx=\"17.2\" cy=\"17.6\" r=\"3.2\" fill=\"none\" stroke=\"#9CF285\" stroke-width=\"2.15\"/></g>",
       "width": 16,
       "height": 16
     },
     "cut-20": {
-      "body": "<g transform=\"scale(0.833333)\">\n  <path d=\"M8.5 14.5 19.2 4.3a1.3 1.3 0 0 1 1.8 1.9L10.3 16.4l-1.8-1.9Zm7 0L4.8 4.3A1.3 1.3 0 0 0 3 6.2l10.7 10.2 1.8-1.9Z\" fill=\"#C9B3F2\"/>\n  <circle cx=\"6.75\" cy=\"17.5\" r=\"3.25\" fill=\"none\" stroke=\"#2AD100\" stroke-width=\"2.1\"/>\n  <circle cx=\"17.25\" cy=\"17.5\" r=\"3.25\" fill=\"none\" stroke=\"#2AD100\" stroke-width=\"2.1\"/></g>",
+      "body": "<g transform=\"scale(0.833333)\">\n  <path d=\"M8.5 16.2 19.6 4.7a1.15 1.15 0 0 0-1.65-1.6L6.9 14.6l1.6 1.6Z\" fill=\"#3E0E89\"/>\n  <path d=\"M15.5 16.2 4.4 4.7a1.15 1.15 0 0 1 1.65-1.6L17.1 14.6l-1.6 1.6Z\" fill=\"#7644C8\"/>\n  <circle cx=\"12\" cy=\"10.9\" r=\"1.45\" fill=\"#FCFCFC\"/>\n  <circle cx=\"12\" cy=\"10.9\" r=\"0.72\" fill=\"#23005D\"/>\n  <circle cx=\"6.8\" cy=\"17.6\" r=\"3.2\" fill=\"none\" stroke=\"#9CF285\" stroke-width=\"2.15\"/>\n  <circle cx=\"17.2\" cy=\"17.6\" r=\"3.2\" fill=\"none\" stroke=\"#9CF285\" stroke-width=\"2.15\"/></g>",
       "width": 20,
       "height": 20
     },
     "cut-24": {
-      "body": "<path d=\"M8.5 14.5 19.2 4.3a1.3 1.3 0 0 1 1.8 1.9L10.3 16.4l-1.8-1.9Zm7 0L4.8 4.3A1.3 1.3 0 0 0 3 6.2l10.7 10.2 1.8-1.9Z\" fill=\"#C9B3F2\"/>\n  <circle cx=\"6.75\" cy=\"17.5\" r=\"3.25\" fill=\"none\" stroke=\"#2AD100\" stroke-width=\"2.1\"/>\n  <circle cx=\"17.25\" cy=\"17.5\" r=\"3.25\" fill=\"none\" stroke=\"#2AD100\" stroke-width=\"2.1\"/>",
+      "body": "<path d=\"M8.5 16.2 19.6 4.7a1.15 1.15 0 0 0-1.65-1.6L6.9 14.6l1.6 1.6Z\" fill=\"#3E0E89\"/>\n  <path d=\"M15.5 16.2 4.4 4.7a1.15 1.15 0 0 1 1.65-1.6L17.1 14.6l-1.6 1.6Z\" fill=\"#7644C8\"/>\n  <circle cx=\"12\" cy=\"10.9\" r=\"1.45\" fill=\"#FCFCFC\"/>\n  <circle cx=\"12\" cy=\"10.9\" r=\"0.72\" fill=\"#23005D\"/>\n  <circle cx=\"6.8\" cy=\"17.6\" r=\"3.2\" fill=\"none\" stroke=\"#9CF285\" stroke-width=\"2.15\"/>\n  <circle cx=\"17.2\" cy=\"17.6\" r=\"3.2\" fill=\"none\" stroke=\"#9CF285\" stroke-width=\"2.15\"/>",
       "width": 24,
       "height": 24
     },
     "cut-28": {
-      "body": "<g transform=\"scale(1.166667)\">\n  <path d=\"M8.5 14.5 19.2 4.3a1.3 1.3 0 0 1 1.8 1.9L10.3 16.4l-1.8-1.9Zm7 0L4.8 4.3A1.3 1.3 0 0 0 3 6.2l10.7 10.2 1.8-1.9Z\" fill=\"#C9B3F2\"/>\n  <circle cx=\"6.75\" cy=\"17.5\" r=\"3.25\" fill=\"none\" stroke=\"#2AD100\" stroke-width=\"2.1\"/>\n  <circle cx=\"17.25\" cy=\"17.5\" r=\"3.25\" fill=\"none\" stroke=\"#2AD100\" stroke-width=\"2.1\"/></g>",
+      "body": "<g transform=\"scale(1.166667)\">\n  <path d=\"M8.5 16.2 19.6 4.7a1.15 1.15 0 0 0-1.65-1.6L6.9 14.6l1.6 1.6Z\" fill=\"#3E0E89\"/>\n  <path d=\"M15.5 16.2 4.4 4.7a1.15 1.15 0 0 1 1.65-1.6L17.1 14.6l-1.6 1.6Z\" fill=\"#7644C8\"/>\n  <circle cx=\"12\" cy=\"10.9\" r=\"1.45\" fill=\"#FCFCFC\"/>\n  <circle cx=\"12\" cy=\"10.9\" r=\"0.72\" fill=\"#23005D\"/>\n  <circle cx=\"6.8\" cy=\"17.6\" r=\"3.2\" fill=\"none\" stroke=\"#9CF285\" stroke-width=\"2.15\"/>\n  <circle cx=\"17.2\" cy=\"17.6\" r=\"3.2\" fill=\"none\" stroke=\"#9CF285\" stroke-width=\"2.15\"/></g>",
       "width": 28,
       "height": 28
     },
     "cut-32": {
-      "body": "<g transform=\"scale(1.333333)\">\n  <path d=\"M8.5 14.5 19.2 4.3a1.3 1.3 0 0 1 1.8 1.9L10.3 16.4l-1.8-1.9Zm7 0L4.8 4.3A1.3 1.3 0 0 0 3 6.2l10.7 10.2 1.8-1.9Z\" fill=\"#C9B3F2\"/>\n  <circle cx=\"6.75\" cy=\"17.5\" r=\"3.25\" fill=\"none\" stroke=\"#2AD100\" stroke-width=\"2.1\"/>\n  <circle cx=\"17.25\" cy=\"17.5\" r=\"3.25\" fill=\"none\" stroke=\"#2AD100\" stroke-width=\"2.1\"/></g>",
+      "body": "<g transform=\"scale(1.333333)\">\n  <path d=\"M8.5 16.2 19.6 4.7a1.15 1.15 0 0 0-1.65-1.6L6.9 14.6l1.6 1.6Z\" fill=\"#3E0E89\"/>\n  <path d=\"M15.5 16.2 4.4 4.7a1.15 1.15 0 0 1 1.65-1.6L17.1 14.6l-1.6 1.6Z\" fill=\"#7644C8\"/>\n  <circle cx=\"12\" cy=\"10.9\" r=\"1.45\" fill=\"#FCFCFC\"/>\n  <circle cx=\"12\" cy=\"10.9\" r=\"0.72\" fill=\"#23005D\"/>\n  <circle cx=\"6.8\" cy=\"17.6\" r=\"3.2\" fill=\"none\" stroke=\"#9CF285\" stroke-width=\"2.15\"/>\n  <circle cx=\"17.2\" cy=\"17.6\" r=\"3.2\" fill=\"none\" stroke=\"#9CF285\" stroke-width=\"2.15\"/></g>",
       "width": 32,
       "height": 32
     },
     "cut-48": {
-      "body": "<g transform=\"scale(2)\">\n  <path d=\"M8.5 14.5 19.2 4.3a1.3 1.3 0 0 1 1.8 1.9L10.3 16.4l-1.8-1.9Zm7 0L4.8 4.3A1.3 1.3 0 0 0 3 6.2l10.7 10.2 1.8-1.9Z\" fill=\"#C9B3F2\"/>\n  <circle cx=\"6.75\" cy=\"17.5\" r=\"3.25\" fill=\"none\" stroke=\"#2AD100\" stroke-width=\"2.1\"/>\n  <circle cx=\"17.25\" cy=\"17.5\" r=\"3.25\" fill=\"none\" stroke=\"#2AD100\" stroke-width=\"2.1\"/></g>",
+      "body": "<g transform=\"scale(2)\">\n  <path d=\"M8.5 16.2 19.6 4.7a1.15 1.15 0 0 0-1.65-1.6L6.9 14.6l1.6 1.6Z\" fill=\"#3E0E89\"/>\n  <path d=\"M15.5 16.2 4.4 4.7a1.15 1.15 0 0 1 1.65-1.6L17.1 14.6l-1.6 1.6Z\" fill=\"#7644C8\"/>\n  <circle cx=\"12\" cy=\"10.9\" r=\"1.45\" fill=\"#FCFCFC\"/>\n  <circle cx=\"12\" cy=\"10.9\" r=\"0.72\" fill=\"#23005D\"/>\n  <circle cx=\"6.8\" cy=\"17.6\" r=\"3.2\" fill=\"none\" stroke=\"#9CF285\" stroke-width=\"2.15\"/>\n  <circle cx=\"17.2\" cy=\"17.6\" r=\"3.2\" fill=\"none\" stroke=\"#9CF285\" stroke-width=\"2.15\"/></g>",
       "width": 48,
       "height": 48
     },
