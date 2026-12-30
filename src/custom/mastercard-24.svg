@@ -1,15 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
   <defs>
-    <linearGradient id="mc-left" x1="2" y1="6" x2="14" y2="18" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#F83F54"/>
-      <stop offset="1" stop-color="#CA2134"/>
+    <linearGradient id="mc-left" x1="1.5" y1="5.4" x2="14.7" y2="18.6" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7644C8"/>
+      <stop offset="1" stop-color="#3E0E89"/>
     </linearGradient>
-    <linearGradient id="mc-right" x1="10" y1="6" x2="22" y2="18" gradientUnits="userSpaceOnUse">
+    <linearGradient id="mc-right" x1="9.3" y1="5.4" x2="22.5" y2="18.6" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#9CF285"/>
       <stop offset="1" stop-color="#2AD100"/>
     </linearGradient>
+    <linearGradient id="mc-mid" x1="12" y1="6.7" x2="12" y2="17.3" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3E0E89"/>
+      <stop offset="1" stop-color="#23005D"/>
+    </linearGradient>
   </defs>
-  <circle cx="8.7" cy="12" r="6.2" fill="url(#mc-left)"/>
-  <circle cx="15.3" cy="12" r="6.2" fill="url(#mc-right)"/>
-  <path d="M12 6.76a6.2 6.2 0 0 0 0 10.48 6.2 6.2 0 0 0 0-10.48Z" fill="#F83F54" fill-opacity="0.58"/>
+  <circle cx="8.1" cy="12" r="6.6" fill="url(#mc-left)"/>
+  <circle cx="15.9" cy="12" r="6.6" fill="url(#mc-right)"/>
+  <path d="M12 6.675a6.6 6.6 0 0 0 0 10.65 6.6 6.6 0 0 0 0-10.65Z" fill="url(#mc-mid)"/>
 </svg>
